@@ -1,0 +1,88 @@
+name: Genera Documentazione H4H
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build_all:
+    name: Compila ${{ matrix.cartella }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cartella: 'RAD'
+            file: 'main_rad.tex'
+          - cartella: 'ODD'
+            file: 'main_odd.tex'
+          - cartella: 'SDD'
+            file: 'main_sdd.tex'
+          - cartella: 'TP'
+            file: 'main_tp.tex'
+          - cartella: 'TCS'
+            file: 'main_tcs.tex'
+          - cartella: 'TIR'
+            file: 'main_tir.tex'
+          - cartella: 'TSR'
+            file: 'main_tsr.tex'
+          - cartella: 'TeamContract'
+            file: 'main_teamcontract.tex'
+          - cartella: 'Minute'            
+            file: 'main_minuta.tex'         
+    
+    steps:
+      - name: Scarica repository
+        uses: actions/checkout@v4
+
+      - name: Compila LaTeX
+        uses: xu-cheng/latex-action@v3
+        continue-on-error: true 
+        with:
+          root_file: ${{ matrix.file }}
+          working_directory: ${{ matrix.cartella }}/
+
+      - name: Estrai variabili e Rinomina PDF
+        run: |
+          cd ${{ matrix.cartella }}/
+          
+          # Se il PDF è stato generato (se il file sorgente esiste), rinominalo
+          if ls *.pdf 1> /dev/null 2>&1; then
+            PROGETTO=$(grep -oP '\\newcommand{\\projectname}{\K[^}]+' ${{ matrix.file }} || echo "H4H")
+            NOME_DOC=$(grep -oP '\\newcommand{\\docname}{\K[^}]+' ${{ matrix.file }} || echo "${{ matrix.cartella }}")
+            VERSIONE=$(grep -oP '\\newcommand{\\docversion}{\K[^}]+' ${{ matrix.file }} || echo "v1_0")
+            
+            FILE_PDF_ORIGINALE="${{ matrix.file }}"
+            FILE_PDF_ORIGINALE="${FILE_PDF_ORIGINALE%.tex}.pdf"
+            NUOVO_NOME="${PROGETTO}_${NOME_DOC}_${VERSIONE}.pdf"
+            
+            mv "$FILE_PDF_ORIGINALE" "$NUOVO_NOME"
+            echo "PDF rinominato con successo in: $NUOVO_NOME"
+          fi
+
+      - name: Carica PDF Parziale
+        uses: actions/upload-artifact@v4
+        with:
+          name: partial-pdf-${{ matrix.cartella }}
+          path: ${{ matrix.cartella }}/*.pdf
+          retention-days: 1
+
+  # Il Job che unisce tutti i PDF rinominati in un solo file zip scaricabile
+  merge_pdfs:
+    name: Crea Pacchetto Definitivo ZIP
+    needs: build_all
+    runs-on: ubuntu-latest
+    steps:
+      - name: Raccogli tutti i PDF generati
+        uses: actions/download-artifact@v4
+        with:
+          pattern: partial-pdf-*
+          merge-multiple: true
+          path: pdf_finali/
+
+      - name: Salva Pacchetto ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Documentazione-Ufficiale-H4H
+          path: pdf_finali/*.pdf
