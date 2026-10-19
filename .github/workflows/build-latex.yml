@@ -31,7 +31,9 @@ jobs:
             file: 'main_teamcontract.tex'
           - cartella: 'Minute'            
             file: 'main_minuta.tex'         
-    
+          - cartella: 'SCMD'
+            file: 'main_scmd.tex'
+
     steps:
       - name: Scarica repository
         uses: actions/checkout@v4
