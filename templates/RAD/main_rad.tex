@@ -1,0 +1,179 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+
+% ---------- Colori e stile ----------
+\definecolor{h4hblue}{HTML}{1F3864}
+\definecolor{headgray}{HTML}{D9E2F3}
+
+\titleformat{\section}{\Large\bfseries\color{h4hblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{h4hblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist[itemize]{itemsep=0.3em,topsep=0.2em,parsep=0pt}
+
+% ---------- Intestazione / piè di pagina ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Human 4 Human --- Project Charter}
+\fancyfoot[R]{\small Pagina \thepage}
+
+% ---------- Tabelle ----------
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\hd}[1]{\textbf{#1}}
+\newcommand{\hrow}{\rowcolor{headgray}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ----- Necessari per ogni documento per GitHub Actions -----
+
+\newcommand{\projectname}{H4H}
+\newcommand{\docname}{RAD}
+\newcommand{\docversion}{????????????}
+
+% -----------------------------
+
+\begin{document}
+
+% ---------- Frontespizio ----------
+\begin{center}
+  {\Huge\bfseries\color{h4hblue} REQUIREMENTS ANALYSIS DOCUMENT}\\[0.8em]
+  {\LARGE\bfseries Human 4 Human}\\[0.5em]
+  {\large\itshape «Il tuo tempo non è gratis»}
+\end{center}
+
+\begin{figure} 
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/H44_logo_noBG.png}
+    \label{fig:placeholder}
+\end{figure}
+
+\vspace{1em}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Valore} \\
+\midrule
+Team identifier & C11 \\
+Team name & Human4Human \\
+Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
+Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
+Versione del documento & ?? \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+Documento descrivente . . . . . . (Ricordare di inserire le variabili in alto (newcommand di LaTeX))
+
+\subsection*{Controllo delle versioni}
+
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2cm}L{3.8cm}Y@{}}
+\toprule
+\hrow \hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione} \\
+\midrule
+21/10/2026 & ?? & ??? & Versione iniziale \\
+\bottomrule
+\end{tabularx}
+
+
+\newpage
+
+
+% ===========================
+% INDICE
+% ===========================
+%\frontmatter
+%\tableofcontents
+
+%\mainmatter
+
+% ===========================
+% CAPITOLI
+% ===========================
+
+\section{Requirements Analysis Document -- Human 4 Human}
+
+\textbf{Nota di lettura:} Inserire qui le fonti utilizzate per il template e descrizione dei requisiti, linee guida etc. 
+Si può cambiare la lingua anche in italiano, completamente.
+
+\section{Introduction}
+
+\subsection{Purpose of the system}
+Lo scopo del sistema, l'obiettivo che si vuole raggiungere attraverso il conseguimento del progetto.
+
+\subsection{Scope of the system}
+Non è lo scopo, ma \textit{scope}, che significa ambito, confini, descrivendo quindi cosa ci sarà e cosa non ci sarà nel sistema. Importante per non rischiare di aumentare lo scope creep nelle sezioni successive (e fasi del ciclo di vita successive), definendo effettivamente cosa ci aspettiamo dal sistema e cosa no. (Un social non può di certo creare missili, ma può sicuramente far comunicare due studenti di fisciano)
+
+\subsection{Objectives and success criteria of the project}
+Simile allo scope of the system ma qui si definisce il criterio di successo del progetto. Qui definiamo gli obiettivi e cosa si vuole raggiungere, diversamente dallo scope of the system che è principalmente per riduzione preventiva di scope creep.
+
+\subsection{Definitions, acronyms, and abbreviations}
+Glossario. Gli acronimi e abbreviazioni che userete in tutto il documento. Se li scrivete qui, non scriveteli per esteso dopo.
+
+\subsection{References}
+Riferimenti usati nel progetto
+
+\section{Current system}
+Sistemi correnti, utili per comprendere ulteriormente il dominio, potenzialità e soprattutto i \textbf{competitors}: definire qui funzionalità e problemi dei sistemi correnti.
+
+\section{Proposed System}
+
+\subsection{Overview}
+Qui arriva il bello. Breve overview su quello che ci aspettiamo dal sistema (nostro)
+
+\subsection{Functional Requirements}
+Tutti i requisiti funzionali, (sempre in Requirements Expressions, occhio).
+
+\subsection{NonFunctional Requirements}
+Si suddividono per FURPS/FURPS+ o simili, basati sulle fonti utilizzate e standard per suddivisione dei requisiti non funzionali. Anche qui, essendo delicati, Requirements Expressions.
+
+\section{System models}
+
+\subsection{Scenarios}
+Scenari che rappresentano ciò che succederebbe, con buona creatività, per reificare mentalmente delle particolari funzionalità o situazioni in cui si possono trovare gli utenti, interfacciandosi con il sistema. Qui si richiede cura e precisione, dettaglio e realismo.
+
+\subsection{Use Case Models}
+Casi d'uso. Non troppo complessi, non troppi. Devono essere esplicativi e ben articolati.
+
+\subsection{Object Model}
+Class Diagram rappresentativo, iniziale basato su esperienza ed eventuale suddivisione iniziale dei moduli o dei concetti.
+
+\subsection{Dynamic Model}
+Modelli dinamici. Anche qui pochi ma buoni.
+
+\subsection{User Interface}
+Eventuali Mock-ups che vengono utilizzati per rappresentare ciò che ci aspettiamo.
+
+\section{Glossary}
+Termini importanti che sono stati utilizzati, come se fosse un mini-dizionario. Esempio? Ricordando la presentazione informale del progetto, si parlava di eye-candy, inserirlo qui e non nella sezione precedente.
+
+
+
+
+
+
+
+
+\end{document}
