@@ -1,0 +1,334 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+
+% ---------- Colori e stile ----------
+\definecolor{h4hblue}{HTML}{1F3864}
+\definecolor{headgray}{HTML}{D9E2F3}
+
+\titleformat{\section}{\Large\bfseries\color{h4hblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{h4hblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist[itemize]{itemsep=0.3em,topsep=0.2em,parsep=0pt}
+
+% ---------- Intestazione / piè di pagina ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Human 4 Human --- Requirements Analysis Document}
+\fancyfoot[R]{\small Pagina \thepage}
+
+% ---------- Tabelle ----------
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\hd}[1]{\textbf{#1}}
+\newcommand{\hrow}{\rowcolor{headgray}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ----- Necessari per ogni documento per GitHub Actions -----
+
+\newcommand{\projectname}{H4H}
+\newcommand{\docname}{RAD}
+\newcommand{\docversion}{1.0}
+
+% -----------------------------
+
+\begin{document}
+	
+	% ---------- Frontespizio ----------
+	\begin{center}
+		{\Huge\bfseries\color{h4hblue} REQUIREMENTS ANALYSIS DOCUMENT}\\[0.8em]
+		{\LARGE\bfseries Human 4 Human}\\[0.5em]
+		{\large\itshape «Il tuo tempo non è gratis»}
+	\end{center}
+	
+	\begin{figure} 
+		\centering
+		\label{fig:placeholder}
+	\end{figure}
+	
+	\vspace{1em}
+	
+	\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
+		\toprule
+		\hrow \hd{Campo} & \hd{Valore} \\
+		\midrule
+		Team identifier & C11 \\
+		Team name & Human4Human \\
+		Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
+		Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
+		Versione del documento & 1.0 \\
+		\bottomrule
+	\end{tabularx}
+	
+	\bigskip
+	Documento descrivente l'analisi dei requisiti funzionali, non funzionali e di dominio per il sistema software \projectname{}. Il presente \docname{} definisce gli obiettivi, l'ambito applicativo e i criteri formali di specifica del sistema a supporto delle successive fasi di progettazione e sviluppo.
+	
+	\subsection*{Controllo delle versioni}
+	
+	\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2cm}L{3.8cm}Y@{}}
+		\toprule
+		\hrow \hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione} \\
+		\midrule
+		21/10/2026 & 1.0 & AC, AD, SDM, TG, MI, DR  & Versione iniziale \\
+		\bottomrule
+	\end{tabularx}
+	
+	
+	\newpage
+	
+	
+	% ===========================
+	% INDICE
+	% ===========================
+	%\frontmatter
+	%\tableofcontents
+	
+	%\mainmatter
+	
+	% ===========================
+	% CAPITOLI
+	% ===========================
+	
+	\section{Requirements Analysis Document -- Human 4 Human}
+	
+	La struttura del presente documento segue le linee guida per la stesura del Requirements Analysis Document (RAD) definite nell'approccio orientato agli oggetti di B.~Bruegge e A.~H.~Dutoit (\textit{Object-Oriented Software Engineering}). 
+	La specifica dei requisiti funzionali adotta i criteri formali di tracciabilità e non ambiguità dello standard \textbf{ISO/IEC/IEEE 29148:2018}, mentre la classificazione dei requisiti non funzionali adotta il modello \textbf{FURPS+}.
+	
+	\section{Introduction}
+	
+	\subsection{Purpose of the system}
+	L'obiettivo di \textit{Human 4 Human} è realizzare una piattaforma di comunicazione social etica, progettata per mitigare le dinamiche di uso compulsivo, l'assuefazione e gli stati ansiogeni tipici delle reti sociali tradizionali. Il sistema mira a restituire valore all'interazione tra utenti, coniugando un'elevata usabilità dell'interfaccia  con meccanismi trasparenti a tutela del benessere digitale .
+	
+	\subsection{Scope of the system}
+	Il prodotto ha lo scopo di favorire una comunicazione sana e consapevole attraverso interazioni autentiche a basso impatto dopaminergico. Il sistema limita l'uso compulsivo contrastando i meccanismi di gratificazione istantanea che incentivano la permanenza prolungata dell'utente all'interno della piattaforma.
+	
+	Per delineare con precisione i confini operativi del progetto ed evitare fenomeni di \textit{scope creep}, le funzionalità del sistema sono suddivise come segue:
+	\paragraph{In-Scope}
+	\begin{itemize}
+		\item Autenticazione, gestione e cancellazione definitiva del profilo utente (REQ-F-ACC).
+		\item Pubblicazione, modifica ed eliminazione di post testuali o immagini (REQ-F-CON).
+		\item Gestione delle relazioni tra utenti (seguire e smettere di seguire) (REQ-F-REL).
+		\item Impostazione del limite d'uso giornaliero con notifiche di avviso (REQ-F-BEN).
+	\end{itemize}
+	
+	\paragraph{Out-Scope}
+	\begin{itemize}
+		\item Meccanismi di \textit{infinite scroll} (REQ-NF-USA-04).
+        \item Meccanismi di riproduzione automatica dei contenuti (REQ-NF-USA-05).
+		\item Feed algoritmico con contenuti di utenti non seguiti (REQ-NF-FUN-01).
+		\item Elementi di gratificazione compulsiva (es. \textit{streak} di giorni consecutivi) (REQ-NF-USA-06).
+		\item Notifiche push per interazioni ordinarie non autorizzate dall'utente (REQ-F-BEN-03).
+	\end{itemize}
+	
+	\subsection{Objectives and success criteria of the project}
+	
+	\begin{itemize}
+		\item \textbf{Promozione del Benessere Digitale:} Ridurre la frequenza di apertura compulsiva dell'applicazione restituendo all'utente il pieno controllo sul proprio tempo d'uso (REQ-F-BEN-01, REQ-NF-USA-04, REQ-NF-USA-06). La piattaforma disincentiva l'uso continuativo eliminando pattern di fidelizzazione forzata come le serie di giorni consecutivi (\textit{streak}) o lo scorrimento infinito.
+		\item \textbf{Inclusività e Fruibilità:} Garantire che l'interfaccia sia accessibile a un pubblico ampio senza barriere visive o cognitive (REQ-NF-USA-02) e con un livello di usabilità percepita elevato, verificabile tramite test utente strutturati (REQ-NF-USA-01).
+		\item \textbf{Qualità Tecnica e Trasparenza:} Assicurare un'infrastruttura reattiva con tempi di caricamento ridotti (REQ-NF-PER-01) e un processo di sviluppo rigoroso gestito tramite pipeline di integrazione continua (REQ-NF-SUP-02).
+        \item \textbf{Privacy e Controllo dei Dati:} Tutelare la riservatezza delle informazioni utente tramite politiche chiare di rimozione dati (REQ-F-ACC-04), il trattamento dei soli dati necessari, la trasparenza e la protezione dei dati personali (REQ-NF-PRI-01, REQ-NF-PRI-02, REQ-NF-PRI-03) e blocco delle comunicazioni o notifiche push non esplicitamente autorizzate (REQ-F-BEN-03).
+	\end{itemize}
+	
+	\begin{center}
+		\small
+		\textbf{Criteri di Successo del Progetto}\\[0.5em]
+		\begin{tabularx}{\textwidth}{@{} l X X X @{}}
+        \toprule
+        \hrow \hd{ID} & \hd{Criterio di Successo} & \hd{Metrica / Verifica} & \hd{Target di Successo} \\
+        \midrule
+			CS1 & \textbf{Tempo:} Rilascio entro la scadenza finale concordata; prototipo alla scadenza intermedia. & Confronto con schedule approvata & Rilascio puntuale delle scadenze. \\[1ex]
+			CS2 & \textbf{Funzionalità:} Requisiti \textit{Must} implementati e verificati. & Test di accettazione e matrice di tracciabilità & Requisiti Must superati. \\[1ex]
+			CS3 & \textbf{Usabilità:} Gli utenti completano i compiti principali; risultato SUS interpretato nel contesto. & Sessioni di test con utenti e
+			report SUS & Punteggio SUS $\ge 68/100$. \\[1ex]
+			CS4 & \textbf{Qualità:} Difetti e rischi residui documentati; pipeline e test concordati superati. & Test Summary Report e suite di CI & Zero bug critici/bloccanti. \\[1ex]
+			CS5 & \textbf{Principi del Prodotto:} Nessuna raccomandazione nascosta; notifiche con consenso; minimizzazione dati. & Revisione dei requisiti e test & Piena conformità ai vincoli etici e GDPR. \\[1ex]
+			CS6 & \textbf{Apprendimento:} Contributi e competenze sviluppate documentati. & Autovalutazione o questionario definito dal team & Valutazione positiva del team. \\
+			\bottomrule
+		\end{tabularx}
+	\end{center}
+	
+	\subsection{Definitions, acronyms, and abbreviations}
+	\begin{itemize}
+		\small
+		\item AC / AD / SDM / MI / TG / DR = Alessandro Coraggio / Alessandro D'Apolito / Simone De Martino / Michele Iervolino / Thomas Giordano / Daniele Rienzi
+		\item LC / GS = Lucageneroso Cammarota / Giuseppe Sabetta
+		\item FF / FP = Filomena Ferrucci / Fabio Palomba
+		\item PM = Project Manager
+		\item RAD = Requirements Analysis Document
+		\item SDD = System Design Document
+		\item ODD = Object Design Document
+		\item GDPR = Regolamento Generale sulla Protezione dei Dati
+		\item WCAG = Web Content Accessibility Guidelines
+		\item SUS = System Usability Scale
+		\item CI/CD = Continuous Integration / Continuous Delivery o Deployment
+		\item QA = Quality Assurance
+		\item RACI = Responsible , Accountable , Consulted , Informed
+		\item ACC = Requisiti riguardanti account 
+		\item CON = Requisiti riguardanti i contenuti
+		\item REL = Requisiti riguardanti le relazioni 
+		\item BEN = Requisiti riguardanti il benessere digitale
+		\item FUN = Requisiti nf riguardanti le funzionalità
+        \item USA = Requisiti nf riguardanti l'usabilità 
+		\item PER = Requisiti nf riguardanti le performance
+		\item PRI = Requisiti nf riguardanti la privacy 
+		\item SUP = Requisiti nf riguardanti la supportabilità
+	\end{itemize}
+	
+	\subsection{References}
+	
+	\begin{itemize}
+		\item M. G. Campana e F. Delmastro, "Recommender Systems for Online and Mobile Social Networks: A survey," in \textit{arXiv preprint arXiv:2307.01207}, 2023, doi: 10.48550/arXiv.2307.01207.
+		\item L. S. Bento-Silva, S. Cachero-Martínez, e N. García-Rodríguez, "How Dark Patterns Shape Consumer Behavior on Social Media: A Systematic Literature Review and Research Agenda," in \textit{International Journal of Consumer Studies}, vol. 50, no. 5, e70240, 2026, doi: 10.1111/ijcs.70240.
+		\item W. J. Chang, K. Seaborn, e A. A. Adams, "Theorizing Deception: A Scoping Review of Theory in Research on Dark Patterns and Deceptive Design," in \textit{arXiv preprint arXiv:2405.08832}, 2024, doi: 10.48550/arXiv.2405.08832.
+		\item L. Bolis, S. Livella, S. Patania, D. Ognibene, M. Papini, e K. Morita, "Balancing Benefits and Risks: RL Approaches for Addiction-Aware Social Media Recommenders," in \textit{Proceedings of the Reinforcement Learning and Decision Making Conference (RLDM)}, 2025, doi: 10.48550/arXiv.2504.05322.	
+		\item B. Schaffner, L. Heysen, e M. Chetty, "A Systematic Review of User Experiments Measuring the Effects of Dark Patterns," in \textit{Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems (CHI '26)}, 2026, doi: 10.48550/arXiv.2604.15323.
+		\item A. Zac, Y.-C. Huang, A. von Moltke, C. Decker, e A. Ezrachi, "Dark patterns and consumer vulnerability," in \textit{Behavioural Public Policy}, vol. 10, no. 4, pp. 798-847, 2026, doi: 10.1017/bpp.2024.49.
+		\item V. Singh, N. K. Vishvakarma, e V. Kumar, "Unveiling Digital Manipulation and Persuasion in e-Commerce: A Systematic Literature Review of Dark Patterns and Digital Nudging," in \textit{Journal of Internet Commerce}, vol. 23, no. 2, pp. 144-171, 2024, doi: 10.1080/15332861.2024.2330813	
+		\item J. Gunawan, A. Pradeep, D. Choffnes, W. Hartzog, e C. Wilson, "A Comparative Study of Dark Patterns Across Mobile and Web Modalities," in \textit{Proceedings of the ACM on Human-Computer Interaction}, vol. 5, no. CSCW2, art. 377, pp. 1-29, 2021, doi: 10.1145/3479521.
+		
+	\end{itemize}
+	
+	
+	\section{Current system}
+	I sistemi attualmente dominanti sul mercato sono sviluppati secondo paradigmi di attention economy, ottimizzati per massimizzare il tempo di permanenza e la frequenza di accesso mediante rinforzi intermittenti, metriche di vanità e feed infiniti. Sono elencati in seguito i principali competitor che sono costruiti intorno a questi tipo di funzionalità.
+	
+	\subsection{Instagram}
+	\begin{itemize}
+		\item Il social media di punta di Meta, utilizzato principalmente per la condivisione di foto, video e storie (Contenuti video disponibili per tempo limitato). 
+		\item Gode di una delle utenze di maggiore importanza numerica e per questo motivo è anche una piattaforma che offre alta visibilità per eventuali annunci pubblicitari.
+		\item Sul piano del benessere cognitivo, la quantificazione numerica delle interazioni trasforma il valore delle relazioni in una metrica competitiva, innescando cicli di verifica compulsivi: l'utente riapre l'applicazione nell'attesa incerta di un incremento del proprio punteggio sociale.
+		\item Contestualmente la natura effimera delle storie sfrutta la paura di perdersi il momento (FOMO) imponendo un'urgenza artificiale che invoglia l'utente a continue interruzioni della propria quotidianità.
+	\end{itemize}
+	
+	\subsection{Tiktok}
+	\begin{itemize}
+		\item Piattaforma di micro-video verticali a scorrimento rapido incentrata sulla "For You page" (Sezione dedicata a video selezionati da un algoritmo con lo scopo di presentare all'utente contenuti che rispecchiano le proprie preferenze).
+		\item L'interfaccia a schermo intero, in continuo auto-play, azzera i riferimenti temporali del dispositivo portando l'utente in uno stato di trance passiva (zombie scrolling) rendendolo inconsapevole sulla durata della sessione d'uso.
+		\item Il gesto continuo di swipe verso l'alto genera una ricompensa a valore incerto con un costo d'azione minimo. Questa meccanica stimola continui picchi dopaminici anticipatori e favorisce l'uso compulsivo, aggravato dalla totale assenza di segnali di arresto.
+		\item Il consumo ininterrotto di contenuti ipersensoriali sovraccarica la memoria di lavoro e abbassa conseguentemente la soglia di concentrazione.
+	\end{itemize}
+	
+	
+	\subsection{X}
+	\begin{itemize}
+		\item Conosciuta in passato come Twitter, è una piattaforma di micro-blogging e notizie in tempo reale che ruota su feed algoritmico e sulla sezione dei trend dinamici.
+		\item Il motere di ranking privilegia sistematicamente post a elevata reattività (risposte, citazioni, polemiche), integrando la gesture tattile del pull-to-refresh con ritorno a molla per l'aggiornamento costante dei flussi informativi.
+		\item L'algoritmo premia e diffonde contenuti controversi e polarizzanti. La percezione di una minaccia o di una violazione morale innesca una scarica neurobiolagica reattiva che spinge l'utente all'interazione immediata, alimentando un loop di ricompensa basato sulla contesa sociale.
+		\item L'esposizione continua a flussi caotici di opinioni conflittuali e notizie allarmanti genera un ambiente che si sostiene unicamente sui contenuti negativi che spinge gli utenti all'aumento dell'ipervigilanza e al logorio emotivo.
+	\end{itemize}
+	
+	\newpage
+	\section{Proposed System}
+	
+	\subsection{Overview}
+	Human 4 Human è una piattaforma social, pensata per lasciare all'utente il controllo di ciò che vede e del tempo che vi dedica. Il sistema permette di registrarsi e gestire il proprio profilo, anche chiedendo l'eliminazione dell'account e dei dati associati; di pubblicare, modificare ed eliminare post testuali e immagini; e di seguire altri utenti, i cui contenuti compaiono in un feed in ordine cronologico, privo di raccomandazioni basate sull'engagement. A questo si aggiungono strumenti di benessere digitale, come notifiche push attive solo previo consenso esplicito. Restano fuori dal sistema gli algoritmi di raccomandazione, la pubblicità personalizzata e la cessione dei dati a terzi.
+	
+	
+	\subsection{Functional Requirements}
+	Elenco dei requisiti funzionali, espressi secondo lo standard ISO/IEC/IEEE 29148:2018
+
+	\begin{tabularx}{\textwidth}{@{}L{3.4cm}YL{2.4cm}@{}}
+		\toprule
+		\hrow \hd{ID} & \hd{Requisito Funzionale} & \hd{Priorità} \\
+		\midrule
+		REQ-F-ACC-01 & Il sistema \textbf{deve} consentire la registrazione di un nuovo profilo tramite l'utilizzo di credenziali univoche. & Alta \\
+		REQ-F-ACC-02 & Il sistema \textbf{deve} consentire l'autenticazione di un profilo già registrato tramite il confronto delle credenziali a esso associate con quelle inserite. & Alta \\
+		REQ-F-ACC-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione del profilo	& Alta\\
+		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{deve} cancellare in modo permanente tutti i dati e i contenuti  a esso associati. & Alta \\
+		REQ-F-CON-01 & Il sistema \textbf{deve} consentire all'utente di pubblicare post testuali o immagini & Alta\\
+		REQ-F-CON-02 & Il sistema \textbf{deve} consentire all'utente la modifica di post testuali o immagini già pubblicati & Alta\\ % -- modif
+		REQ-F-CON-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione dei post testuali o delle immagini già pubblicati & Alta\\
+		REQ-F-REL-01 & Il sistema \textbf{deve} consentire all'utente di seguire altri utenti &Alta\\
+		REQ-F-REL-02 & Il sistema \textbf{deve} consentire all'utente di smettere di seguire altri utenti &Alta\\	
+		REQ-F-REL-03 & Il sistema \textbf{deve} consentire all'utente di visualizzare nel proprio feed i contenuti degli utenti seguiti & Alta\\
+		REQ-F-BEN-01 & Il sistema \textbf{deve} consentire all'utente di impostare un limite massimo per l'uso giornaliero & Alta\\
+		REQ-F-BEN-02 & Al superamento del limite massimo impostato, il sistema \textbf{deve} avvisare l'utente con una notifica & Alta\\
+		REQ-F-BEN-03 & Solo sotto esplicita autorizzazione dell'utente il sistema \textbf{deve} consentire l'invio di notifiche push & Alta\\
+		\bottomrule
+	\end{tabularx}
+	
+	\newpage 
+	\subsection{NonFunctional Requirements}
+	I requisiti non funzionali sono stati suddivisi secondo lo standard FURPS+:
+	
+	
+	\bigskip
+	\begin{tabularx}{\textwidth}{@{}L{3.4cm}YL{2.4cm}@{}}
+		\toprule
+		\hrow \hd{ID} & \hd{Requisito Non Funzionale} & \hd{Priorità} \\
+		\midrule
+		REQ-NF-FUN-01 & Il feed \textbf{deve} mostrare solo contenuti di utenti seguiti; nei test di accettazione previsti non \textbf{deve} comparire alcun contenuto di utenti non seguiti. & Alta \\
+		REQ-NF-USA-01 & Il sistema \textbf{deve} garantire un'esperienza d'uso tale da conseguire un punteggio SUS $\ge 68$ su un campione di almeno 10 partecipanti rappresentativi degli utenti finali. & Alta \\
+		REQ-NF-USA-02 & L'interfaccia utente \textbf{deve} rispettare i criteri di accessibilità conformi allo standard \textbf{WCAG 2.2 Livello AA}. & Alta \\
+		REQ-NF-USA-03 & Le azioni di annullamento \textbf{devono} richiedere un numero di passaggi non superiore a quello delle azioni corrispondenti di accettazione o iscrizione. & Media \\
+		REQ-NF-USA-04 & Il sistema \textbf{non deve} utilizzare pattern che portano al consumo incontrollato di contenuti come lo scorrimento infinito. & Media \\ 
+		REQ-NF-USA-05 & Il sistema \textbf{non deve} utilizzare la riproduzione automatica dei contenuti. & Media \\
+        REQ-NF-USA-06 & Il sistema \textbf{non deve} incentivare attivamente serie di giorni consecutivi (\textit{streak}). & Media \\
+		REQ-NF-PER-01 & Il sistema \textbf{deve} assicurare un tempo di risposta e caricamento inferiore a 2 secondi al 95° percentile, misurato in un ambiente e con un carico di test definiti. & Media \\ 
+		REQ-NF-PRI-01 & Il sistema \textbf{deve} trattare solo i dati personali necessari al proprio funzionamento (GDPR, art.~5(1)(c)). & Media \\
+        REQ-NF-PRI-02 & Il sistema \textbf{deve} garantire la trasparenza del trattamento dei dati personali in sede di inserimento da parte dell'utente (GDPR, art.~13). & Media \\
+        REQ-NF-PRI-03 & Il sistema \textbf{deve} garantire la riservatezza dei dati personali, in modo che nessun dato risulti accessibile a soggetti non autorizzati (GDPR, art.~32). & Media \\
+		REQ-NF-SUP-01 & Tutti i requisiti obbligatori \textbf{devono} essere collegati a test di accettazione & Alta \\
+		REQ-NF-SUP-02 & La pipeline CI \textbf{deve} risultare verde su tutti i merge accettati. & Alta \\
+		\bottomrule
+	\end{tabularx}
+	
+	
+	
+	
+	
+	
+	
+	
+	\iffalse
+	\section{System models}
+	
+	\subsection{Scenarios}
+	Scenari che rappresentano ciò che succederebbe, con buona creatività, per reificare mentalmente delle particolari funzionalità o situazioni in cui si possono trovare gli utenti, interfacciandosi con il sistema. Qui si richiede cura e precisione, dettaglio e realismo.
+	
+	\subsection{Use Case Models}
+	Casi d'uso. Non troppo complessi, non troppi. Devono essere esplicativi e ben articolati.
+	
+	\subsection{Object Model}
+	Class Diagram rappresentativo, iniziale basato su esperienza ed eventuale suddivisione iniziale dei moduli o dei concetti.
+	
+	\subsection{Dynamic Model}
+	Modelli dinamici. Anche qui pochi ma buoni.
+	
+	\subsection{User Interface}
+	Eventuali Mock-ups che vengono utilizzati per rappresentare ciò che ci aspettiamo.
+	
+	\section{Glossary}
+	Termini importanti che sono stati utilizzati, come se fosse un mini-dizionario. Esempio? Ricordando la presentazione informale del progetto, si parlava di eye-candy, inserirlo qui e non nella sezione precedente.
+	\fi
+	
+	
+	
+	
+	
+	
+	
+\end{document}
