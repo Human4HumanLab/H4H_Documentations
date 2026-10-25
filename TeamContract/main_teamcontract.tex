@@ -1,0 +1,217 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+
+\usepackage{enumitem}
+\usepackage{parskip}
+
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{array}
+
+\definecolor{headerblue}{RGB}{27, 42, 65}
+\definecolor{subtotalblue}{RGB}{74, 98, 126}
+\definecolor{gridgray}{RGB}{205, 209, 214}
+\definecolor{lightgraycell}{RGB}{225, 228, 232}
+\definecolor{alertred}{RGB}{247, 182, 182}
+
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\ruleheader}[1]{%
+  \rowcolor{headerblue}
+  \multicolumn{1}{|>{\raggedright\arraybackslash}p{9.4cm}|}{\hdr{#1}} & 
+  \hdr{4} & \hdr{3} & \hdr{2} & \hdr{1} \\ \hline
+}
+\newcommand{\subtot}[2]{%
+  \rowcolor{subtotalblue}
+  \multicolumn{1}{|>{\raggedleft\arraybackslash}p{9.4cm}|}{\hdr{#1}} & 
+  \multicolumn{1}{>{\centering\arraybackslash\columncolor{white}}m{1.3cm}|}{\textbf{#2}} & 
+  \multicolumn{3}{>{\columncolor{white}}c|}{} \\ \hline
+}
+
+\definecolor{dkA}{HTML}{222A35}
+\definecolor{dkB}{HTML}{44546A}
+\definecolor{dg}{HTML}{595959}
+\definecolor{lg}{HTML}{F2F2F2}
+\definecolor{mg}{HTML}{D9D9D9}
+\definecolor{brd}{HTML}{BFBFBF}
+\definecolor{ttl}{HTML}{7F7F7F}
+\definecolor{err}{HTML}{F4B6B6}
+\definecolor{hint}{HTML}{595959}
+
+
+\newlength{\Bw}\setlength{\Bw}{9.1cm}
+\newlength{\Cw}\setlength{\Cw}{1.8cm}
+\newlength{\Dw}\setlength{\Dw}{\dimexpr 2\Cw+2\tabcolsep\relax}
+\newlength{\Tw}\setlength{\Tw}{\dimexpr \Bw+4\Cw+8\tabcolsep\relax}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}m{\Bw}}
+\newcolumntype{C}{>{\centering\arraybackslash}m{\Cw}}
+
+\newcommand{\hscale}{0.74}
+\newcommand{\hs}[1]{\rule[-0.5\dimexpr\hscale\dimexpr#1pt\relax\relax]{0pt}{\dimexpr\hscale\dimexpr#1pt\relax\relax}}
+\newcommand{\wb}{\color{white}\bfseries}
+\newcommand{\sv}{\noalign{\vskip 5pt}}
+\newcommand{\mcline}[1]{\noalign{\global\setlength{\arrayrulewidth}{0.9pt}}%
+  \cline{#1}\noalign{\global\setlength{\arrayrulewidth}{0.4pt}}}
+
+\newcommand{\rh}[1]{\dimexpr\hscale\dimexpr#1pt\relax\relax}
+
+\newcommand{\cB}[4]{\multicolumn{1}{|>{\columncolor{#1}}l|}{\parbox[c][\rh{#3}][c]{\Bw}{\raggedright #2 #4\par}}}
+\newcommand{\cR}[4]{\multicolumn{1}{|>{\columncolor{#1}}l|}{\parbox[c][\rh{#3}][c]{\Bw}{\raggedleft #2 #4\par}}}
+\newcommand{\cC}[4]{\multicolumn{1}{|>{\columncolor{#1}}c|}{\parbox[c][\rh{#3}][c]{\Cw}{\centering #2 #4\par}}}
+\newcommand{\cD}[4]{\multicolumn{2}{|>{\columncolor{#1}}l|}{\parbox[c][\rh{#3}][c]{\Dw}{\raggedright #2 #4\par}}}
+\newcommand{\cM}[4]{\multicolumn{4}{|>{\columncolor{#1}}c|}{\parbox[c][\rh{#3}][c]{\dimexpr 4\Cw+6\tabcolsep\relax}{\centering #2 #4\par}}}
+
+\newcommand{\sect}[8]{%
+  \cB{dkA}{\wb}{21}{#1} & \cC{dkA}{\wb}{21}{4} & \cC{dkA}{\wb}{21}{3} & \cC{dkA}{\wb}{21}{2} & \cC{dkA}{\wb}{21}{1} \\ \cline{1-5}
+  \cB{white}{}{#5}{#2} & \cC{lg}{}{#5}{} & \cC{lg}{}{#5}{} & \cC{lg}{}{#5}{} & \cC{lg}{}{#5}{} \\ \cline{1-5}
+  \cB{white}{}{#6}{#3} & \cC{lg}{}{#6}{} & \cC{lg}{}{#6}{} & \cC{lg}{}{#6}{} & \cC{lg}{}{#6}{} \\ \cline{1-5}
+  \cB{white}{}{#7}{#4} & \cC{lg}{}{#7}{} & \cC{lg}{}{#7}{} & \cC{lg}{}{#7}{} & \cC{lg}{}{#7}{} \\ \mcline{1-2}\cline{3-5}
+  \cR{dkB}{\wb}{17}{#8} & \cC{white}{\bfseries}{17}{0} & & & \\ \mcline{1-2}
+  \sv
+}
+
+\setlist[itemize]{
+    label=$\bullet$,
+    leftmargin=1.8em,
+    itemsep=0.2em,
+    topsep=0.2em,
+    parsep=0pt
+}
+
+\begin{document}
+
+\begin{center} {
+\Huge \textbf{SOCIAL CONTRACT}} \\[0.8em] {\large Alessandro Coraggio, Alessandro D'Apolito, Simone De Martino, Thomas Gioardano, \\ Michele Iervolino, Daniele Rienzi} \\[0.5em] {\large 21/10/2026}
+\end{center}
+
+\vspace{1em}
+
+Come gruppo di progetto rispetteremo i seguenti punti:
+
+\textbf{Codice di Condotta:} Come gruppo di progetto ci impegniamo a:
+\begin{itemize}
+    \item lavorare proattivamente anticipando potenziali problemi preoccupandoci di prevenirli;
+    \item comunicare tra di noi per essere sempre informati ognuno del lavoro degli altri;
+    \item concentrarci su qual è la cosa migliore per il gruppo.
+\end{itemize}
+
+\textbf{Partecipazione:} Ci impegniamo a:
+\begin{itemize}
+    \item essere onesti fra noi per tutto lo svolgimento del progetto;
+    \item incoraggiare l'eterogeneità nel gruppo di lavoro;
+    \item imparare gli uni dagli altri;
+    \item non discutere di più problemi allo stesso momento;
+    \item avvisare i membri del team anticipatamente di eventuali assenze;
+    \item presenziare ai seminari proposti dai project manager.
+\end{itemize}
+
+\textbf{Comunicazione:} Ci impegniamo a:
+\begin{itemize}
+    \item raggiungere un accordo comune su quali mezzi utilizzare per la comunicazione;
+    \item utilizzare Discord, Whatsapp, Trello, GitHub, ognuno scelto propriamente in base alla necessità di utilizzo;
+    \item adottare una comunicazione pulita ed efficace per ottimizzare il tempo a disposizione.
+\end{itemize}
+
+\textbf{Problem Solving:} Ci impegniamo a:
+\begin{itemize}
+    \item presentare idee utili al raggiungimento di soluzioni;
+    \item includere tutti i membri del progetto nella risoluzione dei problemi;
+    \item utilizzare critiche costruttive verso gli altri membri, che mirino a risolvere delle problematiche senza scendere nel personale;
+    \item sviluppare soluzioni basate gli uni sulle idee degli altri.
+\end{itemize}
+
+\textbf{Linee Guida degli Incontri:} Ci impegniamo a:
+\begin{itemize}
+    \item rispettare i giorni concordati per gli incontri settimanali;
+    \item ragguagliarci 2 o 3 volte alla settimana;
+    \item registrare le minute di ogni riunione ufficiale e inviarle ai project manager.
+\end{itemize}
+
+\newpage
+\newgeometry{top=1.4cm, bottom=1.2cm, left=1.8cm, right=1.8cm}
+\thispagestyle{empty}
+\begingroup
+\fontsize{6}{7.4}\selectfont
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3pt}
+\arrayrulecolor{brd}
+\setlength{\arrayrulewidth}{0.4pt}
+
+\noindent\begin{tabular}{@{}LCCCC@{}}
+
+\multicolumn{5}{@{}l@{}}{\hs{35}\fontsize{14}{16}\selectfont\bfseries\color{black}GRIGLIA DI VALUTAZIONE DEGLI STUDENTI}\\
+
+\cline{1-1}\cline{5-5}
+\cB{dkA}{\wb}{15}{NOME DELLO STUDENTE} & & & & \cC{dkA}{\wb}{15}{DATA} \\ \cline{1-1}\cline{5-5}
+\cB{white}{}{17}{} & & & & \cC{white}{}{17}{} \\ \cline{1-1}\cline{5-5}
+\sv
+\cline{1-1}
+\cB{dkB}{\wb}{15}{NOME DEL VALUTATORE} & & & & \\ \cline{1-1}
+\cB{white}{}{17}{} & & & & \\ \cline{1-1}
+\sv
+
+\cline{1-5}
+\cB{dkB}{\wb}{15}{GRIGLIA DI VALUTAZIONE} & \cC{dkB}{\wb}{15}{PUNTEGGIO} & \cD{dkB}{\wb}{15}{SCALA DI PUNTEGGIO} & \cC{dkB}{\wb}{15}{TOTALE} \\ \cline{1-5}
+\cB{lg}{}{15}{ECCELLENTE; Obiettivi costantemente raggiunti / Aspettative superate} & \cC{white}{\bfseries}{15}{4} & \cD{lg}{\bfseries}{15}{ECCELLENTE} & \cC{white}{\bfseries}{15}{66 -- 72} \\ \cline{1-5}
+\cB{lg}{}{15}{SODDISFACENTE; Obiettivi per lo più raggiunti} & \cC{white}{\bfseries}{15}{3} & \cD{lg}{\bfseries}{15}{SODDISFACENTE} & \cC{white}{\bfseries}{15}{58 -- 65} \\ \cline{1-5}
+\cB{lg}{}{22}{MARGINI DI MIGLIORAMENTO; Obiettivi raggiunti saltuariamente / parzialmente} & \cC{white}{\bfseries}{22}{2} & \cD{lg}{\bfseries}{22}{MARGINI DI MIGLIORAMENTO} & \cC{white}{\bfseries}{22}{48 -- 57} \\ \cline{1-5}
+\cB{lg}{}{15}{NON SODDISFACENTE; Obiettivi non raggiunti o raggiunti raramente} & \cC{white}{\bfseries}{15}{1} & \cD{lg}{\bfseries}{15}{NON SODDISFACENTE} & \cC{white}{\bfseries}{15}{18 -- 47} \\ \cline{1-5}
+\sv
+
+\sect{CONFORMITÀ / RISPETTO DELLE REGOLE / IMPEGNO PER LA QUALITÀ}
+  {Rispetta le regole del processo e le linee guida concordate (template, standard di documentazione, workflow del team)}
+  {Segue le indicazioni del PM e del team, comunicate a voce o per iscritto}
+  {Dimostra di voler imparare dai feedback e dalle revisioni dei propri artefatti}
+  {27}{27}{27}{PUNTEGGIO TOTALE CONFORMITÀ}
+
+\sect{CONOSCENZE TECNICHE / QUALITÀ DEGLI ARTEFATTI}
+  {Dimostra di avere le conoscenze necessarie per portare a termine i task assegnati}
+  {Produce artefatti completi, corretti e coerenti con i requisiti; si mantiene aggiornato su metodi e strumenti}
+  {È in grado di identificare problemi e priorità nel proprio task; sviluppa soluzioni adeguate}
+  {27}{27}{27}{PUNTEGGIO TOTALE CONOSCENZE TECNICHE}
+
+\sect{ABILITÀ DI COMUNICAZIONE / INTERPERSONALI}
+  {Rispetta l'etica professionale e la correttezza nel lavoro di gruppo}
+  {Comunica in modo efficace sia verbalmente sia per iscritto (aggiornamenti di stato, segnalazione di blocchi)}
+  {Dimostra di saper ascoltare attivamente e contribuisce alla discussione nel team}
+  {17}{27}{27}{PUNTEGGIO TOTALE COMUNICAZIONE}
+
+\sect{GESTIONE DEL TEMPO / MOTIVAZIONE PERSONALE}
+  {Riconosce i task da svolgere; completa il lavoro con istruzioni minime}
+  {Rispetta le scadenze dello sprint e di consegna degli artefatti in modo affidabile}
+  {Fa un uso oculato del tempo a disposizione; segnala per tempo ritardi o difficoltà}
+  {27}{27}{27}{PUNTEGGIO TOTALE GESTIONE DEL TEMPO}
+
+\sect{PRESENZA / PUNTUALITÀ}
+  {È presente alle riunioni del team (planning, daily, review) e agli incontri programmati}
+  {Rispetta gli orari di inizio e fine delle riunioni}
+  {Avvisa in anticipo delle assenze e pianifica la propria disponibilità}
+  {27}{17}{27}{PUNTEGGIO TOTALE PRESENZA}
+
+\sect{CRESCITA DELLE COMPETENZE TECNICHE}
+  {Apprende nuove competenze e skill}
+  {Mostra un progresso verificabile sulle competenze mirate tra le rilevazioni, dimostrato da evidenze (PR, test, artefatti) e non solo dall'autovalutazione}
+  {Applica e condivide con il team quanto appreso (code review, pair programming, documentazione) e sfrutta la formazione proposta}
+  {27}{27}{27}{PUNTEGGIO TOTALE CRESCITA COMPETENZE}
+
+\cR{dg}{\wb}{17}{PUNTEGGIO TOTALE COMPLESSIVO} & \cC{mg}{\bfseries}{17}{0} & & & \\ \mcline{1-2}
+\sv
+\cR{dg}{\wb}{17}{VALUTAZIONE COMPLESSIVA} & \cM{mg}{\bfseries}{17}{INCOMPLETA} \\ \mcline{1-5}
+\cR{dg}{\wb}{24}{CONTROLLO: criteri non valutati o con più selezioni (deve essere 0)} & \cC{err}{\bfseries}{24}{18} & & & \\ \mcline{1-2}
+
+\multicolumn{1}{@{}>{\raggedleft\arraybackslash}m{\dimexpr\Bw+2\tabcolsep\relax}}{\hs{11}{\fontsize{5}{6}\selectfont\itshape\color{ttl}Criteri valutati correttamente (su 18)}} &
+\multicolumn{1}{>{\centering\arraybackslash}m{\Cw}}{{\fontsize{5}{6}\selectfont\itshape\color{ttl}0}} & & & \\
+\noalign{\vskip 4pt}
+
+\multicolumn{5}{@{}>{\raggedright\arraybackslash}m{\Tw}@{}}{{\fontsize{5}{6}\selectfont\itshape\color{hint}Istruzioni: per ogni criterio selezionare dal menu a tendina il punteggio nella colonna corrispondente al livello raggiunto (una sola colonna per riga). Fasce: Eccellente 66--72, Soddisfacente 58--65, Margini di miglioramento 48--57, Non soddisfacente 18--47.}}\\
+
+\end{tabular}
+\endgroup
+\restoregeometry
+
+\end{document}
