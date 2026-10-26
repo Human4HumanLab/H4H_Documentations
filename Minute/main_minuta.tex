@@ -49,12 +49,12 @@
 
 % ---------- Variables --------
 \def\minutedate{23/10/2026}
-\def\startdate{11:00}
-\def\enddate{13:30}
-\def\luogo{Online / Canale Discord}
+\def\startdate{9:00}
+\def\enddate{11:30}
+\def\luogo{Aula P14 edificio F3 / canale Discord}
 \def\presenti{AC, AD, SDM, MI, TG, DR}
-\def\timekeeper{DR}
-\def\minutemaker{TG}
+\def\timekeeper{AC}
+\def\minutemaker{SDM}
 \def\assentigiustificati{}
 \def\primaryfacilitator{LC, GS}
 \def\assentinongiustificati{}
@@ -63,7 +63,7 @@
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{Minute}
-\newcommand{\docversion}{23102026}
+\newcommand{\docversion}{26102026}
 % -----------------------------
 
 \begin{document}
@@ -124,36 +124,32 @@
 	\end{tabularx}
 	
 	\section{Obiettivo}
-	L'obiettivo del meeting è lo svolgimento della \textbf{Sprint Review 1}: presentazione del Team Contract e del RAD da parte del team, analisi dei criteri di valutazione e premialità stabiliti dai PM, discussione sui requisiti funzionali/non funzionali e pianificazione delle attività per il completamento del RAD entro la settimana successiva.
+	L'obiettivo del meeting è lo svolgimento della \textbf{Sprint Review 2}: presentazione della versione attuale del RAD da parte del team, con aggiunta di scenari e use case.
 	
 	\section{Comunicazione}
 	\begin{itemize}
-		\item \textbf{5 min 15 sec -- Apertura}: Accoglienza, verifica delle presenze e introduzione all'ordine del giorno dello Sprint Review 1.
-		\item \textbf{6 min 26 sec -- Revisione Team Contract}: Presentazione del Team Contract a cura di Alessandro Coraggio. Il contratto è stato modellato partendo dal materiale fornito con personalizzazioni del team. Il documento è stato ufficialmente \textbf{APPROVATO}.
-		\item \textbf{8 min -- Criteri di Premialità}: Lucageneroso Cammarota illustra i criteri di premialità e la griglia di valutazione per garantire massima trasparenza e identificare i punti di miglioramento a fine sprint. Viene indicata l'integrazione del file Excel di valutazione nel Team Contract.
-		\item \textbf{55 min 13 sec -- Revisione RAD}:
-		\begin{itemize}
-			\item \textbf{Organizzazione e Strumenti}: Suddivisione equa delle task. Riscontro positivo sull'uso di LaTeX/Overleaf, con supporto offerto dai PM per risolvere piccole difficoltà formali.
-			\item \textbf{Sezioni 1, 2, 3 e 4}: La Sezione 2 segue il template BUG. Nella Sezione 3 è stata apprezzata l'originalità e l'unicità dell'app, con consiglio di ridurre gli elenchi puntati. La Sezione 4 presenta requisiti ben strutturati e precisi.
-			\item \textbf{Discussione Requisiti}: Focus su \texttt{REQ-NF-PER-03} e \texttt{REQ-NF-PER-04} (attualmente a priorità MEDIO). Consigliato di portare \texttt{REQ-NF-PER-04} ad ALTA e \texttt{REQ-NF-PER-03} a BASSA.
-		\end{itemize}
-		\item \textbf{25 min -- Decisioni Finali, Ruoli e Responsabilità}:
-		\begin{itemize}
-			\item Refactoring delle priorità di performance, scorporo del \texttt{REQ-NF-PER-04} e inserimento di criteri verificabili per la privacy.
-			\item Assegnazione dei casi d'uso individuali (1 per ciascun TM):
+		\item \textbf{15 min 44 sec -- Introduzione organizzativa}: Accoglienza, verifica delle presenze e introduzione all'ordine del giorno dello Sprint Review 2.
+		\item \textbf{1 h 12 min 58 sec -- Revisione Scenari e Use case}: Presentazione degli use case e degli scenari con revisione da parte dei PM.
 			\begin{itemize}
-				\item REQ-F-ACC-01: Michele Iervolino
-				\item REQ-F-ACC-02: Alessandro D'Apolito
-				\item REQ-F-CON-01: Daniele Rienzi
-				\item REQ-F-REL-01: Alessandro Coraggio
-				\item REQ-F-REL-02: Thomas Giordano
-				\item REQ-F-BEN-01: Simone De Martino
+				\item UC-ACC-01: richiesta correzione dei relativi scenari, correggere la presenza di troppi riferimenti al dominio della soluzione.
+				\item UC-ACC-02: richiesta anche qui maggiore astrazione nella scrittura degli scenari, rimozione del DB come attore secondario. Correzione del flusso alternativo 4.3.
+				\item UC-CON-01: Richiesta di generalizzare o dividere lo use case rispetto ai vari formati dei post (da decidere tra generalizzazione e divisione). Rimozione del sistema come utente secondario. Correzione dell'indicizzazione dei flussi secondari.
+				\item UC-REL-01: Correzione della entry condition chiarendo la condizione dell'attore principale. Richieste modifiche sintattiche ai flussi di eventi. Rilevata granularità troppo bassa e riferimenti a elementi di progettazione.
+				\item UC-REL-02: Richiesta anche qui distinzione formale tra utente registrato e utente autenticato.
+				\item UC-BEN-01: Correzione della versione a "1.00". Correzione della sezione attore principale con rimozione del commento, e della entry condition. Generalizzazione della exit condition. Rimozione della nota sul punto 3 (allude a un potenziale altro requirement).
+				\item \textbf{in generale}: Eventuale aggiunta degli special requirements degli use case all'interno dei requirements. \\Correzione degli identificativi degli scenari per rendere univoca la corrispondeza ai rispettivi use case. \\Richiesto uniformamento della sezione priorità, della sezione versione, e accordo sull'uso di N/A per intendere "nessuno". \\Chiarimento sul fatto che eventuale versioning di un solo caso d'uso prevede l'aggiornamento solo del singolo, non dell'intera sezione. \\Accordo sull'indicizzazione dei flussi
 			\end{itemize}
-			\item Indicazioni operative: pullare la repository su VS Code con estensione LaTeX e creare un canale Discord per lo scambio di file.
-		\end{itemize}
-		\item \textbf{4 min 7 sec -- Aggiornamenti Dipartimento di Sociologia e Consegne}: Allineamento sulle integrazioni e fonti del DISPS in attesa di ricezione, e pianificazione delle scadenze imminenti per la consegna del RAD completo per la settimana successiva.
-		\item \textbf{10 min 36 sec -- Sprint Retrospective}: Discussione sull'andamento generale dello sprint: esito ampiamente positivo, ottima tracciabilità grazie al linguaggio del seminario.
-		\item \textbf{4 min 40 sec -- Saluti}: Conclusione del meeting e saluti finali.
+		\item \textbf{20 min 3 sec -- Overview delle sezioni mancanti del RAD}: Presentazione della matrice RACIQ e della Work Breakdown Structure, con relativa spiegazione dei ruoli, dei Work Packages. Richiesta revisione del WP 2.1 per adeguarlo al lavoro fatto sui primi punti del RAD. Breve panoramica sul modello a oggetti e sui sequence diagram che verranno richiesti per le task future (un sequence diagram ogni due persone, in tutto tre). Richiesta di definire per ogni use case una tabella "entity - boundary - control". 
+
+		\item \textbf{3 min 12 sec -- Discussione dei Tool per UML e Diagrammi}: Il team ha valutato l'utilizzo di Visual Paradigm come strumento di realizzazione di schemi, raccomandato dai PM, rispetto a Draw.io, già utilizzato in precedenza. Si è deciso per l'utilizzo di Visual Paradigm.
+		\item \textbf{4 min 25 sec -- Sprint Retrospective Logica delle Consegne}: Consegna entro venerdì dei tre sequence diagram e del modello a oggetti, oltre a revisione del RAD attuale, con correzioni degli use case e aggiunta della tabella "entity - boundary - control".
+		
+		\item \textbf{3 min 4 sec -- Attribuizione ruoli}: Coppie definite per lavorare ai sequence diagram:
+			\begin{itemize}
+				\item AC e MI
+				\item SDM e AD
+				\item TG e DR
+			\end{itemize}
 	\end{itemize}
 	
 	\section{Status}
@@ -166,22 +162,35 @@
 			\hline
 			Task Number & Date Open & Description & Due Date & Priority \\
 			\hline
-			1 & 19/10/2026 & Presentazione Team Contract e prima stesura RAD & 23/10/2026 & Alta \\
+			1 & 26/10/2026 & Realizzazione dei sequence diagram e del modello a oggetti & 30/10/2026 & Alta \\
 			\hline
-			2 & 23/10/2026 & Completamento RAD, Use Cases individuali e refactoring REQ-NF & 30/10/2026 & Alta \\
+			2 & 26/10/2026 & Correzione degli use case e aggiunta delle rispettive tabelle "boundary-control-entity" & 30/10/2026 & Alta \\
 			\hline
 		\end{tabular}
-		\caption{Tasks dello Sprint}
-		\label{tab:tasks}
 	\end{table}
 	
+	\subsection{Action Items}
+	
+	\begin{table}[H]
+    \centering
+    \begin{tabular}{l|l|p{4.5cm}|l|l}
+        \hline
+        Action Item & Date Open & Description & Due Date & Priority \\
+        \hline
+        1 & 26/10/2026 & Setup di Visual Paradigm per la modellazione UML & 27/10/2026 & Alta \\
+        \hline
+        2 & 26/10/2026 & Revisione e aggiornamento del WP 2.1 nella WBS/RACIQ & 28/10/2026 & Media \\
+        \hline
+    \end{tabular}
+	\end{table}
+
 	\section{Discussion}
-	\textbf{Valutazione Generale dello Sprint}: Lo sprint si è concluso con esito eccellente. Il Glossario, le sezioni relative al sistema/competitors e l'analisi dei requisiti hanno riscontrato il pieno gradimento dei PM. L'adozione del linguaggio del seminario ha garantito un'elevata tracciabilità dei requisiti.
+	\textbf{Valutazione Generale dello Sprint}: La sessione si è conclusa con alcune difficoltà da parte del team nel consegnare una versione corretta e completa degli use case, ma è stata presa nota delle correzioni da apportare che saranno fatte in parallelo al lavoro sullo sprint successivo.
 	
 	\section{Wrap Up}
-	La sessione si è conclusa con l'approvazione del Team Contract, la validazione della struttura attuale del RAD e l'assegnazione delle task individuali (1 caso d'uso per ogni TM) per completare definitivamente il documento entro il prossimo meeting.
+	Sono stati suddivisi i ruoli per il successivo lavoro sui sequence diagram, pianificando la sua aggiunta al RAD assieme al modello a oggetti entro la prossima consegna.
 	
 	\section{Meeting Critique}
-	La gestione dei tempi è stata ben distribuita tra la presentazione formale e la discussione dei requisiti. Sarà opportuno monitorare con maggiore attenzione l'uniformità della sintassi LaTeX tra i vari membri.
-	
+	La revisione della documentazione ha richiesto molto più tempo del previsto, è stata rimarcata l'importanza di consegnare il materiale in tempo utile perché i PM possano revisionarlo prima del meeting.
+
 \end{document}
