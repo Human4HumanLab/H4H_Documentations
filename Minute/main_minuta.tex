@@ -48,9 +48,9 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % ---------- Variables --------
-\def\minutedate{23/10/2026}
+\def\minutedate{26/10/2026}
 \def\startdate{9:00}
-\def\enddate{11:30}
+\def\enddate{11:00}
 \def\luogo{Aula P14 edificio F3 / canale Discord}
 \def\presenti{AC, AD, SDM, MI, TG, DR}
 \def\timekeeper{AC}
@@ -134,10 +134,10 @@
 				\item UC-ACC-01: richiesta correzione dei relativi scenari, correggere la presenza di troppi riferimenti al dominio della soluzione.
 				\item UC-ACC-02: richiesta anche qui maggiore astrazione nella scrittura degli scenari, rimozione del DB come attore secondario. Correzione del flusso alternativo 4.3.
 				\item UC-CON-01: Richiesta di generalizzare o dividere lo use case rispetto ai vari formati dei post (da decidere tra generalizzazione e divisione). Rimozione del sistema come utente secondario. Correzione dell'indicizzazione dei flussi secondari.
-				\item UC-REL-01: Correzione della entry condition chiarendo la condizione dell'attore principale. Richieste modifiche sintattiche ai flussi di eventi. Rilevata granularità troppo bassa e riferimenti a elementi di progettazione.
+				\item UC-REL-01: Correzione della entry condition chiarendo la condizione dell'attore principale (da registrato ad autenticato). Richieste modifiche sintattiche ai flussi di eventi. Rilevata granularità troppo bassa e riferimenti a elementi di progettazione.
 				\item UC-REL-02: Richiesta anche qui distinzione formale tra utente registrato e utente autenticato.
 				\item UC-BEN-01: Correzione della versione a "1.00". Correzione della sezione attore principale con rimozione del commento, e della entry condition. Generalizzazione della exit condition. Rimozione della nota sul punto 3 (allude a un potenziale altro requirement).
-				\item \textbf{in generale}: Eventuale aggiunta degli special requirements degli use case all'interno dei requirements. \\Correzione degli identificativi degli scenari per rendere univoca la corrispondeza ai rispettivi use case. \\Richiesto uniformamento della sezione priorità, della sezione versione, e accordo sull'uso di N/A per intendere "nessuno". \\Chiarimento sul fatto che eventuale versioning di un solo caso d'uso prevede l'aggiornamento solo del singolo, non dell'intera sezione. \\Accordo sull'indicizzazione dei flussi
+				\item \textbf{in generale}: Eventuale aggiunta degli special requirements degli use case all'interno dei requirements. \\Correzione degli identificativi degli scenari per rendere univoca la corrispondeza ai rispettivi use case. \\Richiesto uniformamento della sezione priorità, della sezione versione, e accordo sull'uso di N/A per intendere "nessuno". \\Chiarimento sul fatto che eventuale versioning di un solo caso d'uso prevede l'aggiornamento solo del singolo, non dell'intera sezione. \\Accordo sull'indicizzazione dei flussi. \\Scelta di porre gli scenari prima del relativo use case all'interno del testo, non dopo.
 			\end{itemize}
 		\item \textbf{20 min 3 sec -- Overview delle sezioni mancanti del RAD}: Presentazione della matrice RACIQ e della Work Breakdown Structure, con relativa spiegazione dei ruoli, dei Work Packages. Richiesta revisione del WP 2.1 per adeguarlo al lavoro fatto sui primi punti del RAD. Breve panoramica sul modello a oggetti e sui sequence diagram che verranno richiesti per le task future (un sequence diagram ogni due persone, in tutto tre). Richiesta di definire per ogni use case una tabella "entity - boundary - control". 
 
@@ -181,12 +181,29 @@
         \hline
         2 & 26/10/2026 & Revisione e aggiornamento del WP 2.1 nella WBS/RACIQ & 28/10/2026 & Media \\
         \hline
+        3 & 26/10/2026 &  Generalizzazione di UC-CON-01 rispetto ai vari formati possibili& 29/10/2026 & Alta \\
+        \hline
     \end{tabular}
 	\end{table}
 
 	\section{Discussion}
 	\textbf{Valutazione Generale dello Sprint}: La sessione si è conclusa con alcune difficoltà da parte del team nel consegnare una versione corretta e completa degli use case, ma è stata presa nota delle correzioni da apportare che saranno fatte in parallelo al lavoro sullo sprint successivo.
-	
+    \subsection{Scelta Progettuale su UC-CON-01}
+    È stato affrontato il problema relativo alla modellazione della creazione/gestione dei post in presenza di molteplici formati di contenuto. Sono state valutate due alternative:
+    \begin{itemize}
+        \item \textbf{Opzione A -- Generalizzazione in un unico Use Case}: Mantenere un singolo Use Case generale che descriva il flusso di pubblicazione indipendentemente dal formato.
+            \begin{itemize}
+                \item \textit{Pro}: Riduce la ridondanza documentale, semplifica la manutenzione del RAD ed evita di duplicare descrizioni di flussi sovrapposti.
+                \item \textit{Contro}: Può risultare meno dettagliato nei flussi alternativi specifici dei singoli media.
+            \end{itemize}
+        \item \textbf{Opzione B -- Divisione in Use Case distinti per Formato}: Separa l'interazione in più casi d'uso dedicati (es. pubblicazione testo, pubblicazione media/multimediale).
+            \begin{itemize}
+                \item \textit{Pro}: Massima precisione nelle pre/post-condizioni e nelle validazioni specifiche di ciascun formato.
+                \item \textit{Contro}: Elevato rischio di proliferazione di Use Case quasi identici e frammentazione della documentazione.
+            \end{itemize}
+    \end{itemize}
+    \textbf{Esito}: Il team propende per l'\textbf{Opzione A (Generalizzazione)} per mantenere il RAD snello ed evitare duplicazioni.
+
 	\section{Wrap Up}
 	Sono stati suddivisi i ruoli per il successivo lavoro sui sequence diagram, pianificando la sua aggiunta al RAD assieme al modello a oggetti entro la prossima consegna.
 	
