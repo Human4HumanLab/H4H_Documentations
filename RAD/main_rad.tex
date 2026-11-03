@@ -2,6 +2,8 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
+\usepackage{csquotes}
+\usepackage{xltabular}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[italian]{babel}
@@ -16,9 +18,13 @@
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage{textcomp}
-\usepackage[hidelinks]{hyperref}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\definecolor{headerblue}{RGB}{218, 227, 243}
+
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
 
 % ---------- Colori e stile ----------
 \definecolor{h4hblue}{HTML}{1F3864}
@@ -51,7 +57,7 @@
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{main\_rad}
-\newcommand{\docversion}{1.1.0}
+\newcommand{\docversion}{1.2.0}
 
 % -----------------------------
 
@@ -78,26 +84,25 @@
 		Team identifier & C11 \\
 		Team name & Human4Human \\
 		Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
-		Sponsor & SeSaLAB --- Filomena Ferrucci (FF) e Fabio Palomba (FP) \\
-		Versione del documento & 1.1.0 \\
+		Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
+		Versione del documento & 1.2.0 \\
 		\bottomrule
 	\end{tabularx}
 	
 	\bigskip
 	Documento descrivente l'analisi dei requisiti funzionali, non funzionali e di dominio per il sistema software \projectname{}. Il presente \docname{} definisce gli obiettivi, l'ambito applicativo e i criteri formali di specifica del sistema a supporto delle successive fasi di progettazione e sviluppo.
-	
 	\subsection*{Controllo delle versioni}
 	
 	\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2cm}L{3.8cm}Y@{}}
 		\toprule
 		\hrow \hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione} \\
 		\midrule
-			21/10/2026 & 1.0.0 & AC, AD, SDM, TG, MI, DR  & Versione iniziale.\\
-			23/10/2026 & 1.1.0 & AC, AD, SDM, TG, MI, DR  & Revisione RAD post sprint.\\
+		21/10/2026 & 1.0.0 & AC, AD, SDM, TG, MI, DR  & Versione iniziale. \\
+		23/10/2026 & 1.1.0 & AC, AD, SDM, TG, MI, DR & Revisione RAD post-sprint.\\
+		29/10/2026 & 1.2.0 & AC, AD, SDM, TG, MI, DR & Inserimento completo di BCE, use-cases e scenari.\\
 		\bottomrule
 	\end{tabularx}
-	% -- versione 1.0 è stata la versione iniziale
-	% -- versione 1.1 abbiamo aggiustato eliminato gli acronimi che non venivano usati, aggiunti acronimi a nomi prof, aggiunta riga versione alla tabella versioni
+	
 	
 	\newpage
 	
@@ -180,10 +185,14 @@
 		\item FF / FP = Filomena Ferrucci / Fabio Palomba
 		\item PM = Project Manager
 		\item RAD = Requirements Analysis Document
+		\item SDD = System Design Document
+		\item ODD = Object Design Document
 		\item GDPR = Regolamento Generale sulla Protezione dei Dati
 		\item WCAG = Web Content Accessibility Guidelines
 		\item SUS = System Usability Scale
 		\item CI/CD = Continuous Integration / Continuous Delivery o Deployment
+		\item QA = Quality Assurance
+		\item RACI = Responsible , Accountable , Consulted , Informed
 		\item ACC = Requisiti riguardanti account 
 		\item CON = Requisiti riguardanti i contenuti
 		\item REL = Requisiti riguardanti le relazioni 
@@ -294,13 +303,373 @@
 		\bottomrule
 	\end{tabularx}
 	
+	\newpage
+	\section{System Model}
+	\subsection{Scenarios}
+	\subsubsection{SC-ACC-01.1: Indirizzo e-mail già presente}
+	Luca, 34 anni, geometra, in pausa pranzo decide di iscriversi alla piattaforma dal tablet dello studio. Dalla
+	pagina principale seleziona il pulsante «Registrati» e il Sistema gli mostra il modulo di registrazione. Luca
+	inserisce nome e cognome, digita la propria e-mail e una password che rispetta i requisiti richiesti, poi preme
+	«Conferma registrazione». Il Sistema verifica la correttezza formale dei dati e interroga il Database per accertare l’univocità dell’indirizzo e-mail, rilevando che è già associato a un profilo registrato. Il Sistema interrompe
+	quindi il salvataggio, evidenzia il campo e-mail e mostra il messaggio «Credenziali già in uso». Luca si accorge
+	di aver già creato un profilo in passato, decide di non proseguire e preme il pulsante «Annulla». Il Sistema
+	scarta i dati inseriti e lo riporta alla pagina principale.
+	\subsubsection{SC-ACC-01.2: Dati non conformi con correzione}
+	Giulia, 41 anni, infermiera, a fine turno vuole creare il proprio profilo e apre la pagina principale dallo smartphone. Seleziona l’opzione «Registrati», compila il modulo con nome, cognome ed e-mail e sceglie come
+	password «giulia2024», poi preme «Conferma registrazione». Il Sistema esegue la validazione formale e rileva
+	che la password non rispetta i criteri minimi di robustezza, perché priva di lettera maiuscola e di simbolo speciale. Il Sistema evidenzia il campo password con un messaggio contestuale, mantiene gli altri dati già inseriti
+	e le chiede di correggere l’errore. Giulia modifica la password in «Giulia!2024» e preme di nuovo «Conferma
+	registrazione». Il Sistema ripete la validazione, che questa volta ha esito positivo, verifica l’univocità dell’e-mail
+	e memorizza il nuovo profilo. Infine mostra a Giulia il messaggio di avvenuta registrazione.
+	\subsubsection{SC-ACC-02.1: Login con esito positivo}
+	Marta, 22 anni, studentessa di Economia, rientra a casa in tarda serata e desidera controllare la piattaforma
+	dal suo computer portatile. Apre la schermata di accesso e inserisce le proprie credenziali all’interno dei
+	campi appositi, digitando la propria e-mail e la password. Subito dopo, seleziona il pulsante "Accedi". Il
+	Sistema esegue un controllo preliminare sulla sintassi dei campi obbligatori e interroga il Database per validare
+	i dati inseriti. Con esito positivo, il Sistema autentica univocamente l’utente, avvia la sessione e la reindirizza
+	automaticamente alla pagina Home, permettendole di visualizzare i contenuti della piattaforma
+	\subsubsection{SC-ACC-02.1: Login con esito negativo per credenziali errate}
+	Achille, 25 anni, neolaureato, prova ad accedere alla piattaforma dal proprio smartphone per verificare una
+	comunicazione importante. Frettolosamente, digita la sua e-mail ma commette un errore di battitura nella
+	password all’interno della schermata di accesso, dopodiché seleziona il pulsante "Accedi". Il Sistema verifica
+	i dati confrontandoli con il Database, rileva l’incongruenza tra le credenziali inserite e quelle registrate, blocca
+	la creazione della sessione e mostra un messaggio d’errore a schermo. Achille resta così sulla pagina di login
+	in attesa di correggere i dati inseriti o avviare la procedura di recupero.
+	\newpage
+	\subsubsection{SC-CON-01.1: Pubblicazione immagine con didascalia}
+	Alberto, 24 anni, studente, decide di pubblicare una foto del paesaggio visto dalla finestra della sua
+	stanza. Dalla pagina principale seleziona il pulsante «Pubblica» e il Sistema lo reindirizza alla pagina
+	di pubblicazione. Alberto inserisce la fotografia e una didascalia in cui scrive "My View", poi preme
+	«Invio». Il Sistema reindirizza Alberto alla pagina principale dove vedrà come primo post la fotografia
+	che ha appena pubblicato.
+	\subsubsection{SC-CON-01.2:  Salvataggio bozza e pubblicazione successiva}
+	Giovanna, 47 anni, casalinga, vuole scrivere un post testuale per condividere il suo nuovo vaso di
+	fiori. Tuttavia non ricorda il nome scientifico di quei fiori, quindi preme il pulsante «Indietro» per
+	andare a cercarlo su internet. Il sistema mostra un messaggio che chiede a Giovanna se vuole
+	salvare come bozza il testo scritto fino a quel punto, mostrando i pulsanti «Salva come bozza» e
+	«Elimina». Giovanna sceglie la prima opzione e quindi il sistema salva il messaggio incompleto e
+	la fa ritornare alla pagina principale. Dopo essere uscita dall’applicazione, aver cercato il nome del
+	fiore ed essere rientrata nella pagina principale, Giovanna preme di nuovo il pulsante «Pubblica». Il
+	sistema mostra un messaggio con scritto «Bozza recuperata» e mostra la pagina di pubblicazione
+	con il post lasciato incompleto precedentemente. A questo punto Giovanna può completare il testo e
+	pubblicarlo
+	\subsubsection{SC-REL-01.1: Segui tramite ricerca del profilo}
+	Marco (utente autenticato) si collega al social network dal proprio laptop tramite browser per
+	cercare il profilo di una collega, Elena. Marco scrive il nome utente "elena\_eco" nella barra di ricerca. 
+	Durante la digitazione, il sistema aggiorna l’elenco in tempo reale mostrando tra i risultati il profilo di Elena. Marco clicca sul suo
+	nome, accedendo alla pagina profilo, e preme il pulsante "Segui".
+	Il sistema elabora la richiesta, aggiorna l'interfaccia trasformando il pulsante "Segui" in "Segui già", incrementa di 1 il contatore dei follower di Elena e di 1 quello dei following di Marco. Contestualmente,
+	l’algoritmo del feed di Marco si adatta per includere i futuri post di Elena.
+
+	\subsubsection{SC-REL-01.2: Segui diretto a partire da un post nel feed}
+	Luca (utente autenticato) sta scorrendo la propria pagina principale sul browser e nota
+	un post interessante pubblicato da un utente che non segue ancora.
+	Luca clicca sul nome utente del creatore del post per aprirne il profilo. Una volta
+	caricata la pagina, clicca direttamente sul pulsante "Segui".
+	Il sistema registra immediatamente la nuova relazione: il pulsante mostra "Segui già", i
+	post futuri dell’utente compaiono nel feed di Luca e i rispettivi contatori di follower e following si incrementano di 1.
+	\subsubsection{SC-REL-02.1: Flusso di Eventi Principale (Scenario Positivo)}
+	Giuseppe utente autenticato accede al profilo di Marianna che sta attualmente seguendo (soddisfacendo la
+condizione di ingresso definita in REQ-F-REL-01). Per interrompere la relazione, Giuseppe seleziona l’opzione
+"Segui già" (o "Unfollow") presente in corrispondenza del profilo. Il sistema registra immediatamente l’azione
+e rimuove la relazione di "following" dal database. Successivamente, il sistema aggiorna l’interfaccia utente
+mutando il pulsante nella dicitura "Segui" e garantisce che i contenuti dell’utente target non compaiano più nel
+feed principale al successivo ricaricamento.
+\newpage
+	\subsubsection{SC-REL-02.2:  Flusso di eventi di ERRORE (Scenario Negativo - Mancata connessione)}
+	Giuseppe utente autenticato seleziona l’opzione "Segui già" (o "Unfollow") sul profilo di Marianna. Tuttavia,
+durante la fase di registrazione ed eliminazione della relazione dal database (passo 2), si verifica un errore
+di rete o un malfunzionamento del database. Il sistema annulla l’operazione senza modificare lo stato nel
+database, mostra un messaggio a schermo con la dicitura "Impossibile completare l’operazione. Riprova" e
+ripristina visivamente il tasto allo stato "Segui già", mantenendo inalterata la relazione di "following".
+	\subsubsection{SC-BEN-01.1: Primo limite d’uso}
+	Concetta, 21 anni, studentessa di Giurisprudenza, apre Human 4 Human una sera dopo cena per rispondere a un messaggio di un’amica.
+Quando guarda l’orologio si accorge di essere sull’applicazione da quasi un’ora, senza aver fatto nulla di preciso. Decide che non vuole più perdere il controllo del proprio tempo: dalle impostazioni di benessere digitale
+apre la sezione "Limite giornaliero" e vede che nessun limite è ancora attivo.
+Concetta seleziona un limite massimo di 45 minuti, poi conferma. Il sistema mostra un messaggio che riporta
+il limite appena impostato.
+Concetta chiude le impostazioni con la sensazione di aver messo un confine deciso da lei.
+
+\subsubsection{SC-BEN-01.2: Modifica di un limite esistente}
+Gennaro, 24 anni, studente di Ingegneria, ha impostato da qualche settimana un limite di 30 minuti al
+giorno.
+In questi giorni sta organizzando con alcuni colleghi un gruppo di studio per la sessione d’esami e usa l’applicazione più del solito per restare in contatto con loro. Apre la sezione "Limite giornaliero": il sistema gli mostra
+il limite attuale di 30 minuti. Gennaro sceglie 60 minuti e conferma. Il sistema lo avvisa che il nuovo limite è
+stato salvato e lo mostra come limite attivo.
+Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
+
+
+
+
+
+%--		USECASEs
+%--		USECASEs
+%--		USECASEs
+
+
+
+\newpage
+\subsection{Use Cases}
+
+\subsubsection{Caso d'uso: Utente non registrato}
+% --- definizione della larghezza comune della prima colonna (etichette) ---
+\providecommand{\colA}{4.5cm}      % larghezza comune della colonna etichette
+\setlength{\LTpre}{0pt}            % niente spazio sopra l'xltabular
+\setlength{\LTpost}{0pt}           % niente spazio sotto l'xltabular
+
+\noindent
+\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{\colA}|X|>{\bfseries\cellcolor{gray!15}}p{1.5cm}|p{2.5cm}|}
+    \hline
+    Identificativo & UC\_ACC\_01 & Data & 25/10/2026 \\
+    \hline
+    Nome del caso d'uso & \multicolumn{3}{l|}{Registrare un nuovo profilo} \\
+    \hline
+    Versione & 1.00 & Autore & MI \\
+    \hline
+\end{tabularx}
+
+\vspace{\dimexpr0.5cm-\parskip\relax}
+
+% ---------------------------------------------------------------
+% Dettagli
+% ---------------------------------------------------------------
+\noindent
+\begin{tabularx}{\textwidth}{|>{\raggedright\hyphenpenalty=10000\bfseries\cellcolor{gray!15}}p{\colA}|X|}
+    \hline
+    Descrizione & Permette a un utente non ancora registrato di creare e attivare una nuova utenza nel sistema, attraverso l'inserimento di dati anagrafici e di credenziali di accesso costituite da un indirizzo e-mail univoco e da una password. \\
+    \hline
+    Attore Principale & Utente non registrato \\
+    \hline
+    Attori secondari & N/A \\
+    \hline
+    Entry Condition & L'utente si trova sulla pagina principale del sistema e non è autenticato con alcuna sessione attiva. \\
+    \hline
+    Exit condition (On success) & Il profilo utente è stato correttamente memorizzato nel database del sistema con un indirizzo e-mail univoco; l'utenza risulta attiva e l'utente può autenticarsi presso il sistema. \\
+    \hline
+    Exit condition (On failure) & Nessuna utenza viene registrata nel database; i dati immessi vengono scartati e lo stato del sistema rimane invariato. \\
+    \hline
+    Rilevanza/User Priority & Alta (A) \\
+    \hline
+    Frequenza stimata & Media \\
+    \hline
+    Extension point & N/A \\
+    \hline
+    Generalization of & N/A \\
+    \hline
+\end{tabularx}\par\nointerlineskip
+\vspace{-\parskip}
+
+% ---------------------------------------------------------------
+% Scenari
+% ---------------------------------------------------------------
+\noindent
+\begin{xltabular}{\textwidth}{|p{1.2cm}|>{\bfseries}p{\dimexpr\colA-1.2cm-2\tabcolsep-\arrayrulewidth\relax}|X|}
+    \endfirsthead
+    \hline
+    \endhead
+    \rowcolor{gray!25}[0pt][0pt]
+    \multicolumn{3}{|c|}{\bfseries Flusso di Eventi Principale / Main Scenario} \\
+    \hline
+    1 & Attore: & Seleziona l'opzione \enquote{Registrati} dalla pagina principale del sistema. \\
+    \hline
+    2 & Sistema: & Presenta il modulo di registrazione, che richiede i dati anagrafici (nome e cognome) e le credenziali di accesso (e-mail e password), e rende disponibile il pulsante \enquote{Annulla}. \\
+    \hline
+    3 & Attore: & Compila i campi richiesti e preme il pulsante \enquote{Conferma registrazione}. \\
+    \hline
+    4 & Sistema: & Verifica la correttezza formale dei dati inseriti e interroga il database per accertare che l'indirizzo e-mail fornito non sia già associato a un profilo esistente. \\
+    \hline
+    5 & Sistema: & Memorizza il nuovo profilo utente nel database e mostra a video il messaggio di avvenuta registrazione. \\
+    \hline
+    \rowcolor{gray!20}[0pt][0pt]
+    \multicolumn{3}{|c|}{\bfseries I Scenario/Flusso di eventi di ERRORE: Credenziali già presenti (mancata univocità)} \\
+    \hline
+    2.1 & Sistema: & Rileva, al passo 4, che l'indirizzo e-mail specificato è già associato a un profilo registrato. \\
+    \hline
+    2.2 & Sistema: & Interrompe la procedura di salvataggio, evidenzia il campo e-mail e mostra il messaggio \enquote{Credenziali già in uso}. \\
+    \hline
+    2.3 & Attore: & Decide di non proseguire e preme il pulsante \enquote{Annulla}. \\
+    \hline
+    2.4 & Sistema: & Scarta i dati inseriti e riporta l'utente alla pagina principale. \\
+    \hline
+    \rowcolor{gray!20}[0pt][0pt]
+    \multicolumn{3}{|c|}{\bfseries II Scenario/Flusso di eventi di ERRORE: Formato dei dati o password non conformi} \\
+    \hline
+    4.1 & Sistema: & Rileva, al passo 4, che il formato dell'e-mail non è valido oppure che la password non rispetta i criteri minimi di robustezza definiti nei Special Requirements. \\
+    \hline
+    4.2 & Sistema: & Evidenzia i campi errati con appositi messaggi contestuali, mantiene i restanti dati già inseriti e richiede la correzione. \\
+    \hline
+    4.3 & Attore: & Corregge i dati non conformi e preme nuovamente \enquote{Conferma registrazione}. \\
+    \hline
+    4.4 & Sistema: & Il caso d'uso riprende dal passo 4 del Flusso Principale, rieseguendo la validazione. \\
+    \hline
+\end{xltabular}
+
+\nointerlineskip
+\vspace{-\parskip}
+
+% ---------------------------------------------------------------
+% Note e Requisiti Speciali
+% ---------------------------------------------------------------
+\noindent
+\begin{tabularx}{\textwidth}{|>{\raggedright\hyphenpenalty=10000\bfseries\cellcolor{gray!15}}p{\colA}|X|}
+    Note & \textbf{Passo 5:} La memorizzazione della password deve avvenire
+mediante un algoritmo di sicurezza elevato; la password in chiaro non deve
+mai essere salvata in persistenza né transitare non cifrata.\\
+    \hline
+    Special Requirements &
+    \textbf{[Sicurezza]} Il sistema deve cifrare il canale di trasmissione dei dati di registrazione e delle credenziali.
+
+    \smallskip
+    \textbf{[Validazione]} Il modulo di validazione deve richiedere una password di lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. \\
+    \hline
+\end{tabularx}
+
+
+
+
+
+%--		INIZIO BCE
+%--		INIZIO BCE
+%--		INIZIO BCE
+\newpage
+\subsection{Analysis Objects}
+\subsubsection{BCE UC-ACC-01}
+\begin{table}[htbp]
+	\centering
+	\renewcommand{\arraystretch}{1.6}
+	\noindent\begin{tabularx}{\textwidth}{l | l | X}
+		\toprule
+		\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
+		\midrule
+		\textbf{UtenteNonRegistrato} & Entity & Utente ancora non registrato. \\
+		\hline
+		\textbf{FormRegistrazione} & Boundary & Interfaccia grafica responsabile della presentazione del modulo di registrazione e dell'acquisizione dei dati inseriti dall'utente \\
+		\hline
+		\textbf{RegistrazioneCotroller} & Control & Oggetto di controllo che si occupa di validare i dati inseriti dall'utente nell'apposito form. Interroga il Database per verificare l'univocità dei dati e coordina la creazione del profilo \\
+		\hline
+		\textbf{ProfiloUtente} & Entity & Rappresentazione della scheda del profilo contenente i propri dati anagrafici, insieme alle credenziali \\
+		\hline
+		\textbf{Database} & Entity & Base di dati del sistema che memorizza in modo permanente i dati personali e le credenziali di ogni utente registrato con successo \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+
+\subsubsection{BCE UC-ACC-02}
 	
-	
-	
-	
-	
-	
-	
+\begin{table}[htbp]
+	\centering
+	\renewcommand{\arraystretch}{1.6}
+	\noindent\begin{tabularx}{\textwidth}{l | l | X}
+		\toprule
+		\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
+		\midrule
+		\textbf{FormDiLogin} & Boundary & Interfaccia grafica responsabile della presentazione del modulo di login e dell'acquisizione delle credenziali inserite dall'utente per l'autenticazione. \\
+		\hline
+		\textbf{LoginController} & Control & Oggetto di controllo che si occupa di validare le credenziali inserite dall'utente e di autenticarlo nel sistema. \\
+		\hline
+		\textbf{UtenteRegistrato} & Entity & Rappresentazione della scheda del profilo contenente i propri dati anagrafici, insieme alle credenziali. \\
+		\hline
+		\textbf{Database} & Entity & Base di dati del sistema che memorizza in modo permanente i dati personali e le credenziali, garantendo la persistenza e rispondendo alle richieste di lettura del controller. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+
+
+\newpage
+\subsubsection{BCE UC-CON-01}
+	\begin{table}[htbp]
+		\centering
+		\renewcommand{\arraystretch}{1.6}
+		\noindent\begin{tabularx}{\textwidth}{l | l | X}
+			\toprule
+			\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
+			\midrule
+			\textbf{UtenteRegistrato} & Entity & Utente registrato e autenticato nel sistema che intende pubblicare un contenuto. \\
+			\hline
+			\textbf{HomePage} & Boundary & Interfaccia grafica che presenta la schermata principale del sito. Da qui l'utente può accedere alla pagina di pubblicazione. \\
+			\hline
+			\textbf{Sistema} & Control &  Componente che gestisce le operazioni di reindirizzamento tra una pagina e l'altra, e salvataggio e pubblicazione dei contenuti: riceve la richiesta dall'interfaccia, carica la pagina richiesta, aggiorna lo stato visivo del pulsante, conferma il contenuto caricato, comunica con il database per salvare i post e si occupa della creazione dei messaggi di errore.\\
+			\hline
+			\textbf{PaginaDiPubblicazione} & Boundary & Interfaccia dedicata completamente alla pubblicazione di contenuti. Attraverso questa pagina l'utente inserisce il file o testo che intende pubblicare. \\
+			\hline
+            \textbf{ValidatoreFormato} & Control & Oggetto dedicato alla conferma di validità del contenuto caricato dall'utente. Comunica strettamente con l'interfaccia di pubblicazione e definisce se il contenuto caricato è accettabile.\\
+			\hline
+			\textbf{Database} & Entity & Base di dati del sistema che memorizza i contenuti pubblicati da ogni utente. \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+
+\newpage
+\subsubsection{BCE UC-REL-01}
+\begin{table}[htbp]
+		\centering
+		\renewcommand{\arraystretch}{1.5}
+		% Estende la tabella di 1.5 cm a sinistra e 1.5 cm a destra (3 cm in più in totale)
+		%--\begin{adjustwidth}{-1.5cm}{-1.5cm}
+			\centering
+			\begin{tabularx}{\linewidth}{l | l | X}
+				\toprule
+				\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
+				\midrule
+				\textbf{UtenteAutenticato} & Entity & Utente che ha effettuato la registrazione e ha fatto accesso al suo account. \\
+				\hline
+
+				%-- sezione ricerca nome utente
+				\textbf{BarraDiRicerca} & Boundary & Componente grafico di input per la ricerca degli utenti. \\
+				\hline
+				\textbf{InputRicercaControl} & Control & Controllo interno che tramite operazioni asincrone fa comparire i risultati in tempo reale degli account trovati in base all'input immesso (o eventualmente segnala che non esiste alcun account).\\
+				\hline
+				\textbf{ListaUtenti} & Boundary & Lista che appare a schermo sulla quale l'utente può cliccare e selezionare un account.\\
+				\hline
+				
+				
+				%-- sezione reindirizzamento pagina
+				\textbf{NomeProfiloUtente} & Boundary & L'utente che intende seguire un account, può cliccare sul nome (dal feed) dell'account che vuole seguire per essere reindirizzato alla pagina del profilo.\\
+				\hline
+				
+				%-- sezione del segui
+				\textbf{TastoSegui} & Boundary & Tasto che permette all'utente di seguire un altro account.\\
+				\hline
+				\textbf{TastoFollower} & Boundary & Appare come un numero che rappresenta il quantitativo di persone che seguono quell'account. \\
+				\hline
+				\textbf{ListaFollower} & Boundary & Lista dei follower che il sistema mostra a schermo quando si clicca sul numero di follower di un utente. \\
+				\hline
+				\textbf{TastoFollowing} & Boundary & Appare come un numero che rappresenta il quantitativo di persone che segue quell'account. \\
+				\hline
+				\textbf{ListaFollowing} & Boundary & Lista dei following che il sistema mostra a schermo quando si clicca sul numero dei following di un utente. \\
+				\hline
+				\textbf{SeguiGiaControl} & Control & Controllo che verica se due utenti sono già collegati dalla relazione "following".	\\
+				\hline			%-- sezione degli errori
+				\textbf{NotificaDiErroreToast} & Boundary & Notifica di un eventuale errore che il sistema mostra a schermo.\\
+				\bottomrule
+			\end{tabularx}
+		%--\end{adjustwidth}
+	\end{table}
+\newpage
+\subsubsection{BCE UC-REL-02}
+\begin{table}[htbp]
+		\centering
+		\renewcommand{\arraystretch}{1.6}
+		\noindent\begin{tabularx}{\textwidth}{l | l | X}
+			\toprule
+			\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
+			\midrule
+			\textbf{UtenteAutenticato} & Entity & Utente registrato e autenticato nel sistema che intende interrompere la relazione di "following" con un altro utente. \\
+			\hline
+			\textbf{SchedaProfiloUtente} & Boundary & Interfaccia grafica che presenta il profilo dell'utente target e gestisce l'interazione con il pulsante dinamico ("Segui già" / "Segui"), oltre a mostrare eventuali messaggi di errore. \\
+			\hline
+			\textbf{GestioneRelazioniController} & Control & Oggetto di controllo che coordina l'operazione di unfollow: riceve la richiesta dall'interfaccia, richiede la rimozione della relazione al Database, aggiorna lo stato visivo del pulsante e gestisce eventuali eccezioni di rete o di sistema. \\
+			\hline
+			\textbf{RelazioneSeguito} & Entity & Rappresentazione concettuale del legame di "following" esistente tra l'utente autenticato e l'utente target. \\
+			\hline
+			\textbf{Database} & Entity & Base di dati del sistema che memorizza in modo permanente le relazioni tra gli utenti ed effettua l'eliminazione del record di "following". \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+\subsubsection{BCE UC-BEN-01}
+
 	\iffalse
 	\section{System models}
 	
