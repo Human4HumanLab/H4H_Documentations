@@ -270,7 +270,7 @@
 		\hrow \hd{ID} & \hd{Requisito Funzionale} & \hd{Priorità} \\
 		\midrule
 		REQ-F-ACC-01 & Il sistema \textbf{deve} consentire la registrazione di un nuovo profilo tramite l'utilizzo di credenziali univoche. & Alta \\
-		REQ-F-ACC-02 & Il sistema \textbf{deve} consentire l'autenticazione di un profilo già registrato tramite il confronto delle credenziali a esso associate con quelle inserite. & Alta \\
+	    REQ-F-ACC-02 & Il sistema \textbf{deve} consentire l'autenticazione di un profilo già registrato tramite il confronto delle credenziali inserite, includendo la possibilità di selezionare l'opzione per mantenere la sessione attiva e di avviare il ripristino della password via e-mail. & Alta \\
 		REQ-F-ACC-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione del profilo (GDPR, Artt. 7, 12).	& Alta\\
 		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{deve} cancellare in modo permanente tutti i dati e i contenuti  a esso associati (GDPR, Art. 17). & Alta \\
 		REQ-F-CON-01 & Il sistema \textbf{deve} consentire all'utente di pubblicare post testuali o immagini. & Alta\\
@@ -309,6 +309,8 @@
 		REQ-NF-SUP-01 & Tutti i requisiti obbligatori \textbf{devono} essere collegati a test di accettazione & Alta \\
 		REQ-NF-SUP-02 & La pipeline CI \textbf{deve} risultare verde su tutti i merge accettati. & Alta \\
 		REQ-NF-CON-01 &  Il sistema \textbf{deve} bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG). & Media \\  %-- IN RIFERIMENTO A [SR-CON-01] 
+		REQ-NF-SEC-01 & L'interfaccia utente deve offuscare la password di default, rendendola visibile solo tramite interazione con l'icona a forma di occhio. & Alta \\
+		REQ-NF-SEC-02 & La trasmissione delle credenziali deve avvenire tramite canale cifrato (HTTPS) e la password non deve mai comparire in chiaro nei log di sistema. & Alta \\
 		\bottomrule
 	\end{tabularx}
 	
@@ -333,17 +335,15 @@
 	registrazione». Il Sistema ripete la validazione, che questa volta ha esito positivo, verifica l’univocità dell’e-mail
 	e memorizza il nuovo profilo. Infine mostra a Giulia il messaggio di avvenuta registrazione.
 	\subsubsection{SC-ACC-02.1: Login con esito positivo}
-	Marta, 22 anni, studentessa di Economia, rientra a casa in tarda serata e desidera controllare la piattaforma
+	Marta, 22 anni, studentessa di Economia, registrata a H4H, rientra a casa in tarda serata e desidera controllare la piattaforma
 	dal suo computer portatile. Apre la schermata di accesso e inserisce le proprie credenziali all’interno dei
 	campi appositi, digitando la propria e-mail e la password. Subito dopo, seleziona il pulsante "Accedi". Il
-	Sistema esegue un controllo preliminare sulla sintassi dei campi obbligatori e interroga il Database per validare
-	i dati inseriti. Con esito positivo, il Sistema autentica univocamente l’utente, avvia la sessione e la reindirizza
+	Sistema esegue un controllo preliminare sulla sintassi dei campi obbligatori e verifica la correttezza dei dati inseriti. Con esito positivo, il Sistema autentica univocamente l’utente, avvia la sessione e la reindirizza
 	automaticamente alla pagina Home, permettendole di visualizzare i contenuti della piattaforma
-	\subsubsection{SC-ACC-02.1: Login con esito negativo per credenziali errate}
-	Achille, 25 anni, neolaureato, prova ad accedere alla piattaforma dal proprio smartphone per verificare una
+	\subsubsection{SC-ACC-02.2: Login con esito negativo per credenziali errate}
+	Achille, 25 anni, neolaureato, registrato a H4H, prova ad accedere alla piattaforma dal proprio smartphone per verificare una
 	comunicazione importante. Frettolosamente, digita la sua e-mail ma commette un errore di battitura nella
-	password all’interno della schermata di accesso, dopodiché seleziona il pulsante "Accedi". Il Sistema verifica
-	i dati confrontandoli con il Database, rileva l’incongruenza tra le credenziali inserite e quelle registrate, blocca
+	password all’interno della schermata di accesso, dopodiché seleziona il pulsante "Accedi". Il Sistema verifica i dati confrontandoli con quelli registrati nell'account, rileva l’incongruenza tra le credenziali inserite e quelle registrate, blocca
 	la creazione della sessione e mostra un messaggio d’errore a schermo. Achille resta così sulla pagina di login
 	in attesa di correggere i dati inseriti o avviare la procedura di recupero.
 	\newpage
@@ -531,7 +531,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{4.5cm}|X|}
 		\hline
-		Descrizione & Viene effettuato l'accesso in piattaforma da parte di Utente già Registrato per poter essere autenticato univocamente tramite il controllo delle proprie credenziali nel Database. \\
+		Descrizione & Viene effettuato l'accesso in piattaforma da parte di Utente già Registrato per poter essere autenticato univocamente tramite il controllo delle proprie credenziali. \\
 		\hline
 		Attore Principale & Utente Registrato \\
 		\hline
@@ -563,58 +563,50 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		\multicolumn{3}{|>{\columncolor{gray!25}\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{Flusso di Eventi Principale / Scenario N.1} \\
 		\hline
-		1 & Utente Registrato: & L'Utente inserisce e-mail e password nei campi appositamente richiesti. \\
+		1 & Utente Registrato: & L'Utente inserisce e-mail e password nei campi appositamente richiesti e opzionalmente seleziona l'opzione "Mantieni accesso". \\
 		\hline
 		2 & Utente Registrato: & L'utente clicca il pulsante presente "Accedi". \\
 		\hline
 		3 & Sistema: & Il Sistema verifica che le credenziali dei campi obbligatori siano sintatticamente e strutturalmente corrette nelle regole degli standard prefissati. \\
 		\hline
-		4 & Sistema: & Il Sistema controlla che le credenziali siano corrette e presenti nel DataBase. \\
+		4 & Sistema: & Il Sistema controlla che le credenziali siano corrette e presenti. \\
 		\hline
-		5 & Sistema: & Il Sistema autentica l'utente, avvia la sessione e reindirizza l'utente alla schermata Home.\\
+		5 & Sistema: & Il Sistema autentica l'utente, avvia la sessione (configurando una sessione persistente se l'opzione "Mantieni accesso" è attiva) e reindirizza l'utente alla schermata Home.\\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi Alternativo: Password Dimenticata} \\
 		\hline
-		1.1 & Utente Registrato: & L'Utente seleziona la voce "Password dimenticata". \\
+		1a.1 & Utente Registrato: & L'Utente seleziona la voce "Password dimenticata". \\
 		\hline
-		1.2 & Sistema: & Il Sistema reindirizza l'Utente nella pagina di recupero password, inviando una e-mail per il reset.\\
+		1a.2 & Sistema: & Il Sistema reindirizza l'Utente nella pagina di recupero password, inviando una e-mail per il reset.\\
 		\hline
-		1.3 & Utente Registrato: & L'Utente accede tramite il link fornito dal sistema per resettare la password.\\
+		1a.3 & Utente Registrato: & L'Utente accede tramite il link fornito dal sistema per resettare la password.\\
 		\hline
-		1.4 & Sistema: & Il Sistema memorizza le nuove credenziali.\\
-		\hline
-		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi Alternativo: Mantieni Accesso} \\
-		\hline
-		2.1 & Sistema: & Il Sistema propone all'Utente la possibilità di mantenere l'accesso sul dispositivo per accessi futuri. \\
-		\hline
-		2.2 & Utente Registrato: & L'Utente conferma la preferenza "Mantieni accesso". \\
-		\hline
-		2.3 & Sistema: & Il Sistema memorizza la preferenza dell'Utente e consente l'accesso automatico nelle sessioni future senza chiedere nuovamente le credenziali.\\
+		1a.4 & Sistema: & Il Sistema memorizza le nuove credenziali.\\
 		\hline
 		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: Credenziali Errate} \\
+		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: Campi vuoti/incompleti} \\
 		\hline
-		4.1 & Sistema: & Il Sistema rileva l'inserimento errato delle credenziali dopo aver verificato le credenziali all'interno del Database. \\
+		3a.1 & Sistema: & Il Sistema comunica all'Utente tramite una schermata "Campi credenziali incompleti e/o vuoti".  \\
 		\hline
-		4.2 & Sistema: & Il Sistema blocca l'accesso in sessione e fornisce a Schermo l'informazione appena elaborata riguardo un'incongruenza delle credenziali per l'Utente. \\
+		3a.2 & Sistema: & Il Sistema si occupa di impedire l'accesso dal momento che non sono stati rispettati i formati delle credenziali.  \\
 		\hline
-		4.3 & Utente Registrato: & L'Utente è fermo alla schermata di accesso in attesa di inserire nuovamente credenziali. \\
+		3a.3 & Sistema: & Il Sistema può fornire esempi di formati da rispettare e blocca l'utente dal poter accedere.  \\
 		\hline
 		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi di ERRORE: Campi vuoti/incompleti} \\
+		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi di ERRORE: Credenziali Errate} \\
 		\hline
-		3.1 & Sistema: & Il Sistema comunica all'Utente tramite una schermata "Campi credenziali incompleti e/o vuoti".  \\
+		4a.1 & Sistema: & Il Sistema rileva l'inserimento errato delle credenziali dopo aver verificato le credenziali presenti. \\
 		\hline
-		3.2 & Sistema: & Il Sistema si occupa di impedire l'accesso dal momento che non sono stati rispettati i formati delle credenziali.  \\
+		4a.2 & Sistema: & Il Sistema blocca l'accesso in sessione e fornisce a Schermo l'informazione appena elaborata riguardo un'incongruenza delle credenziali per l'Utente. \\
 		\hline
-		3.3 & Sistema: & Il Sistema può fornire esempi di formati da rispettare e blocca l'utente dal poter accedere.  \\
+		4a.3 & Utente Registrato: & L'Utente è fermo alla schermata di accesso in attesa di inserire nuovamente credenziali. \\
 		\hline
+		
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & La password deve essere offuscata di default, risultando visibile solo premendo l'icona a forma di occhio. \\ 
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & La password deve essere trasmessa tramite canale cifrato (HTTPS) e non deve mai comparire in chiaro nei log di sistema. \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & La password deve essere offuscata di default, risultando visibile solo premendo l'icona a forma di occhio. REQ-NF-SEC-01\\ 
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & La password deve essere trasmessa tramite canale cifrato (HTTPS) e non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02\\
 		\hline
 	\end{tabularx}
 	\endgroup
