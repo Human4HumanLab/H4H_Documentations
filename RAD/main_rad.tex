@@ -409,7 +409,14 @@ il limite attuale di 30 minuti. Gennaro sceglie 60 minuti e conferma. Il sistema
 stato salvato e lo mostra come limite attivo.
 Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 
+\subsubsection{SC-BEN-01.3: Annullamento}
+Marco, 22 anni, studente di Economia, apre la sezione "Limite giornaliero" per aumentare il tempo da 1 a 2 ore. Mentre sta per confermare la scelta, si rende conto che in realtà 1 ora è più adatta per i suoi obiettivi di benessere digitale. Marco esce subito dalla schermata. Il sistema scarta la modifica e il limite resta invariato a 1 ora.
 
+\subsubsection{SC-BEN-01.4: Rimozione del limite}
+Scrivendo una tesi in Sociologia, Sara ha bisogno di consultare spesso l'applicazione. Poiché il limite giornaliero precedentemente impostato continuava a bloccarla, Sara entra nella sezione "Limite giornaliero" e sceglie l'opzione per rimuoverlo del tutto. Conferma la scelta: il sistema elimina la restrizione e mostra un messaggio di conferma. Sara può ora usare la piattaforma senza interruzioni.
+
+\subsubsection{SC-BEN-01.5: Errore di salvataggio}
+Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite di 45 minuti. A causa di un'improvvisa interruzione della connessione, il salvataggio fallisce. Il sistema intercetta l'errore e mantiene il limite precedente, e mostra a Luca un avviso di errore. Luca decide di riprovare l'operazione non appena la connessione torna stabile.
 
 
 
@@ -909,7 +916,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Impostazione del limite d’uso giornaliero} \\
 		\hline
-		Versione & 1.2.0 & Autore & SDM \\
+		Versione & 1.2.1 & Autore & SDM \\
 		\hline
 	\end{tabularx}
 	
@@ -979,7 +986,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		4.2 & Utente: & Seleziona nuovamente il limite desiderato (ritorno al passo 3) oppure annulla (3a.1). \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & Il comportamento del sistema allo scadere del limite sarà poi dettato da REQ-F-BEN-02 e REQ-F-BEN-03. \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & In base a REQ-F-BEN-02 e REQ-F-BEN-03, allo scadere del limite, l'utente riceverà una notifica; in particolare, previo consenso, una notifica push. \newline Il limite giornaliero andrà da un minimo di 5 minuti a un massimo di 20 ore, con passi di incremento e decremento di 5 minuti.\\
 		\hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & N/A \\
 		\hline
