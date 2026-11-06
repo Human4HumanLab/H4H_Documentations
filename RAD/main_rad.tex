@@ -273,9 +273,13 @@
 	    REQ-F-ACC-02 & Il sistema \textbf{deve} consentire l'autenticazione di un profilo già registrato tramite il confronto delle credenziali inserite, includendo la possibilità di selezionare l'opzione per mantenere la sessione attiva e di avviare il ripristino della password via e-mail. & Alta \\
 		REQ-F-ACC-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione del profilo (GDPR, Artt. 7, 12).	& Alta\\
 		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{deve} cancellare in modo permanente tutti i dati e i contenuti  a esso associati (GDPR, Art. 17). & Alta \\
+        REQ-F-ADM-01 & Il sistema \textbf{deve} poter definire un utente "utente admin". & Alta\\
+        REQ-F-ADM-02 & Il sistema \textbf{deve} permettere ad un admin di eliminare qualsiasi post. & Alta\\
+        REQ-F-ADM-03 & Il sistema \textbf{deve} permettere ad un admin di bloccare qualunque utente non-admin. & Alta\\
 		REQ-F-CON-01 & Il sistema \textbf{deve} consentire all'utente di pubblicare post testuali o immagini. & Alta\\
 		REQ-F-CON-02 & Il sistema \textbf{deve} consentire all'utente la modifica di post testuali o immagini già pubblicati (GDPR, Artt. 4(1), 16.) & Alta\\ % -- modif
 		REQ-F-CON-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione dei post testuali o delle immagini già pubblicati (GDPR, Art. 17). & Alta\\
+        REQ-F-CON.04 & Il sistema \textbf{deve} poter salvare i contenuti non pubblicati come bozza. & Bassa\\
 		REQ-F-REL-01 & Il sistema \textbf{deve} consentire all'utente di seguire altri utenti. &Alta\\
 		REQ-F-REL-02 & Il sistema \textbf{deve} consentire all'utente di smettere di seguire altri utenti. &Alta\\	
 		REQ-F-REL-03 & Il sistema \textbf{deve} consentire all'utente di visualizzare nel proprio feed i contenuti degli utenti seguiti. & Alta\\
@@ -302,13 +306,13 @@
 		REQ-NF-USA-04 & Il sistema \textbf{non deve} utilizzare pattern che portano al consumo incontrollato di contenuti come lo scorrimento infinito. & Media \\ 
 		REQ-NF-USA-05 & Il sistema \textbf{non deve} utilizzare la riproduzione automatica dei contenuti. & Media \\
         REQ-NF-USA-06 & Il sistema \textbf{non deve} incentivare attivamente serie di giorni consecutivi (\textit{streak}). & Media \\
+        REQ-NF-USA-07 &  Il sistema \textbf{deve} bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG/MP4). & Media \\  %-- IN RIFERIMENTO A [SR-CON-01] 
 		REQ-NF-PER-01 & Il sistema \textbf{deve} assicurare un tempo di risposta e caricamento inferiore a 2 secondi al 95° percentile, misurato in un ambiente e con un carico di test definiti. & Media \\ 
 		REQ-NF-PRI-01 & Il sistema \textbf{deve} trattare solo i dati personali necessari al proprio funzionamento (GDPR, Art.5(1)(c)). & Media \\
         REQ-NF-PRI-02 & Il sistema \textbf{deve} garantire la trasparenza del trattamento dei dati personali in sede di inserimento da parte dell'utente (GDPR, Art.~13(1)-(2)). & Media \\
         REQ-NF-PRI-03 & Il sistema \textbf{deve} garantire la riservatezza dei dati personali, in modo che nessun dato risulti accessibile a soggetti non autorizzati (GDPR, Art.~32(1)(a)-(b)). & Media \\
 		REQ-NF-SUP-01 & Tutti i requisiti obbligatori \textbf{devono} essere collegati a test di accettazione & Alta \\
 		REQ-NF-SUP-02 & La pipeline CI \textbf{deve} risultare verde su tutti i merge accettati. & Alta \\
-		REQ-NF-CON-01 &  Il sistema \textbf{deve} bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG). & Media \\  %-- IN RIFERIMENTO A [SR-CON-01] 
 		REQ-NF-SEC-01 & L'interfaccia utente deve offuscare la password di default, rendendola visibile solo tramite interazione con l'icona a forma di occhio. & Alta \\
 		REQ-NF-SEC-02 & La trasmissione delle credenziali deve avvenire tramite canale cifrato (HTTPS) e la password non deve mai comparire in chiaro nei log di sistema. & Alta \\
 		\bottomrule
@@ -697,7 +701,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
         \hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[SR-CON-01]} Il sistema deve bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG) \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[REQ-NF-USA-07]} Il sistema deve bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG/MP4) \\
 		\hline
 	\end{tabularx}
 
