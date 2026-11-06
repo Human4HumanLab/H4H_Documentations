@@ -48,13 +48,13 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % ---------- Variables --------
-\def\minutedate{23/10/2026}
-\def\startdate{11:00}
-\def\enddate{13:30}
-\def\luogo{Online / Canale Discord}
-\def\presenti{AC, AD, SDM, MI, TG, DR}
-\def\timekeeper{DR}
-\def\minutemaker{TG}
+\def\minutedate{30/10/2026}
+\def\startdate{19:20}
+\def\enddate{21:38}
+\def\luogo{canale Discord / Google Classroom}
+\def\presenti{LC, GS, AC, AD, SDM, MI, TG, DR}
+\def\timekeeper{TG}
+\def\minutemaker{MI}
 \def\assentigiustificati{}
 \def\primaryfacilitator{LC, GS}
 \def\assentinongiustificati{}
@@ -63,123 +63,213 @@
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{Minute}
-\newcommand{\docversion}{23102026}
+\newcommand{\docversion}{30102026}
 % -----------------------------
 
 \begin{document}
-
-    % ---------- Frontespizio ----------
-
-    \begin{center}
-        {\Huge\bfseries\color{h4hblue} MINUTA}\\[0.8em]
-        {\LARGE\bfseries Human 4 Human}\\[0.5em]
-        {\large\itshape "Il tuo tempo non è gratis"}
-    \end{center}
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.45\linewidth]{images/H44_logo_noBG.png}
-    \end{figure}
-
-    \vspace{1em}
-
-    \begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
-        \toprule
-        \hrow \hd{Campo} & \hd{Valore} \\
-        \midrule
-        Team identifier & C11 \\
-        Team name & Human4Human \\
-        Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
-        Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
-        Data & \minutedate \\
-        Inizio & \startdate \\
-        Fine & \enddate \\
-        Luogo & \luogo \\
-        Primary Facilitator & \primaryfacilitator \\
-        Presenti & \presenti \\
-        Timekeeper & \timekeeper \\
-        Minute Maker & \minutemaker \\
-        Assenti Giustificati & \assentigiustificati \\
-        Assenti Non Giustificati & \assentinongiustificati \\
-        \bottomrule
-    \end{tabularx}
-
-    \newpage
-
-    \section{Glossario}
-
-    \begin{tabularx}{\textwidth}{@{}L{4.2cm}Y@{}}
-        \toprule
-        \hrow \hd{Sigla} & \hd{Significato} \\
-        \midrule
-        PM & Project Manager \\
-        RACI & Responsible, Accountable, Consulted, Informed \\
-        RAD & Requirements Analysis Document \\
-        MVP & Minimum Viable Product \\
-        REQ-NF & Requisito Non Funzionale \\
-        LC / GS & Lucageneroso Cammarota / Giuseppe Sabetta \\
-        AC / AD / SDM / TG/ DR  & Alessandro Coraggio / Alessandro D’Apolito / Simone De Martino / Michele Iervolino/ Thomas Giordano / Daniele Rienzi \\
-        TM & Team Member \\
-        \bottomrule
-    \end{tabularx}
-
-    \section{Obiettivo}
-    L'obiettivo del meeting è lo svolgimento della \textbf{Sprint Review 1}: presentazione del Team Contract e del RAD da parte del team, analisi dei criteri di valutazione e premialità stabiliti dai PM, discussione sui requisiti funzionali/non funzionali e pianificazione delle attività per il completamento del RAD entro la settimana successiva.
-
-    \section{Comunicazione}
-    \begin{itemize}
-        \item \textbf{5 min 15 sec -- Apertura}: Accoglienza, verifica delle presenze e introduzione all'ordine del giorno dello Sprint Review 1.
-        \item \textbf{6 min 26 sec -- Revisione Team Contract}: Presentazione del Team Contract a cura di Alessandro Coraggio. Il contratto è stato modellato partendo dal materiale fornito con personalizzazioni del team. Il documento è stato ufficialmente \textbf{APPROVATO}.
-        \item \textbf{8 min -- Criteri di Premialità}: Lucageneroso Cammarota illustra i criteri di premialità e la griglia di valutazione per garantire massima trasparenza e identificare i punti di miglioramento a fine sprint. Viene indicata l'integrazione del file Excel di valutazione nel Team Contract.
-        \item \textbf{55 min 13 sec -- Revisione RAD}:
-        \begin{itemize}
-            \item \textbf{Organizzazione e Strumenti}: Suddivisione equa delle task. Riscontro positivo sull'uso di LaTeX/Overleaf, con supporto offerto dai PM per risolvere piccole difficoltà formali.
-            \item \textbf{Sezioni 1, 2, 3 e 4}: La Sezione 2 segue il template BUG. Nella Sezione 3 è stata apprezzata l'originalità e l'unicità dell'app, con consiglio di ridurre gli elenchi puntati. La Sezione 4 presenta requisiti ben strutturati e precisi.
-            \item \textbf{Discussione Requisiti}: Focus su \texttt{REQ-NF-PER-03} e \texttt{REQ-NF-PER-04} (attualmente a priorità MEDIO). Consigliato di portare \texttt{REQ-NF-PER-04} ad ALTA e \texttt{REQ-NF-PER-03} a BASSA.
-        \end{itemize}
-        \item \textbf{25 min -- Decisioni Finali, Ruoli e Responsabilità}:
-        \begin{itemize}
-            \item Refactoring delle priorità di performance, scorporo del \texttt{REQ-NF-PER-04} e inserimento di criteri verificabili per la privacy.
-            \item Assegnazione dei casi d'uso individuali (1 per ciascun TM):
+	
+	% ---------- Frontespizio ----------
+	
+	\begin{center}
+		{\Huge\bfseries\color{h4hblue} MINUTA}\\[0.8em]
+		{\LARGE\bfseries Human 4 Human}\\[0.5em]
+		{\large\itshape "Il tuo tempo non è gratis"}
+	\end{center}
+	
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=0.45\linewidth]{images/H44_logo_noBG.png}
+	\end{figure}
+	
+	\vspace{1em}
+	
+	\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
+		\toprule
+		\hrow \hd{Campo} & \hd{Valore} \\
+		\midrule
+		Team identifier & C11 \\
+		Team name & Human4Human \\
+		Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
+		Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
+		Data & \minutedate \\
+		Inizio & \startdate \\
+		Fine & \enddate \\
+		Luogo & \luogo \\
+		Primary Facilitator & \primaryfacilitator \\
+		Presenti & \presenti \\
+		Timekeeper & \timekeeper \\
+		Minute Maker & \minutemaker \\
+		Assenti Giustificati & \assentigiustificati \\
+		Assenti Non Giustificati & \assentinongiustificati \\
+		\bottomrule
+	\end{tabularx}
+	
+	\newpage
+	
+	\section{Glossario}
+	
+	\begin{tabularx}{\textwidth}{@{}L{4.2cm}Y@{}}
+		\toprule
+		\hrow \hd{Sigla} & \hd{Significato} \\
+		\midrule
+		BCE & Boundary, Control, Entity \\
+		DISPS & Dipartimento di Studi Politici e Sociali \\
+		GDPR & General Data Protection Regulation \\
+		MVP & Minimum Viable Product \\
+		PM & Project Manager \\
+		RACI & Responsible, Accountable, Consulted, Informed \\
+		RAD & Requirements Analysis Document \\
+		REQ-F & Requisito Funzionale \\
+		REQ-NF & Requisito Non Funzionale \\
+		WBS & Work Breakdown Structure \\
+		LC / GS & Lucageneroso Cammarota / Giuseppe Sabetta \\
+		AC / AD / SDM / MI / TG / DR  & Alessandro Coraggio / Alessandro D’Apolito / Simone De Martino / Michele Iervolino / Thomas Giordano / Daniele Rienzi \\
+		\bottomrule
+	\end{tabularx}
+	
+	\section{Obiettivo}
+	Revisionare gli artefatti prodotti dal precedente sprint sulla base dei feedback forniti dai PM, definire le scelte tecnologiche e metodologiche (stack React + Spring, adozione di LaTeX e YouTrack), garantire il rispetto del vincolo orario e la tutela del benessere del team, fare il punto sulla collaborazione con il DISPS e pianificare i prossimi deliverables.
+	
+	\section{Comunicazione}
+	\begin{itemize}
+		\item \textbf{14 min -- Inizio meeting}: Viene riconosciuto che il team ha rispettato le scadenze e completato le consegne previste, trovandosi in anticipo rispetto alla tabella di marcia didattica.
+		\item \textbf{2 min -- Retrospettiva dello Sprint}: Discussione sulle modalità di lavoro adottate nel corso dello sprint, in particolare l'organizzazione per coppie nello sviluppo dei Sequence Diagram e la compilazione delle tabelle BCE e del modello degli oggetti. 
+		\item \textbf{3 min -- Invio Documenti di Feedback}: Condivisione da parte dei PM dei file SR2\_feedback.pdf e H4H\_Abstract\_v2.1.pdf sul canale Discord.
+		\item \textbf{47 min -- Presentazione del Documento SR2\_feedback.pdf}: 
             \begin{itemize}
-                \item REQ-F-ACC-01: Michele Iervolino
-                \item REQ-F-ACC-02: Alessandro D'Apolito
-                \item REQ-F-CON-01: Daniele Rienzi
-                \item REQ-F-REL-01: Alessandro Coraggio
-                \item REQ-F-REL-02: Thomas Giordano
-                \item REQ-F-BEN-01: Simone De Martino
+                \item \textbf{Attori e Requisiti Funzionali}:
+                    \begin{itemize}
+                        \item Non è prevista la figura dell'utente Admin: va aggiunta come attore, con requisiti funzionali formulati nella forma ``L'Admin deve poter\ldots''.
+                        \item Vanno aggiunti uno o più scenari dedicati all'Admin.
+                        \item Ogni attore deve essere presentato negli scenari indicando nome, ruolo e stato rispetto al sistema.
+                        \item Ogni funzionalità espressa in uno use case o in uno scenario deve essere riportata anche nei REQ-F.
+                        \item Nel requisito ACC-01 va aggiunto il nickname.
+                    \end{itemize}
+                \item \textbf{Fonti e Glossario}: Necessità di verificare l'esattezza dei riferimenti al GDPR e di indicare fonti e riferimenti in modo molto più puntuale (es. ``Articolo 5 del GDPR''). Punto da chiarire: l'articolo 5 risulta indicato come fonte, mentre l'articolo 32 no. Il glossario va arricchito con i termini specifici del dominio applicativo (es. follow, follower).
+                \item \textbf{Livello di Astrazione degli Scenari}: Gli scenari devono collocarsi nel dominio applicativo piuttosto che in quello della soluzione, adottando rigorosamente il linguaggio dell'utente, descrivendo le azioni visibili e i riscontri dell'interfaccia ed evitando termini tecnici o legati al dominio della soluzione.
+                \item \textbf{Requisiti Speciali e Flussi Alternativi}: I requisiti speciali devono essere standardizzati. I flussi alternativi definiti negli scenari devono essere tracciati come requisiti funzionali/non funzionali con ID univoco. Le funzionalità non essenziali per l'MVP devono avere priorità bassa. Le notifiche rimangono temporaneamente congelate per lo scope.
+                \item \textbf{Range del Limite Giornaliero}: Il requisito BEN-01 va modificato specificando un limite minimo e un limite massimo per il tempo di utilizzo giornaliero. Il minimo è deciso dal team; il massimo dovrà essere coerente con le indicazioni che fornirà in futuro il DISPS.
+                \item \textbf{Modello degli Oggetti e BCE}: Database e Sistema non devono figurare come entità né come attore. Le entità rappresentano esclusivamente i dati di cui si vuole mantenere la persistenza. È stata valutata la possibilità di accorpare o razionalizzare i boundary della scheda profilo.
             \end{itemize}
-            \item Indicazioni operative: pullare la repository su VS Code con estensione LaTeX e creare un canale Discord per lo scambio di file.
-        \end{itemize}
-        \item \textbf{4 min 7 sec -- Aggiornamenti Dipartimento di Sociologia e Consegne}: Allineamento sulle integrazioni e fonti del DISPS in attesa di ricezione, e pianificazione delle scadenze imminenti per la consegna del RAD completo per la settimana successiva.
-        \item \textbf{10 min 36 sec -- Sprint Retrospective}: Discussione sull'andamento generale dello sprint: esito ampiamente positivo, ottima tracciabilità grazie al linguaggio del seminario.
-        \item \textbf{4 min 40 sec -- Saluti}: Conclusione del meeting e saluti finali.
+        \item \textbf{3 min -- Vincolo Orario e Benessere Mentale}: Richiamo al rispetto del budget di 40-50 ore complessive di lavoro per il progetto. I PM sottolineano l'importanza del benessere mentale del team ed evitano sovraccarichi in vista dell'imminente prova intercorso.
+        \item \textbf{9 min -- Scelta dello Stack Tecnologico e Piattaforma}: Confronto approfondito tra le tecnologie note e lo stack proposto dai PM. Il team concorda che apprendere uno stack moderno rappresenti un elevato valore professionale ed eviti il ricorso a tecnologie obsolete. L'MVP si focalizzerà su una Web App, rinviando la versione mobile a sviluppi futuri.
+        \item  \textbf{3 min -- Strumenti di Documentazione (LaTeX)}: Il team conferma l'entusiasmo per l'uso di LaTeX rispetto ai classici editor di testo, apprezzandone il determinismo, la resa grafica professionale e la gestibilità modulare attraverso comandi.
+        \item \textbf{4 min -- Integrazione Git e Strumenti}: Analisi delle difficoltà incontrate nella gestione coordinata della repository Git in combinazione con LaTeX.
+        \item \textbf{7 min -- Transizione a YouTrack}: Presentazione di YouTrack, che sostituisce ufficialmente Trello. Il nuovo tool consentirà di gestire in un'unica piattaforma board di Sprint, Work Package, matrice RACI, dipendenze temporali e assegnazione di responsabilità. È emerso il quesito se inserire YouTrack nel Team Contract.
+        \item \textbf{1 min -- Collaborazione con il Dipartimento di Studi Politici e Sociali (DISPS)}: Illustrato l'esito del meeting con la Prof.ssa Vitale e i dottorandi del DISPS; questi ultimi parteciperanno alla fase di requirements elicitation e alla successiva Quality Assurance tramite test di usabilità ed efficacia con gruppi campione.
+        \item \textbf{19 min -- Domande e Discussione Aperta}: 
+            \begin{itemize}
+                \item \textbf{Concorrenza}: L'analisi dei competitor del RAD (es. BlueSky) è confermata come fattore positivo per identificare lacune di usabilità e gestione della privacy.
+                \item \textbf{Visione del Social ed Alfabetizzazione}: Brainstorming su bacheche tematiche utili, consapevolezza nell'uso del tempo e funzionalità di alfabetizzazione.
+                \item \textbf{Tirocinio e Tesi}: Chiarite le opzioni di tirocinio interno/esterno e la possibilità di proseguire lo sviluppo del progetto come lavoro di tesi con il supporto di docenti di riferimento.
+            \end{itemize}
+        \item \textbf{26 min -- Scadenze, Gestione della problematica Git e Conclusioni}: 
+            \begin{itemize}
+                \item \textbf{Pianificazione Scadenze}: Accolta la richiesta del team di mantenere libero il weekend del 31 ottobre - 1 novembre per lo studio dell'intercorso. Le scadenze dettagliate e i Work Package saranno formalizzati nel planning di lunedì 2 novembre. Per lo sprint successivo è prevista l'introduzione degli insiemi di Use Case (in sostituzione della dicitura ``Use Case Model'', terminologia da confermare) e del Diagramma degli Attori.
+                \item \textbf{Risoluzione Conflitto Git}: Discussione tecnica guidata sulla risoluzione dei conflitti di merge relativi al RAD (riallineamento tra le versioni 1.0 - 1.1 - 1.2 su GitHub).
+                \item \textbf{Conclusioni}: Chiusura del meeting alle ore 21:38.
+            \end{itemize}
+	\end{itemize}
+	
+	\section{Status}
+	
+	\subsection{Tasks}
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{l|l|p{5.5cm}|l|l}
+			\hline
+			Task Number & Date Open & Description & Due Date & Priority \\
+			\hline
+			 1 & 30/10/2026 & Revisione del RAD e degli artefatti in base al documento SR2\_feedback.pdf & 02/11/2026 & Alta \\
+             \hline
+			 2 & 30/10/2026 & Realizzazione degli insiemi di Use Case e del Diagramma degli Attori & Prossimo Sprint & Alta \\
+             \hline
+			 3 & 30/10/2026 & Inserimento dell'attore Admin, definizione dei relativi REQ-F (``L'Admin deve poter\ldots'') e scrittura degli scenari dedicati & Prossimo Sprint & Alta \\
+             \hline
+			 4 & 30/10/2026 & Aggiunta del nickname al requisito ACC-01 e riporto nei REQ-F di tutte le funzionalità espresse in use case e scenari & Prossimo Sprint & Alta \\
+             \hline
+			 5 & 30/10/2026 & Standardizzazione dei requisiti speciali e tracciamento dei flussi alternativi come requisiti con ID univoco & Prossimo Sprint & Alta \\
+             \hline
+			 6 & 30/10/2026 & Modifica del requisito BEN-01 con definizione del limite minimo e massimo giornaliero & Prossimo Sprint & Media \\
+             \hline
+			 7 & 30/10/2026 & Revisione del modello degli oggetti e delle tabelle BCE (rimozione di Database e Sistema come entità, razionalizzazione dei boundary della scheda profilo) & Prossimo Sprint & Alta \\
+             \hline
+			 8 & 30/10/2026 & Aggiornamento dei Work Package della Sezione 2 della WBS su YouTrack & 02/11/2026 & Alta \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	\subsection{Action Items}
+	
+	\begin{table}[H]
+    \centering
+    \begin{tabular}{l|l|p{4.5cm}|l|l}
+        \hline
+        Action Item & Date Open & Description & Due Date & Priority \\
+        \hline
+        01 & 30/10/2026 & Riformulare gli scenari in linguaggio utente, eliminando dettagli del dominio della soluzione e presentando ogni attore con nome, ruolo e stato rispetto al sistema & Prossimo Sprint & Alta \\
+        \hline
+        02 & 30/10/2026 & Verificare la correttezza dei riferimenti GDPR citando gli articoli in modo puntuale (chiarendo il caso art. 5 / art. 32) e integrare il glossario (es. follow/follower) & Prossimo Sprint & Media \\
+        \hline
+        03 & 30/10/2026 & Allineare la storia dei commit su Git senza perdita di dati & 02/11/2026 & Alta \\
+        \hline
+        04 & 30/10/2026 & Assegnazione dei Work Package e definizione delle scadenze al planning & 02/11/2026 & Alta \\
+        \hline
+        05 & 30/10/2026 & Concordare con il DISPS il valore massimo del limite giornaliero (BEN-01) & Da definire & Media \\
+        \hline
+        06 & 30/10/2026 & Valutare l'inserimento di YouTrack nel Team Contract & Da definire & Media \\
+        \hline
+    \end{tabular}
+	\end{table}
+
+	\section{Discussion}
+    \subsection{Scelta Progettuale -- Stack Tecnologico}
+    \textbf{9 min - Stack Tecnologico Web App MVP}
+    \begin{itemize}
+        \item \textbf{Opzione A -- React + Spring}: Sviluppo dell'MVP come Web App basata su React per il frontend e Spring per il backend.
+            \begin{itemize}
+                \item \textit{Pro}: Stack ampiamente richiesto dal mercato del lavoro, modulare, adatto sia all'MVP che ad estensioni future.
+                \item \textit{Contro}: Richiede un effort iniziale di apprendimento e formazione.
+            \end{itemize}
+        \item \textbf{Opzione B -- Stack Tradizionale Didattico - Servlet/JSP}: Utilizzo di tecnologie già viste nei corsi universitari.
+            \begin{itemize}
+                \item \textit{Pro}: Nessun effort per l'apprendimento di nuove tecnologie.
+                \item \textit{Contro}: Tecnologie datate, effort di sviluppo comunque presente senza reale valore aggiunto nel curriculum.
+            \end{itemize}
     \end{itemize}
+    \textbf{Esito}: Confermata l'opzione A (React + Spring).
 
-    \section{Status}
+    \subsection{Scelta Progettuale -- Strumento di Documentazione}
+    \textbf{3 min - Strumento di documentazione}
+    \begin{itemize}
+        \item \textbf{Opzione A -- LaTeX}: Redazione della documentazione in codice LaTeX versionato su GitHub.
+            \begin{itemize}
+                \item \textit{Pro}: Resa grafica professionale, struttura deterministica e gestione tramite comandi/variabili.
+                \item \textit{Contro}: Richiede coordinamento nella gestione dei branch e dei conflitti Git.
+            \end{itemize}
+        \item \textbf{Opzione B -- Editor di testi tradizionali}: Utilizzo di editor testuali tradizionali come Word o Google Docs.
+            \begin{itemize}
+                \item \textit{Pro}: Immediato nell'uso.
+                \item \textit{Contro}: Bassa consistenza grafica e formattazione non deterministica.
+            \end{itemize}
+    \end{itemize}
+    \textbf{Esito}: Confermata l'opzione A (LaTeX).
 
-    \subsection{Tasks}
+    \subsection{Scelta Progettuale -- Strumento di Project Management}
+    \textbf{7 min - Strumento di Project Management}: Transizione immediata da Trello a YouTrack per la gestione integrata di Board di Sprint, Work Package, matrice RACI, dipendenze e scadenze.
 
-    \begin{table}[H]
-        \centering
-        \begin{tabular}{l|l|p{5.5cm}|l|l}
-            \hline
-            Task Number & Date Open & Description & Due Date & Priority \\
-            \hline
-            1 & 19/10/2026 & Presentazione Team Contract e prima stesura RAD & 23/10/2026 & Alta \\
-            \hline
-            2 & 23/10/2026 & Completamento RAD, Use Cases individuali e refactoring REQ-NF & 30/10/2026 & Alta \\
-            \hline
-        \end{tabular}
-    \end{table}
+    \textbf{Esito}: Confermata la transizione da Trello a YouTrack.
 
-    \section{Discussion}
-    \textbf{Valutazione Generale dello Sprint}: Lo sprint si è concluso con esito eccellente. Il Glossario, le sezioni relative al sistema/competitors e l'analisi dei requisiti hanno riscontrato il pieno gradimento dei PM. L'adozione del linguaggio del seminario ha garantito un'elevata tracciabilità dei requisiti.
+    \textbf{Punto aperto}: Valutare l'inserimento di YouTrack nel Team Contract (Action Item 06).
 
-    \section{Wrap Up}
-    La sessione si è conclusa con l'approvazione del Team Contract, la validazione della struttura attuale del RAD e l'assegnazione delle task individuali (1 caso d'uso per ogni TM) per completare definitivamente il documento entro il prossimo meeting.
+	\section{Wrap Up}
+	Il meeting ha consentito di analizzare tutti i punti di miglioramento richiesti per la documentazione RAD e gli artefatti correlati. È stata definita con chiarezza l'organizzazione dei prossimi passaggi, approvando la richiesta del team di dedicare il weekend allo studio individuale e fissando il planning operativo per lunedì 2 novembre. Restano aperti i seguenti punti: chiarimento sul riferimento agli articoli 5 e 32 del GDPR, definizione del valore massimo di BEN-01 d'intesa con il DISPS e inserimento di YouTrack nel Team Contract.
+	
+	\section{Meeting Critique}
+	La discussione sulla risoluzione del blocco Git si è prolungata oltre l'orario previsto ed è stata completata sul canale Discord, riducendo il tempo a disposizione per l'analisi di dettaglio dei diagrammi di classe e di sequenza, la cui revisione approfondita è stata rinviata al meeting di lunedì 2 novembre.
 
-    \section{Meeting Critique}
-    La gestione dei tempi è stata ben distribuita tra la presentazione formale e la discussione dei requisiti. Sarà opportuno monitorare con maggiore attenzione l'uniformità della sintassi LaTeX tra i vari membri.
+    \section{Data e Ora del Prossimo Meeting}
+    Prossimo meeting: \textbf{Lunedì 2 Novembre 2026}
 
 \end{document}
