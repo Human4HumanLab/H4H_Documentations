@@ -120,26 +120,36 @@
         UCD & Use Case Diagram \\
         UC & Use Case \\
         SC & State Chart\\
+		ADG & Activity Diagram \\
+		AI & Action Item \\
 		LC / GS & Lucageneroso Cammarota / Giuseppe Sabetta \\
 		AC / AD / SDM / MI / TG / DR  & Alessandro Coraggio / Alessandro D’Apolito / Simone De Martino / Michele Iervolino / Thomas Giordano / Daniele Rienzi \\
 		\bottomrule
 	\end{tabularx}
 	
 	\section{Obiettivo}
-	Revisione degli artefatti prodotti dal team durante la precedente settimana, fare un resoconto sulla situazione anomala ed il consistente ritardo da parte team con conseguenti motivazioni, chiarimenti sulle ripercussioni che tale ritardo avrà sulle tabelle di valutazione personale. Confronto sulla gestione delle prossime scadenze, e suddivisione dei WP.
-	% -- controllare se devi aggiungere ulteriori cose all'obiettivo, controlla ed elimina/modifica ulteriori commenti
+	Revisione degli artefatti prodotti dal team durante la precedente settimana, fare un resoconto sulla situazione anomala ed il consistente ritardo da parte del team con conseguenti motivazioni, chiarimenti sulle ripercussioni che tale ritardo avrà sulle tabelle di valutazione personale. Confronto sulla gestione delle prossime scadenze, e suddivisione dei WP.
+
 	\section{Comunicazione}
 	\begin{itemize}
-		\item \textbf{2 min -- Presentazione meeting}: Recap delle scadenze e degli obiettivi che dovevano essere affrontati.\\
-		\item \textbf{20 min -- Retrospettiva dello Sprint}: Discussione sulle difficoltà trovate durante lo sprint, motivi del ritardo nella consegna dei delivarables, delucidazione sulla coesione e collaborazione inter e intra sottoteam, spiegazione su come i due TL (AC, AD) hanno comunicato per suddividere il lavoro fra sottoteam.\\
-		\item \textbf{8 min -- Discussione YouTrack}: Chiarimenti su come i TM (e dunque i sottoteam) hanno usato YouTrack per suddividersi le task, consigli e delucidazioni da parte dei PM su come efficientare questa parte di lavoro. Ulteriori spiegazioni su come gestire le task suddividendole in modo efficace tra asincrone e sincrone in modo tale da ottimizzare sia il tempo dedicato al progetto individualmente che di gruppo.\\
-		\item \textbf{57 min -- Revisione e consigli sui deliverables finora svolti}: \\
+		\item \textbf{2 min -- Presentazione meeting}: Recap delle scadenze e degli obiettivi che dovevano essere affrontati.
+		\item \textbf{20 min -- Retrospettiva dello Sprint}: Discussione sulle difficoltà trovate durante lo sprint, motivi del ritardo nella consegna dei deliverables, delucidazione sulla coesione e collaborazione inter e intra sottoteam, spiegazione su come i due TL (AC, AD) hanno comunicato per suddividere il lavoro fra sottoteam.
+		\item \textbf{8 min -- Discussione YouTrack}: Chiarimenti su come i TM (e dunque i sottoteam) hanno usato YouTrack per suddividersi le task, consigli e delucidazioni da parte dei PM su come efficientare questa parte di lavoro. Ulteriori spiegazioni su come gestire le task suddividendole in modo efficace tra asincrone e sincrone in modo tale da ottimizzare sia il tempo dedicato al progetto individualmente che di gruppo.
+		\item \textbf{57 min -- Revisione e consigli sui deliverables finora svolti}:
             \begin{itemize}
-                \item Eliminare eventuali refusi presenti nel RAD.
-                \item 
+                \item \textbf{Eliminare eventuali refusi presenti nel RAD.}
+                \item \textbf{Standardizzazione dei Requisiti e Allineamento RMP (AI 01, 04, 10)}: 
+                    uniformare la nomenclatura di tutti i requisiti adottando rigorosamente l'identificativo standard (\texttt{REQ-F-XYZ-NM}); riclassificare il vincolo sui formati multimediali (conversione di \texttt{REQ-NF-USA-07} in requisito funzionale che vieti esplicitamente i file MP4) e recepire tempestivamente l'intero impianto di modifiche all'interno del Requirements Management Plan (RMP).
+                \item \textbf{Perfezionamento dei Casi d'Uso e dei Diagrammi UCD (AI 02, 05, 07, 08, 09)}: 
+                    rettificare la semantica del modulo ACC correggendo la relazione del ripristino password da \texttt{<<include>>} a \texttt{<<extend>>} (con inversione della freccia e definizione dell'Extension Point \texttt{"PasswordDimenticata"}); integrare l'inserimento del \textit{nickname} in \texttt{UC-ACC-01}; eliminare il supporto ai caricamenti MP4 in \texttt{UC-CON-01} e risolvere l'inconsistenza logica in \texttt{UC-REL-01} tra Entry Condition e Scenario Alternativo II (presenza su Home vs pagina da seguire).
+                \item \textbf{Riorganizzazione della Modellazione Dinamica: SC e ADG (AI 03, 12, 13, 15, 16, 17)}: 
+                    garantire il rispetto del vincolo accademico con un totale tassativo di 3 diagrammi dinamici (ripartizione $2+1$ tra ADG e SC), assicurando che siano altamente rappresentativi e che esplicitino chiaramente l'oggetto di interesse modellato (es. Utente, Profilo, Contenuto). A livello di State Chart: verificare e decidere tramite fonti la permanenza del box \textit{"Home"} rimuovendo in ogni caso la dicitura \textit{"feed"}; sostituire le etichette di transizione passive con verbi all'infinito (es. \textit{"<<smetti di seguire>>"} nel blocco Profilo) e correggere il refuso grafico nel blocco Pubblicazione spostando la dicitura \textit{"<<Salva come bozza...>>"} a destra della freccia uscente dal box \textit{"Compilazione"}.
+                \item \textbf{Consistenza Documentale, Pregressi e Razionali (AI 06, 11, 14)}: 
+                    eseguire un controllo a tappeto di consistenza intradocumentale e interdocumentale, applicando puntualmente tutte le correzioni rimaste in sospeso dai documenti di revisione pregressi (\textit{"S2R\_feedback.pdf"} e \textit{"mainrecap\_riunione\_30\_ottobre\_2026.pdf"}); formalizzare e corredare ogni decisione progettuale o architetturale rilevante con adeguati razionali motivazionali.
             \end{itemize}
-           
-        \item \textbf{Conclusioni}: Avvio alle conclusioni e chiusura del meeting alle ore 21:16.
+        \item \textbf{12 min -- Discussioni su scadenze prossime}: Alcuni artefatti e specialmente il RAD devono essere ad un punto consistente e semi completo nella data del 13/11/2026. 
+        \item \textbf{5 min -- Accenno griglie di valutazione}: I PM stanno lavorando per elaborare le valutazioni personali. Diversamente dagli altri gruppi, le nostre valutazioni saranno presentate individualmente in data lunedì 09/11/2026. I PM si sono riservati il diritto di prendersi del tempo in più per raccogliere le ultimissime informazioni e fornire una valutazione chiara e completa di ogni TM.
+        \item \textbf{2 min -- Conclusioni}: Avvio alle conclusioni e chiusura del meeting alle ore 21:16.
 	\end{itemize}
 	
 	\section{Status}
@@ -152,11 +162,11 @@
 			\hline
 			Task Number & Date Open & Description & Due Date & Priority \\
 			\hline
-			 01 & 06/11/2026 & Revisione  e completamento del RAD & 15/11/2026 & Alta \\
+			01 & 06/11/2026 & Revisione e completamento del RAD & 13/11/2026 & Molto Alta \\
             \hline
-             02 & 06/11/2026 & Creazione del diagramma degli attori & 15/11/2026 & Alta \\
+            02 & 06/11/2026 & Creazione del diagramma degli attori & 13/11/2026 & Molto Alta \\
             \hline
-            03 & 30/11/2026 & Creazine del mockup della piattaforma & 15/11/2026 & Alta \\
+            03 & 30/10/2026 & Creazione del mockup della piattaforma & 13/11/2026 & Molto Alta \\
             \hline
 		\end{tabular}
 	\end{table}
@@ -169,65 +179,71 @@
         \hline
         Action Item & Date Open & Description & Due Date & Priority \\
         \hline
-        01 & 06/11/2026 & Inserire le modifiche apportate ai requisiti nel RMP & 15/11/2026 & Molto Alta\\
+        01 & 06/11/2026 & Inserire le modifiche apportate ai requisiti nel RMP & 13/11/2026 & Molto Alta\\
         \hline
-        02 & 06/11/2026 & Nello UCD modulo ACC modificare la relazione di <<include>> di ripristino password come una relazione di <<extend>> con relativa modifica della freccia che lo accompagna & 15/11/2026 & Alta \\
+        02 & 06/11/2026 & Nello UCD modulo ACC modificare la relazione di <<include>> di ripristino password come una relazione di <<extend>> con relativa modifica della freccia che lo accompagna & 13/11/2026 & Alta \\
         \hline
-        03 & 06/11/2026 & Nello SC eliminare "feed" dal rettangolo che contiene "Home" & 15/11/2026  & Alta \\
+        03 & 06/11/2026 & Nello SC eliminare "feed" dal rettangolo che contiene "Home" (se il rettangolo "Home" si lascia, vedi AI 17) & 13/11/2026 & Alta \\
         \hline
-        04 & 06/11/2026 & Trovare e modificare tutti i riferimenti ai requisiti nominandoli tramite id (REQ-F-XYZ-NM) come da standard &  15/11/2026 & Alta \\
+        04 & 06/11/2026 & Trovare e modificare tutti i riferimenti ai requisiti nominandoli tramite id (REQ-F-XYZ-NM) come da standard & 13/11/2026 & Alta \\
         \hline
-        05 & 30/11/2026 & Aggiungere allo UC-ACC-01 la possibilità da parte dell'utente di inserire il nickname & 15/11/2026 & Molto Alta \\
+        05 & 30/10/2026 & Aggiungere allo UC-ACC-01 la possibilità da parte dell'utente di inserire il nickname & 13/11/2026 & Molto Alta \\
         \hline
-        06 & 30/11/2026 & Applicare le rispettive modiche, agli artefatti che ricadono sotto la propria responsaiblità, già fatte presenti nei documenti "S2R\_feedback.pdf" e "mainrecap\_ riunione\_30\_ottobre\_2026.pdf" presenti nel canale discors "meeting" & Molto Alta \\
+        06 & 30/10/2026 & Applicare le rispettive modifiche agli artefatti che ricadono sotto la propria responsabilità, già fatte presenti nei documenti \texttt{S2R\_feedback.pdf} e \texttt{mainrecap\_riunione\_30\_ottobre\_2026.pdf} presenti nel canale Discord ``meeting'' & 13/11/2026 & Molto Alta \\
         \hline
-        07 & 06/11/2026 & Rimodellare lo UC-REL-01 con lo scopo di modificare l' inconsistenza creatasi fra l'Entry Condition e il II Scenario/Flusso di eventi Alternativo (se si trova sulla pagina da seguire, non si trova nella home) & 15/11/2026 & Alta \\
+        07 & 06/11/2026 & Rimodellare lo UC-REL-01 con lo scopo di modificare l'inconsistenza creatasi fra l'Entry Condition e il II Scenario/Flusso di eventi Alternativo (se si trova sulla pagina da seguire, non si trova nella home) & 13/11/2026 & Alta \\
         \hline
-        08 & 06/11/2026 & Aggiungere una relazione di <<Extend>> allo UCD modulo "ACC" aggiungendo "PasswordDimenticata" com Extesion Point & 15/11/2026 & Alta \\
+        08 & 06/11/2026 & Aggiungere una relazione di <<Extend>> allo UCD modulo "ACC" aggiungendo "PasswordDimenticata" come Extension Point & 13/11/2026 & Alta \\
         \hline
-        09 & 06/11/2026 & Eliminare dallo UC-CON-01 la possibilità di caricare contenuti mp4 & 15/11/2026 & Alta \\
+	\end{tabular}
+	\end{table}
+
+	\newpage
+
+	\begin{table}[H]
+    \centering
+    \begin{tabular}{l|l|p{4.5cm}|l|l}
         \hline
+        Action Item & Date Open & Description & Due Date & Priority \\
+		\hline
+		09 & 06/11/2026 & Eliminare dallo UC-CON-01 la possibilità di caricare contenuti mp4 & 13/11/2026 & Alta \\
+		\hline
+		10 & 06/11/2026 & Eliminare il REQ-NF-USA-07 e farlo diventare un requisito funzionale, il sistema non deve ammettere formati mp4 & 13/11/2026 & Alta \\
+		\hline
+		11 & 06/11/2026 & Considerare e verificare la correttezza e la consistenza sia interdocumentale che intradocumentale & 13/11/2026 & Molto Alta \\
+		\hline
+		12 & 06/11/2026 & Rispettare il vincolo tecnico imposto dai professori: la somma degli ADG e degli SC deve essere 3 (scegliamo noi se 2 ADG e 1 SC o viceversa). Attenzione ai diagrammi: devono essere rappresentativi (per ogni diagramma, pensare bene in quali stati può trovarsi l'oggetto di interesse)! & 13/11/2026 & Molto Alta \\
+        \hline
+		13 & 06/11/2026 & Aggiungere il soggetto di interesse allo (o agli) SC (Utente, profilo, contenuto...). & 13/11/2026 & Alta\\
+		\hline
+		14 & 06/11/2026 & Creare razionali sulle decisioni importanti motivandole & 13/11/2026 & Alta\\
+		\hline
+		15 & 06/11/2026 & Nello SC, nel blocco Profilo utente (UC-CON-01, UC-REL-02) modificare "<<segui già>>" in un verbo, ad esempio "<<smetti di seguire>>" & 13/11/2026 & Alta\\
+		\hline
+		16 & 06/11/2026 & Aggiustare refuso nello SC nel blocco Pubblicazione contenuto sul box ``Compilazione''. Spostare ``<<Salva come bozza...>>'' a destra della freccia per maggiore chiarezza. & 13/11/2026 & Media\\
+		\hline
+		17 & 06/11/2026 & Consultare eventuali fonti e decidere se "Home" nello SC è da eliminare o meno & 13/11/2026 & Media \\
+		\hline
     \end{tabular}
 	\end{table}
-\newpage
+
+	\newpage
+
 	\section{Discussion}
     \subsection{Scelta Manageriale -- Come suddividerci le tasks}
     \textbf{Decisione in ambito divisione tasks}
     \begin{itemize}
         \item A seguito di discussione ci siamo confrontati su quale opzione fosse la migliore per noi e per il progetto.
     \end{itemize}
-    \textbf{Esito}: I PM si confonteranno su tale situazione e la decisione verrà presa congiuntamente.
-
-    \subsection{Scelta Progettuale -- Strumento di Documentazione}
-    \textbf{3 min - Strumento di documentazione}
-    \begin{itemize}
-        \item \textbf{Opzione A -- LaTeX}: Redazione della documentazione in codice LaTeX versionato su GitHub.
-            \begin{itemize}
-                \item \textit{Pro}: Resa grafica professionale, struttura deterministica e gestione tramite comandi/variabili.
-                \item \textit{Contro}: Richiede coordinamento nella gestione dei branch e dei conflitti Git.
-            \end{itemize}
-        \item \textbf{Opzione B -- Editor di testi tradizionali}: Utilizzo di editor testuali tradizionali come Word o Google Docs.
-            \begin{itemize}
-                \item \textit{Pro}: Immediato nell'uso.
-                \item \textit{Contro}: Bassa consistenza grafica e formattazione non deterministica.
-            \end{itemize}
-    \end{itemize}
-    \textbf{Esito}: Confermata l'opzione A (LaTeX).
-
-    \subsection{Scelta Progettuale -- Strumento di Project Management}
-    \textbf{7 min - Strumento di Project Management}: Transizione immediata da Trello a YouTrack per la gestione integrata di Board di Sprint, Work Package, matrice RACI, dipendenze e scadenze.
-
-    \textbf{Esito}: Confermata la transizione da Trello a YouTrack.
-
-    \textbf{Punto aperto}: Valutare l'inserimento di YouTrack nel Team Contract (Action Item 06).
+    \textbf{Esito}: I PM si confronteranno su tale situazione e la decisione verrà presa congiuntamente.
 
 	\section{Wrap Up}
-	Il meeting ha consentito di analizzare tutti i punti di miglioramento richiesti per la documentazione RAD e gli artefatti correlati. È stata definita con chiarezza l'organizzazione dei prossimi passaggi, approvando la richiesta del team di dedicare il weekend allo studio individuale e fissando il planning operativo per lunedì 2 novembre. Restano aperti i seguenti punti: chiarimento sul riferimento agli articoli 5 e 32 del GDPR, definizione del valore massimo di BEN-01 d'intesa con il DISPS e inserimento di YouTrack nel Team Contract.
+	Il meeting ha consentito di analizzare tutti i punti di miglioramento richiesti per la documentazione RAD e gli artefatti correlati. È stata definita con chiarezza l'organizzazione dei prossimi passaggi, approvando la richiesta del team di dedicare il weekend allo studio individuale e calendarizzando le attività operative per rispettare le scadenze del 13 novembre (completamento del RAD, diagramma degli attori e mockup). Restano aperti i seguenti punti: decisione congiunta dei PM in merito alla ripartizione dei task su YouTrack, scioglimento del dubbio sulla permanenza dello stato ``Home'' nello SC mediante consultazione di fonti e formalizzazione delle ripercussioni del ritardo sulle tabelle di valutazione individuale.
 	
 	\section{Meeting Critique}
-	La discussione sulla risoluzione del blocco Git si è prolungata oltre l'orario previsto ed è stata completata sul canale Discord, riducendo il tempo a disposizione per l'analisi di dettaglio dei diagrammi di classe e di sequenza, la cui revisione approfondita è stata rinviata al meeting di lunedì 2 novembre.
+	Non sono sorte particolari criticità riguardanti il meeting. La parte di revisione dei deliverables ha richiesto significativo tempo in più relativamente a quanto stabilito, tuttavia il tempo di riunione è risultato coerente con quanto definito.
 
     \section{Data e Ora del Prossimo Meeting}
-    Prossimo meeting: \textbf{Lunedì 2 Novembre 2026}
+    Prossimo meeting: \textbf{Venerdì 13 Novembre 2026 Ore 19:00}
 
 \end{document}
