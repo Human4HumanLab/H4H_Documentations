@@ -621,11 +621,11 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 	\noindent
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{3.5cm}|X|>{\bfseries\cellcolor{gray!15}}p{1.5cm}|p{2.5cm}|}
 		\hline
-		Identificativo & UC-CON-01 & Data & 25/10/2026 \\
+		Identificativo & UC-CON-01 & Data & 09/11/2026 \\
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Pubblicazione post} \\
 		\hline
-		Versione & 1.2.0 & Autore & DR \\
+		Versione & 1.3.0 & Autore & DR \\
 		\hline
 	\end{tabularx}
 	
@@ -637,15 +637,15 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		Descrizione & L'utente può pubblicare contenuti che saranno visibili a tutti gli altri utenti che lo seguono. Questi contenuti possono essere un post testuale o un immagine con didascalia. \\
 		\hline
-		Attore Principale & Utente registrato \\
+		Attore Principale & Utente autenticato \\
 		\hline
 		Attori secondari & N/A \\
 		\hline
-		Entry condition & L'utente registrato ha effettuato l'autenticazione \\ %-- (REQ-F-ACC-02) 
+		Entry condition & L'utente si trova nella homepage. \\ 
 		\hline
 		Exit condition (On success) & Il contenuto pubblicato sarà visibile sulla pagina profilo dell'utente. \\
 		\hline
-		Exit condition (On failure) & L'utente rimane autenticato ma il contenuto non è pubblicato. \\
+		Exit condition (On failure) & Il contenuto non è pubblicato. \\
 		\hline
 		Rilevanza/User Priority & Alta \\
 		\hline
@@ -665,42 +665,35 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		\multicolumn{3}{|>{\columncolor{gray!25}\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{Flusso di Eventi Principale / Scenario N.1} \\
 		\hline
-		1 & Utente registrato: & L'utente autenticato clicca sul bottone "Pubblica" \\
+		1 & Utente autenticato: & L'utente autenticato clicca sul bottone "Pubblica" \\
 		\hline
 		2 & Sistema: & Reindirizza l'utente sulla pagina di pubblicazione \\
 		\hline
-		3 & Utente registrato: & Inserisce il contenuto da pubblicare e preme "Invio"  \\
+		3 & Utente autenticato: & Inserisce il contenuto da pubblicare e preme "Invio"  \\
 		\hline
 		4 & Sistema: & Pubblica il contenuto e reindirizza l'utente alla pagina principale \\
 		\hline
         \rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi Alternativo: L'utente salva una bozza} \\
 		\hline
-		3.1 & Utente registrato: & L'utente inserisce il contenuto da pubblicare e cerca di tornare alla pagina principale \\
+		3.1 & Utente autenticato: & L'utente inserisce il contenuto da pubblicare e cerca di tornare alla pagina principale \\
 		\hline
 		3.2 & Sistema: & Manda un avviso che chiede all'utente se intende salvare il contenuto inserito per pubblicarlo successivamente e presenta due bottoni: "Salva come Bozza" o "Elimina" \\
 		\hline
-    	3.3 & Utente registrato: & Sceglie l'opzione "Salva come Bozza" \\
+    	3.3 & Utente autenticato: & Sceglie l'opzione "Salva come Bozza" \\
 		\hline
 		3.4 & Sistema: & Salva il contenuto caricato in precedenza e reindirizza l'utente alla pagina principale \\
 		\hline
 		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: L'utente non è autenticato} \\
+		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: L'utente carica un file sbagliato} \\
 		\hline
-		1.1 & Utente registrato: & L'utente non autenticato clicca sul bottone "Pubblica" \\
-		\hline
-		1.2 & Sistema: & Manda un avviso di errore che comunica all'utente di non essere autentificato e lo reindirizza alla pagina di login \\
-		\hline
-		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi di ERRORE: L'utente carica un file sbagliato} \\
-		\hline
-		3.1 & Utente registrato: & Carica un file diverso da quelli autorizzati e clicca il pulsante "Invio"  \\
+		3.1 & Utente autenticato: & Carica un file diverso da quelli autorizzati e clicca il pulsante "Invio"  \\
 		\hline
 		3.2 & Sistema: & Manda un avviso di errore comunicando all'utente di aver caricato un file di tipo sbagliato, cancella il file e fa ritornare l'utente alla pagina di pubblicazione \\
         \hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[REQ-NF-USA-07]} Il sistema deve bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG/MP4) \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[REQ-NF-USA-07]} Il sistema deve bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG) \\
 		\hline
 	\end{tabularx}
 
@@ -1041,17 +1034,17 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 			\toprule
 			\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 			\midrule
-			\textbf{UtenteRegistrato} & Entity & Utente registrato e autenticato nel sistema che intende pubblicare un contenuto. \\
+			\textbf{UtenteAutenticato} & Entity & Utente autenticato nel sistema che intende pubblicare un contenuto. \\
 			\hline
-			\textbf{HomePage} & Boundary & Interfaccia grafica che presenta la schermata principale del sito. Da qui l'utente può accedere alla pagina di pubblicazione. \\
+			\textbf{BottonePubblica} & Boundary & Interfaccia grafica presentata nella schermata principale del sito. Da qui l'utente può accedere alla pagina di pubblicazione. \\
 			\hline
-			\textbf{Sistema} & Control &  Componente che gestisce le operazioni di reindirizzamento tra una pagina e l'altra, e salvataggio e pubblicazione dei contenuti: riceve la richiesta dall'interfaccia, carica la pagina richiesta, aggiorna lo stato visivo del pulsante, conferma il contenuto caricato, comunica con il database per salvare i post e si occupa della creazione dei messaggi di errore.\\
+			\textbf{PubblicazioneControllo} & Control &  Componente che gestisce le operazioni di reindirizzamento, salvataggio e pubblicazione dei contenuti: riceve la richiesta dall'interfaccia, carica la pagina richiesta, aggiorna lo stato visivo del pulsante, conferma il contenuto caricato, salva i post e si occupa della creazione dei messaggi di errore.\\
 			\hline
-			\textbf{PaginaDiPubblicazione} & Boundary & Interfaccia dedicata completamente alla pubblicazione di contenuti. Attraverso questa pagina l'utente inserisce il file o testo che intende pubblicare. \\
+			\textbf{FormPubblicazione} & Boundary & Interfaccia dedicata completamente alla pubblicazione di contenuti. Attraverso questo form l'utente inserisce il file o testo che intende pubblicare. \\
 			\hline
             \textbf{ValidatoreFormato} & Control & Oggetto dedicato alla conferma di validità del contenuto caricato dall'utente. Comunica strettamente con l'interfaccia di pubblicazione e definisce se il contenuto caricato è accettabile.\\
 			\hline
-			\textbf{Database} & Entity & Base di dati del sistema che memorizza i contenuti pubblicati da ogni utente. \\
+			\textbf{Post} & Entity & Elemento che viene creato in caso di successo del procedimento. \\
 			\bottomrule
 		\end{tabularx}
 	\end{table}
