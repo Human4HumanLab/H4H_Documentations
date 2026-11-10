@@ -195,15 +195,6 @@
 		\item CI/CD = Continuous Integration / Continuous Delivery o Deployment
 		\item QA = Quality Assurance
 		\item RACI = Responsible , Accountable , Consulted , Informed
-		\item ACC = Requisiti riguardanti account 
-		\item CON = Requisiti riguardanti i contenuti
-		\item REL = Requisiti riguardanti le relazioni 
-		\item BEN = Requisiti riguardanti il benessere digitale
-		\item FUN = Requisiti nf riguardanti le funzionalità
-        \item USA = Requisiti nf riguardanti l'usabilità 
-		\item PER = Requisiti nf riguardanti le performance
-		\item PRI = Requisiti nf riguardanti la privacy 
-		\item SUP = Requisiti nf riguardanti la supportabilità
 	\end{itemize}
 	
 	\subsection{References}
@@ -1165,7 +1156,117 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 	Termini importanti che sono stati utilizzati, come se fosse un mini-dizionario. Esempio? Ricordando la presentazione informale del progetto, si parlava di eye-candy, inserirlo qui e non nella sezione precedente.
 	\fi
 	
-	
+	% ===========================
+	% GLOSSARY
+	% ===========================
+	\newpage
+	\section{Glossary}
+	\setlength{\LTpre}{0.6em}
+	Il presente glossario associa un significato esplicito ai termini che, nel contesto di \projectname{}, possono risultare ambigui o assumere un'accezione diversa da quella comune. Le definizioni qui riportate prevalgono su qualsiasi interpretazione informale dei medesimi termini nel resto del documento.
+
+	\subsection{Categorie dei requisiti}
+
+	Ogni requisito è identificato da un codice nella forma \textbf{REQ-\textit{T}-\textit{CAT}-\textit{nn}}, dove:
+	\begin{itemize}
+		\item \textbf{REQ} indica che l'elemento è un requisito;
+		\item \textbf{\textit{T}} ne indica il tipo: \textbf{F} per i requisiti funzionali, \textbf{NF} per quelli non funzionali;
+		\item \textbf{\textit{CAT}} è la sigla della categoria, descritta nella tabella seguente;
+		\item \textbf{\textit{nn}} è un numero progressivo a due cifre, univoco all'interno della categoria.
+	\end{itemize}
+
+	Scenari e casi d'uso riprendono la stessa sigla di categoria del requisito a cui si riferiscono: un caso d'uso è identificato come \textbf{UC-\textit{CAT}-\textit{nn}} e i relativi scenari come \textbf{SC-\textit{CAT}-\textit{nn}.\textit{k}}, dove \textit{k} distingue i diversi scenari dello stesso caso d'uso.
+
+	\begin{xltabular}{\textwidth}{@{}L{3.2cm}L{2.9cm}Y@{}}
+		\toprule
+		\hrow \hd{Codice} & \hd{Categoria} & \hd{Ambito} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\hrow \hd{Codice} & \hd{Categoria} & \hd{Ambito} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endlastfoot
+		\multicolumn{3}{@{}l}{\textit{Requisiti funzionali}} \\
+		\midrule
+		REQ-F-ACC-\textit{nn} & Account & Ciclo di vita del profilo utente: registrazione con credenziali univoche, autenticazione (inclusi sessione persistente e recupero della password), eliminazione del profilo e cancellazione permanente di tutti i dati e contenuti associati. \\
+		REQ-F-ADM-\textit{nn} & Amministrazione & Funzionalità riservate agli utenti con ruolo di admin: attribuzione del ruolo, eliminazione di post di qualsiasi utente e blocco di utenti non-admin. Non comprende le azioni che un utente ordinario compie sui propri contenuti (CON) o sulle proprie relazioni (REL). \\
+		REQ-F-CON-\textit{nn} & Contenuti & Pubblicazione, modifica ed eliminazione dei post da parte del loro autore e salvataggio dei contenuti non ancora pubblicati come bozza. \\
+		REQ-F-REL-\textit{nn} & Relazioni & Gestione dei legami tra utenti (seguire e smettere di seguire) e visualizzazione, nel feed, dei contenuti degli utenti seguiti. \\
+		REQ-F-BEN-\textit{nn} & Benessere digitale & Strumenti che l'utente utilizza attivamente per controllare il proprio uso della piattaforma: impostazione del limite d'uso giornaliero, avviso al suo superamento e consenso esplicito alle notifiche push. Si distinguono dai requisiti REQ-NF-USA che vietano i dark pattern: i primi descrivono funzionalità offerte all'utente, i secondi comportamenti che il sistema non deve adottare. \\
+	\end{xltabular}
+		\begin{xltabular}{\textwidth}{@{}L{3.2cm}L{2.9cm}Y@{}}
+		\toprule
+		\hrow \hd{Codice} & \hd{Categoria} & \hd{Ambito} \\
+		\midrule
+		\multicolumn{3}{@{}l}{\textit{Requisiti non funzionali (modello FURPS+)}} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\hrow \hd{Codice} & \hd{Categoria} & \hd{Ambito} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endlastfoot
+		REQ-NF-FUN-\textit{nn} & Functionality & Vincoli trasversali sul comportamento funzionale del sistema. A differenza dei requisiti funzionali non introducono una nuova capacità, ma stabiliscono come una capacità esistente deve comportarsi (ad esempio, quali contenuti possono comparire nel feed). \\
+		REQ-NF-USA-\textit{nn} & Usability & Facilità d'uso misurata (punteggio SUS), accessibilità (WCAG 2.2 Livello AA), simmetria tra azioni di iscrizione e di annullamento, prevenzione degli errori dell'utente e assenza di dark pattern quali scorrimento infinito, riproduzione automatica e \textit{streak}. \\
+		REQ-NF-PER-\textit{nn} & Performance & Tempi di risposta e di caricamento del sistema, misurati in un ambiente e con un carico di test definiti. \\
+		REQ-NF-PRI-\textit{nn} & Privacy & Trattamento dei dati personali conforme al GDPR: minimizzazione dei dati raccolti, trasparenza verso l'utente al momento dell'inserimento e riservatezza dei dati. Riguarda \emph{quali} dati personali vengono trattati, \emph{perché} e \emph{chi} può accedervi (si veda la sezione successiva). \\
+		REQ-NF-SEC-\textit{nn} & Security & Misure tecniche che proteggono il sistema da accessi e usi non autorizzati, con particolare riferimento a credenziali e comunicazioni: offuscamento della password nell'interfaccia, trasmissione su canale cifrato, assenza di password in chiaro nei log. Riguarda \emph{come} il sistema si difende (si veda la sezione successiva). \\
+		REQ-NF-SUP-\textit{nn} & Supportability & Manutenibilità e verificabilità del sistema e del processo di sviluppo: tracciabilità tra requisiti e test di accettazione ed esito positivo della pipeline di integrazione continua. \\
+	\end{xltabular}
+
+	\subsection{Privacy e Security}
+
+	Le categorie REQ-NF-PRI e REQ-NF-SEC riguardano entrambe la protezione, ma rispondono a domande diverse e vengono verificate in modo diverso. Per questo motivo, pur rientrando nel modello FURPS+ (che tradizionalmente include la sicurezza nella \textit{Functionality}), sono state separate in due categorie distinte.
+
+	\begin{itemize}
+		\item \textbf{Privacy (PRI)} riguarda i \emph{dati personali} dell'utente, visto come interessato del trattamento ai sensi del GDPR: stabilisce quali dati il sistema può raccogliere, per quale finalità, con quale trasparenza e chi è autorizzato ad accedervi. I requisiti PRI derivano da obblighi normativi e si verificano confrontando il comportamento del sistema con tali obblighi (ad esempio, verificando che ogni dato raccolto sia necessario a una funzione del sistema).
+		\item \textbf{Security (SEC)} riguarda la \emph{resistenza del sistema} ad accessi e usi non autorizzati: definisce le misure tecniche che proteggono credenziali, sessioni e comunicazioni. Si applica anche a informazioni che non sono dati personali e resterebbe necessaria anche in assenza di obblighi normativi. I requisiti SEC si verificano con test tecnici (ad esempio, controllando che il canale sia cifrato o che i log non contengano password in chiaro).
+	\end{itemize}
+
+	Le due categorie sono collegate ma non sovrapponibili. Un obiettivo di privacy può richiedere misure di sicurezza: la riservatezza dei dati personali (REQ-NF-PRI-03) si realizza anche grazie alla cifratura del canale (REQ-NF-SEC-02). Tuttavia ciascuna può essere violata indipendentemente dall'altra:
+	\begin{itemize}
+		\item un sistema che raccoglie dati superflui ma li protegge in modo impeccabile è \emph{sicuro} ma viola la privacy (REQ-NF-PRI-01);
+		\item un sistema che raccoglie solo i dati strettamente necessari ma registra le password in chiaro nei log rispetta la minimizzazione ma viola la sicurezza (REQ-NF-SEC-02).
+	\end{itemize}
+	Mantenere distinte le due categorie permette quindi di attribuire senza ambiguità ogni difetto rilevato in fase di test al tipo di requisito che viola.
+
+	\subsection{Termini}
+
+	\begin{xltabular}{\textwidth}{@{}L{3.8cm}Y@{}}
+		\toprule
+		\hrow \hd{Termine} & \hd{Definizione} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\hrow \hd{Termine} & \hd{Definizione} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endlastfoot
+		Account / Profilo & Insieme dei dati anagrafici, delle credenziali, dei contenuti e delle relazioni associati a un utente registrato. Nel documento i due termini sono sinonimi. \\
+		Admin & Utente registrato a cui è attribuito il ruolo di amministratore, che gli consente di eliminare post di qualsiasi utente e di bloccare utenti non-admin (REQ-F-ADM). Un admin resta a tutti gli effetti un utente e conserva tutte le funzionalità ordinarie. \\
+		Attention economy & Modello di business delle piattaforme social tradizionali, in cui il valore economico deriva dal tempo e dall'attenzione che l'utente dedica alla piattaforma. È il paradigma a cui \projectname{} si contrappone. \\
+		Benessere digitale & Condizione in cui l'uso della piattaforma resta una scelta consapevole e sotto il controllo dell'utente. È l'obiettivo principale del sistema, perseguito sia con funzionalità dedicate (REQ-F-BEN) sia con il divieto di dark pattern (REQ-NF-USA-04, -05, -06). \\
+		Bozza & Contenuto composto ma non ancora pubblicato, salvato per poter essere completato e pubblicato in seguito (REQ-F-CON-04). Una bozza non è un post: non compare nel feed né nel profilo. \\
+		Credenziali & Coppia formata dall'indirizzo e-mail, univoco nel sistema, e dalla password, utilizzata per autenticarsi. \\
+		Dark pattern & Scelta di design dell'interfaccia che induce l'utente a comportamenti che non adotterebbe in modo consapevole, ad esempio scorrimento infinito, riproduzione automatica, \textit{streak} o procedure di annullamento più complesse di quelle di iscrizione. \\
+		Dati personali & Qualsiasi informazione riguardante una persona fisica identificata o identificabile (GDPR, Art.~4(1)). Nel sistema comprendono i dati anagrafici, l'indirizzo e-mail, i contenuti pubblicati e le relazioni con gli altri utenti. \\
+		Eliminazione del profilo & Cancellazione definitiva e irreversibile del profilo e di tutti i dati e contenuti a esso associati (REQ-F-ACC-03, REQ-F-ACC-04). Va distinta dall'eliminazione di un singolo post da parte del suo autore (REQ-F-CON-03) e dall'eliminazione di un post da parte di un admin (REQ-F-ADM-02). \\
+		Feed & Elenco, in ordine cronologico, dei post pubblicati dagli utenti seguiti (REQ-F-REL-03). Non contiene contenuti di utenti non seguiti né contenuti raccomandati o sponsorizzati (REQ-NF-FUN-01). Quando negli scenari si parla di \enquote{algoritmo del feed}, si intende esclusivamente questa regola di composizione cronologica, non un sistema di raccomandazione. \\
+		Feed algoritmico & Feed ordinato da un sistema di raccomandazione in base all'engagement previsto, che può includere contenuti di utenti non seguiti. È escluso dal sistema. \\
+		FOMO & \textit{Fear Of Missing Out}: timore di perdere informazioni o eventi, sfruttato da meccaniche come i contenuti a tempo limitato per indurre accessi frequenti. \\
+		Follower / Following & I follower di un utente sono gli utenti che lo seguono; i following di un utente sono gli utenti che egli segue. \\
+		Guest & Utente che utilizza il sistema senza essersi autenticato, e che quindi non ha a disposizione tutte le funzionalità che esso offre.\\
+		Limite d'uso giornaliero & Durata massima, espressa in minuti, entro cui l'utente sceglie di utilizzare la piattaforma in una giornata (REQ-F-BEN-01). È facoltativo, compreso tra 5 minuti e 20 ore con passi di 5 minuti, e al suo superamento il sistema avvisa l'utente con una notifica (REQ-F-BEN-02). \\
+		Post / Contenuto & Unità di contenuto pubblicata da un utente: un testo oppure un'immagine con eventuale didascalia, nei formati ammessi da REQ-NF-USA-07. Una volta pubblicato è visibile nel profilo dell'autore e nel feed dei suoi follower. \\
+		Relazione di seguito & Legame orientato tra due utenti, creato quando un utente ne segue un altro. Non è reciproca: se A segue B, non ne consegue che B segua A. \\
+		Riproduzione automatica & Avvio di un contenuto senza un'azione esplicita dell'utente (\textit{autoplay}). È esclusa dal sistema (REQ-NF-USA-05). \\
+		Scorrimento infinito & Caricamento continuo di nuovi contenuti man mano che l'utente scorre, senza un punto di arresto (\textit{infinite scroll}). È escluso dal sistema (REQ-NF-USA-04). \\
+		Sessione & Intervallo durante il quale un utente risulta autenticato. È \textbf{persistente} se l'utente ha selezionato l'opzione \enquote{Mantieni accesso} al login, e in tal caso sopravvive alla chiusura del browser o dell'applicazione. \\
+		\textit{Streak} & Conteggio dei giorni consecutivi di utilizzo presentato all'utente come obiettivo da mantenere. Il sistema non deve incentivarlo (REQ-NF-USA-06). \\
+	\end{xltabular}
 	
 	
 	
