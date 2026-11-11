@@ -309,6 +309,7 @@
 		REQ-NF-SUP-02 & La pipeline CI \textbf{deve} risultare verde su tutti i merge accettati. & Alta \\
 		REQ-NF-SEC-01 & L'interfaccia utente deve offuscare la password di default, rendendola visibile solo tramite interazione con l'icona a forma di occhio. & Alta \\
 		REQ-NF-SEC-02 & La trasmissione delle credenziali deve avvenire tramite canale cifrato (HTTPS) e la password non deve mai comparire in chiaro nei log di sistema. & Alta \\
+		REQ-NF-SEC-03 & La password deve rispettare i seguenti criteri di sicurezza: lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. & Alta \\
 		\bottomrule
 	\end{tabularx}
 	
@@ -425,7 +426,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Registrare un nuovo profilo} \\
 		\hline
-		Versione & 1.2.0 & Autore & MI \\
+		Versione & 1.3.1 & Autore & MI \\
 		\hline
 	\end{tabularx}
 
@@ -433,9 +434,9 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{4.5cm}|X|}
 		\hline
-		Descrizione & Permette a un utente non ancora registrato di creare e attivare una nuova utenza nel sistema, attraverso l'inserimento di dati anagrafici e di credenziali di accesso costituite da un indirizzo e-mail univoco e da una password. \\
+		Descrizione & Permette a un utente non ancora registrato (Guest) di creare e attivare una nuova utenza nel sistema, attraverso l'inserimento di dati anagrafici e di credenziali di accesso costituite da un indirizzo e-mail univoco e da una password. \\
 		\hline
-		Attore Principale & Utente non registrato \\
+		Attore Principale & Guest \\
 		\hline
 		Attori secondari & N/A \\
 		\hline
@@ -476,29 +477,30 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: Credenziali già presenti (mancata univocità)} \\
 		\hline
-		4.1 & Sistema: & Rileva, al passo 4, che l'indirizzo e-mail specificato è già associato a un profilo registrato. \\
+		4a.1 & Sistema: & Rileva, al passo 4, che l'indirizzo e-mail specificato è già associato a un profilo registrato. \\
 		\hline
-		4.2 & Sistema: & Interrompe la procedura di salvataggio, evidenzia il campo e-mail e mostra il messaggio \enquote{Credenziali già in uso}. \\
+		4a.2 & Sistema: & Interrompe la procedura di salvataggio, evidenzia il campo e-mail e mostra il messaggio \enquote{Credenziali già in uso}. \\
 		\hline
-		4.3 & Utente non registrato: & Decide di non proseguire e preme il pulsante \enquote{Annulla}. \\
+		4a.3a & Utente non registrato: & Decide di non proseguire e preme il pulsante \enquote{Annulla}. \\
 		\hline
-		4.4 & Sistema: & Scarta i dati inseriti e riporta l'utente alla pagina principale. \\
+		4a.4 & Sistema: & Scarta i dati inseriti e riporta l'utente alla pagina principale. \\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi di ERRORE: Formato dei dati o password non conformi} \\
 		\hline
-		4.1 & Sistema: & Rileva, al passo 4, che il formato dell'e-mail non è valido oppure che la password non rispetta i criteri minimi di robustezza definiti nei Special Requirements. \\
+		4b.1 & Sistema: & Rileva, al passo 4, che il formato dell'e-mail non è valido oppure che la password non rispetta i criteri minimi di robustezza definiti nei Special Requirements. \\
 		\hline
-		4.2 & Sistema: & Evidenzia i campi errati con appositi messaggi contestuali, mantiene i restanti dati già inseriti e richiede la correzione. \\
+		4b.2 & Sistema: & Evidenzia i campi errati con appositi messaggi contestuali, mantiene i restanti dati già inseriti e richiede la correzione. \\
 		\hline
-		4.3 & Utente non registrato: & Corregge i dati non conformi e preme nuovamente \enquote{Conferma registrazione}. \\
+		4b.3 & Utente non registrato: & Corregge i dati non conformi e preme nuovamente \enquote{Conferma registrazione}. \\
 		\hline
-		4.4 & Sistema: & Il caso d'uso riprende dal passo 4 del Flusso Principale, rieseguendo la validazione. \\
+		4b.4 & Sistema: & Il caso d'uso riprende dal passo 4 del Flusso Principale, rieseguendo la validazione. \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & \textbf{Passo 5:} La memorizzazione della password deve avvenire mediante un algoritmo di sicurezza elevato; la password in chiaro non deve mai essere salvata in persistenza né transitare non cifrata. \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & \textbf{Passo 5:} N/A \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[Sicurezza]} Il sistema deve cifrare il canale di trasmissione dei dati di registrazione e delle credenziali. \\
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & \textbf{[Validazione]} Il modulo di validazione deve richiedere una password di lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[Sicurezza]} La password deve essere trasmessa tramite canale cifrato (HTTPS) e
+non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & \textbf{[Sicurezza]} La password deve rispettare i seguenti criteri di sicurezza, lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale.\\
 		\hline
 	\end{tabularx}
 
@@ -976,16 +978,11 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\toprule
 		\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 		\midrule
-		\textbf{UtenteNonRegistrato} & Entity & Utente ancora non registrato. \\
+		\textbf{UtenteNonRegistrato} & Entity & Utente ancora non registrat (Guest). \\
 		\hline
 		\textbf{FormRegistrazione} & Boundary & Interfaccia grafica responsabile della presentazione del modulo di registrazione e dell'acquisizione dei dati inseriti dall'utente \\
 		\hline
-		\textbf{RegistrazioneCotroller} & Control & Oggetto di controllo che si occupa di validare i dati inseriti dall'utente nell'apposito form. Interroga il Database per verificare l'univocità dei dati e coordina la creazione del profilo \\
-		\hline
-		\textbf{ProfiloUtente} & Entity & Rappresentazione della scheda del profilo contenente i propri dati anagrafici, insieme alle credenziali \\
-		\hline
-		\textbf{Database} & Entity & Base di dati del sistema che memorizza in modo permanente i dati personali e le credenziali di ogni utente registrato con successo \\
-		\bottomrule
+\textbf{RegistrazioneCotroller} & Control & Oggetto di controllo che si occupa di validare i dati inseriti dall'utente nell'apposito form. Verifica inoltre se l'email inserita e già registrata o meno\\		\bottomrule
 	\end{tabularx}
 \end{table}
 
