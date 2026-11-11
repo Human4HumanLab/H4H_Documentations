@@ -20,8 +20,11 @@
 \usepackage{textcomp}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{graphicx}
+\usepackage{caption}
 \usepackage[hidelinks]{hyperref}
+
+\graphicspath{{images/}}
+
 \definecolor{headerblue}{RGB}{218, 227, 243}
 
 \setlength{\LTpre}{0pt}
@@ -71,9 +74,9 @@
 		{\large\itshape «Il tuo tempo non è gratis»}
 	\end{center}
 	
-	\begin{figure} 
+	\begin{figure}[H] 
 		\centering
-		\label{fig:placeholder}
+		\includegraphics[width=\textwidth]{H4H_logo_noBG.png}
 	\end{figure}
 	
 	\vspace{1em}
@@ -414,12 +417,6 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 	
 	\subsection{Use Case Models}
 
-\subsection*{Legenda}
- \begin{itemize}
-	\item Utente non registrato: utente che si approccia al sito potenzialmente per la prima volta, e che non ha mai salvato le proprie credenziali su di esso.
-	\item Utente registrato: utente che ha salvato già le proprie credenziali sul sito.
-	\item Utente autenticato: utente che oltre ad aver inserito e salvato la prima volta le proprie credenziali, ha anche effettuato l'accesso tramite login.
- \end{itemize}
 \subsubsection{Caso d'uso UC-ACC-01: Registrare un nuovo profilo}
 % Intestazione
 	\noindent
@@ -1129,32 +1126,41 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 \end{table}
 
 \newpage
-	\subsection{Dynamic Model}
-	
 
-
-
-	\iffalse
-	\section{System models}
-	
-	\subsection{Scenarios}
-	Scenari che rappresentano ciò che succederebbe, con buona creatività, per reificare mentalmente delle particolari funzionalità o situazioni in cui si possono trovare gli utenti, interfacciandosi con il sistema. Qui si richiede cura e precisione, dettaglio e realismo.
-	
-	\subsection{Use Case Models}
-	Casi d'uso. Non troppo complessi, non troppi. Devono essere esplicativi e ben articolati.
-	
 	\subsection{Object Model}
-	Class Diagram rappresentativo, iniziale basato su esperienza ed eventuale suddivisione iniziale dei moduli o dei concetti.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{class_diagram.jpeg}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{actor_diagram.jpeg}
+		\caption*{Diagramma degli attori}
+	\end{figure}
 	
+\newpage
 	\subsection{Dynamic Model}
-	Modelli dinamici. Anche qui pochi ma buoni.
-	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{SD-ACC-01.jpeg}
+		\caption*{Sequence diagram di UC-ACC-01: Registrare un nuovo profilo}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{SD-BEN-01.jpeg}
+		\caption*{Sequence diagram di UC-BEN-01: Impostazione del limite d'uso giornaliero}
+	\end{figure}
+
+\newpage
 	\subsection{User Interface}
-	Eventuali Mock-ups che vengono utilizzati per rappresentare ciò che ci aspettiamo.
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{diagramma_navigazionale.jpeg}
+		\caption*{Diagramma navigazionale}
+	\end{figure}
 	
-	\section{Glossary}
-	Termini importanti che sono stati utilizzati, come se fosse un mini-dizionario. Esempio? Ricordando la presentazione informale del progetto, si parlava di eye-candy, inserirlo qui e non nella sezione precedente.
-	\fi
 	
 	% ===========================
 	% GLOSSARY
