@@ -347,21 +347,20 @@
 	\newpage
 	\subsubsection{SC-CON-01.1: Pubblicazione immagine con didascalia}
 	Alberto, 24 anni, studente, decide di pubblicare una foto del paesaggio visto dalla finestra della sua
-	stanza. Dalla pagina principale seleziona il pulsante «Pubblica» e il Sistema lo reindirizza alla pagina
+	stanza. Dalla pagina principale seleziona il pulsante «Pubblica» e viene reindirizzato al form
 	di pubblicazione. Alberto inserisce la fotografia e una didascalia in cui scrive "My View", poi preme
-	«Invio». Il Sistema reindirizza Alberto alla pagina principale dove vedrà come primo post la fotografia
-	che ha appena pubblicato.
+	«Invio» nel form di pubblicazione. Alberto viene riportato alla pagina principale dove vedrà come primo post la fotografia
+	che ha appena pubblicato e un messaggio di conferma della pubblicazione.
 	\subsubsection{SC-CON-01.2:  Salvataggio bozza e pubblicazione successiva}
 	Giovanna, 47 anni, casalinga, vuole scrivere un post testuale per condividere il suo nuovo vaso di
 	fiori. Tuttavia non ricorda il nome scientifico di quei fiori, quindi preme il pulsante «Indietro» per
-	andare a cercarlo su internet. Il sistema mostra un messaggio che chiede a Giovanna se vuole
+	andare a cercarlo su internet. Le viene mostrato un messaggio che chiede le chiede se vuole
 	salvare come bozza il testo scritto fino a quel punto, mostrando i pulsanti «Salva come bozza» e
-	«Elimina». Giovanna sceglie la prima opzione e quindi il sistema salva il messaggio incompleto e
-	la fa ritornare alla pagina principale. Dopo essere uscita dall’applicazione, aver cercato il nome del
-	fiore ed essere rientrata nella pagina principale, Giovanna preme di nuovo il pulsante «Pubblica». Il
-	sistema mostra un messaggio con scritto «Bozza recuperata» e mostra la pagina di pubblicazione
+	«Elimina». Giovanna sceglie la prima opzione, viene salvato il messaggio incompleto e
+	viene fatta ritornare alla pagina principale. Dopo essere uscita dall’applicazione, aver cercato il nome del
+	fiore ed essere rientrata nella pagina principale, Giovanna preme di nuovo il pulsante «Pubblica». Viene mostrato un messaggio con scritto «Bozza recuperata» e viene mostrato il form di pubblicazione
 	con il post lasciato incompleto precedentemente. A questo punto Giovanna può completare il testo e
-	pubblicarlo
+	pubblicarlo.
 	\subsubsection{SC-REL-01.1: Segui tramite ricerca del profilo}
 	Marco (utente autenticato) si collega al social network dal proprio laptop tramite browser per
 	cercare il profilo di una collega, Elena. Marco scrive il nome utente "elena\_eco" nella barra di ricerca. 
@@ -415,7 +414,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 %--		USECASEs
 \newpage
 	
-	\subsection{Use Case Models}
+	\subsection{Use Cases}
 
 \subsubsection{Caso d'uso UC-ACC-01: Registrare un nuovo profilo}
 % Intestazione
@@ -655,7 +654,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		1 & Utente autenticato: & L'utente autenticato clicca sul bottone "Pubblica" \\
 		\hline
-		2 & Sistema: & Reindirizza l'utente sulla pagina di pubblicazione \\
+		2 & Sistema: & Reindirizza l'utente sul form di pubblicazione \\
 		\hline
 		3 & Utente autenticato: & Inserisce il contenuto da pubblicare e preme "Invio"  \\
 		\hline
@@ -677,7 +676,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		3.1 & Utente autenticato: & Carica un file diverso da quelli autorizzati e clicca il pulsante "Invio"  \\
 		\hline
-		3.2 & Sistema: & Manda un avviso di errore comunicando all'utente di aver caricato un file di tipo sbagliato, cancella il file e fa ritornare l'utente alla pagina di pubblicazione \\
+		3.2 & Sistema: & Manda un avviso di errore comunicando all'utente di aver caricato un file di tipo sbagliato, cancella il file e fa ritornare l'utente al form di pubblicazione \\
         \hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
@@ -1024,13 +1023,11 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 			\midrule
 			\textbf{UtenteAutenticato} & Entity & Utente autenticato nel sistema che intende pubblicare un contenuto. \\
 			\hline
-			\textbf{BottonePubblica} & Boundary & Interfaccia grafica presentata nella schermata principale del sito. Da qui l'utente può accedere alla pagina di pubblicazione. \\
+			\textbf{BottonePubblica} & Boundary & Interfaccia grafica presentata nella schermata principale del sito. Da qui l'utente può accedere al form di pubblicazione. \\
 			\hline
-			\textbf{PubblicazioneControllo} & Control &  Componente che gestisce le operazioni di reindirizzamento, salvataggio e pubblicazione dei contenuti: riceve la richiesta dall'interfaccia, carica la pagina richiesta, aggiorna lo stato visivo del pulsante, conferma il contenuto caricato, salva i post e si occupa della creazione dei messaggi di errore.\\
+			\textbf{PubblicazioneControllo} & Control &  Componente che gestisce le operazioni di reindirizzamento, salvataggio e pubblicazione dei contenuti: riceve la richiesta dall'interfaccia, carica la pagina richiesta, aggiorna lo stato visivo del pulsante, conferma il contenuto caricato, salva i post e si occupa della creazione dei messaggi di errore. Comunica strettamente con l'interfaccia di pubblicazione e definisce se il contenuto caricato è accettabile.\\
 			\hline
 			\textbf{FormPubblicazione} & Boundary & Interfaccia dedicata completamente alla pubblicazione di contenuti. Attraverso questo form l'utente inserisce il file o testo che intende pubblicare. \\
-			\hline
-            \textbf{ValidatoreFormato} & Control & Oggetto dedicato alla conferma di validità del contenuto caricato dall'utente. Comunica strettamente con l'interfaccia di pubblicazione e definisce se il contenuto caricato è accettabile.\\
 			\hline
 			\textbf{Post} & Entity & Elemento che viene creato in caso di successo del procedimento. \\
 			\bottomrule
