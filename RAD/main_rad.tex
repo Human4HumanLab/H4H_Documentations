@@ -214,8 +214,15 @@
 
 		\subsubsection*{\textbf{Standard Tecnici e Riferimenti Normativi}}
 		\begin{itemize}
-		\item bla
-		\end{itemize}
+		\item \textbf{Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio}, del 27 aprile 2016, relativo alla protezione delle persone fisiche con riguardo al trattamento dei dati personali, nonché alla libera circolazione di tali dati e che abroga la direttiva 95/46/CE (Regolamento generale sulla protezione dei dati). 
+		Gazzetta Ufficiale dell'Unione Europea (GUUE), L 119 del 4 maggio 2016, pagg. 1–88. 
+		\\URL di riferimento ufficiale: https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=it.
+		\item \textbf{ISO/IEC/IEEE 29148:2018}. Systems and software engineering — Life cycle processes — Requirements engineering. 
+		Standard sviluppato congiuntamente da ISO, IEC e IEEE Computer Society per standardizzare i processi di ingegneria dei requisiti e la redazione della documentazione di specifica durante l'intero ciclo di vita del software.
+		IEEE Standards Association, Piscataway, NJ, USA, 2018, pagg. 1–104. 
+		\\URL di riferimento ufficiale: https://sebokwiki.org/wiki/ISO/IEC/IEEE\_29148
+		
+	\end{itemize}
 	
 	
 	\section{Current system}
@@ -250,9 +257,9 @@
 	\section{Proposed System}
 	
 	\subsection{Overview}
-	Human 4 Human è una piattaforma social, pensata per lasciare all'utente il controllo di ciò che vede e del tempo che vi dedica. Il sistema permette di registrarsi e gestire il proprio profilo, anche chiedendo l'eliminazione dell'account e dei dati associati; di pubblicare, modificare ed eliminare post testuali e immagini; e di seguire altri utenti, i cui contenuti compaiono in un feed in ordine cronologico, privo di raccomandazioni basate sull'engagement. A questo si aggiungono strumenti di benessere digitale, come notifiche push attive solo previo consenso esplicito. Restano fuori dal sistema gli algoritmi di raccomandazione, la pubblicità personalizzata e la cessione dei dati a terzi.
+	Human 4 Human è una piattaforma social, pensata per lasciare all'utente il controllo di ciò che vede e del tempo che vi dedica. Il sistema permette di registrarsi e gestire il proprio profilo, anche chiedendo l'eliminazione dell'account e dei dati associati; di pubblicare, modificare ed eliminare post testuali e immagini; e di seguire altri utenti, i cui contenuti compaiono in un ordine privo di raccomandazioni basate sull'engagement. A questo si aggiungono strumenti di benessere digitale, come notifiche push attive solo previo consenso esplicito. Restano fuori dal sistema gli algoritmi di raccomandazione, la pubblicità personalizzata e la cessione dei dati a terzi.
 	
-	
+	\newpage
 	\subsection{Functional Requirements}
 	Elenco dei requisiti funzionali, espressi secondo lo standard ISO/IEC/IEEE 29148:2018
 
@@ -416,7 +423,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 
 \subsection*{Legenda}
  \begin{itemize}
-	\item Utente non registrato: utente che si approccia al sito potenzialmente per la prima volta, e che non ha mai salvato le proprie credenziali su di esso.
+	\item Guest: utente che si approccia al sito potenzialmente per la prima volta, e che non ha mai salvato le proprie credenziali su di esso.
 	\item Utente registrato: utente che ha salvato già le proprie credenziali sul sito.
 	\item Utente autenticato: utente che oltre ad aver inserito e salvato la prima volta le proprie credenziali, ha anche effettuato l'accesso tramite login.
  \end{itemize}
@@ -437,9 +444,9 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{4.5cm}|X|}
 		\hline
-		Descrizione & Permette a un utente non ancora registrato di creare e attivare una nuova utenza nel sistema, attraverso l'inserimento di dati anagrafici e di credenziali di accesso costituite da un indirizzo e-mail univoco e da una password. \\
+		Descrizione & Permette a un Guest di creare e attivare una nuova utenza nel sistema, attraverso l'inserimento di dati anagrafici e di credenziali di accesso costituite da un indirizzo e-mail univoco e da una password. \\
 		\hline
-		Attore Principale & Utente non registrato \\
+		Attore Principale & Guest \\
 		\hline
 		Attori secondari & N/A \\
 		\hline
@@ -467,11 +474,11 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		\multicolumn{3}{|>{\columncolor{gray!25}\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{Flusso di Eventi Principale / Scenario N.1} \\
 		\hline
-		1 & Utente non registrato: & Seleziona l'opzione \enquote{Registrati} dalla pagina principale del sistema. \\
+		1 & Guest: & Seleziona l'opzione \enquote{Registrati} dalla pagina principale del sistema. \\
 		\hline
 		2 & Sistema: & Presenta il modulo di registrazione, che richiede i dati anagrafici (nome e cognome) e le credenziali di accesso (e-mail e password), e rende disponibile il pulsante \enquote{Annulla}. \\
 		\hline
-		3 & Utente non registrato: & Compila i campi richiesti e preme il pulsante \enquote{Conferma registrazione}. \\
+		3 & Guest: & Compila i campi richiesti e preme il pulsante \enquote{Conferma registrazione}. \\
 		\hline
 		4 & Sistema: & Verifica la correttezza formale dei dati inseriti e interroga il database per accertare che l'indirizzo e-mail fornito non sia già associato a un profilo esistente. \\
 		\hline
@@ -484,7 +491,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		4.2 & Sistema: & Interrompe la procedura di salvataggio, evidenzia il campo e-mail e mostra il messaggio \enquote{Credenziali già in uso}. \\
 		\hline
-		4.3 & Utente non registrato: & Decide di non proseguire e preme il pulsante \enquote{Annulla}. \\
+		4.3 & Guest: & Decide di non proseguire e preme il pulsante \enquote{Annulla}. \\
 		\hline
 		4.4 & Sistema: & Scarta i dati inseriti e riporta l'utente alla pagina principale. \\
 		\hline
@@ -495,7 +502,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		4.2 & Sistema: & Evidenzia i campi errati con appositi messaggi contestuali, mantiene i restanti dati già inseriti e richiede la correzione. \\
 		\hline
-		4.3 & Utente non registrato: & Corregge i dati non conformi e preme nuovamente \enquote{Conferma registrazione}. \\
+		4.3 & Guest: & Corregge i dati non conformi e preme nuovamente \enquote{Conferma registrazione}. \\
 		\hline
 		4.4 & Sistema: & Il caso d'uso riprende dal passo 4 del Flusso Principale, rieseguendo la validazione. \\
 		\hline
