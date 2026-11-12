@@ -20,8 +20,11 @@
 \usepackage{textcomp}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{graphicx}
+\usepackage{caption}
 \usepackage[hidelinks]{hyperref}
+
+\graphicspath{{images/}}
+
 \definecolor{headerblue}{RGB}{218, 227, 243}
 
 \setlength{\LTpre}{0pt}
@@ -71,9 +74,9 @@
 		{\large\itshape «Il tuo tempo non è gratis»}
 	\end{center}
 	
-	\begin{figure} 
+	\begin{figure}[H] 
 		\centering
-		\label{fig:placeholder}
+		\includegraphics[width=\textwidth]{H4H_logo_noBG.png}
 	\end{figure}
 	
 	\vspace{1em}
@@ -313,6 +316,7 @@
 		REQ-NF-SUP-02 & La pipeline CI \textbf{deve} risultare verde su tutti i merge accettati. & Alta \\
 		REQ-NF-SEC-01 & L'interfaccia utente deve offuscare la password di default, rendendola visibile solo tramite interazione con l'icona a forma di occhio. & Alta \\
 		REQ-NF-SEC-02 & La trasmissione delle credenziali deve avvenire tramite canale cifrato (HTTPS) e la password non deve mai comparire in chiaro nei log di sistema. & Alta \\
+		REQ-NF-SEC-03 & La password deve rispettare i seguenti criteri di sicurezza: lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. & Alta \\
 		\bottomrule
 	\end{tabularx}
 	
@@ -351,21 +355,20 @@
 	\newpage
 	\subsubsection{SC-CON-01.1: Pubblicazione immagine con didascalia}
 	Alberto, 24 anni, studente, decide di pubblicare una foto del paesaggio visto dalla finestra della sua
-	stanza. Dalla pagina principale seleziona il pulsante «Pubblica» e il Sistema lo reindirizza alla pagina
+	stanza. Dalla pagina principale seleziona il pulsante «Pubblica» e viene reindirizzato al form
 	di pubblicazione. Alberto inserisce la fotografia e una didascalia in cui scrive "My View", poi preme
-	«Invio». Il Sistema reindirizza Alberto alla pagina principale dove vedrà come primo post la fotografia
-	che ha appena pubblicato.
+	«Invio» nel form di pubblicazione. Alberto viene riportato alla pagina principale dove vedrà come primo post la fotografia
+	che ha appena pubblicato e un messaggio di conferma della pubblicazione.
 	\subsubsection{SC-CON-01.2:  Salvataggio bozza e pubblicazione successiva}
 	Giovanna, 47 anni, casalinga, vuole scrivere un post testuale per condividere il suo nuovo vaso di
 	fiori. Tuttavia non ricorda il nome scientifico di quei fiori, quindi preme il pulsante «Indietro» per
-	andare a cercarlo su internet. Il sistema mostra un messaggio che chiede a Giovanna se vuole
+	andare a cercarlo su internet. Le viene mostrato un messaggio che chiede le chiede se vuole
 	salvare come bozza il testo scritto fino a quel punto, mostrando i pulsanti «Salva come bozza» e
-	«Elimina». Giovanna sceglie la prima opzione e quindi il sistema salva il messaggio incompleto e
-	la fa ritornare alla pagina principale. Dopo essere uscita dall’applicazione, aver cercato il nome del
-	fiore ed essere rientrata nella pagina principale, Giovanna preme di nuovo il pulsante «Pubblica». Il
-	sistema mostra un messaggio con scritto «Bozza recuperata» e mostra la pagina di pubblicazione
+	«Elimina». Giovanna sceglie la prima opzione, viene salvato il messaggio incompleto e
+	viene fatta ritornare alla pagina principale. Dopo essere uscita dall’applicazione, aver cercato il nome del
+	fiore ed essere rientrata nella pagina principale, Giovanna preme di nuovo il pulsante «Pubblica». Viene mostrato un messaggio con scritto «Bozza recuperata» e viene mostrato il form di pubblicazione
 	con il post lasciato incompleto precedentemente. A questo punto Giovanna può completare il testo e
-	pubblicarlo
+	pubblicarlo.
 	\subsubsection{SC-REL-01.1: Segui tramite ricerca del profilo}
 	Marco (utente autenticato) si collega al social network dal proprio laptop tramite browser per
 	cercare il profilo di una collega, Elena. Marco scrive il nome utente "elena\_eco" nella barra di ricerca. 
@@ -419,7 +422,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 %--		USECASEs
 \newpage
 	
-	\subsection{Use Case Models}
+	\subsection{Use Cases}
 
 \subsection*{Legenda}
  \begin{itemize}
@@ -436,7 +439,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Registrare un nuovo profilo} \\
 		\hline
-		Versione & 1.2.0 & Autore & MI \\
+		Versione & 1.3.1 & Autore & MI \\
 		\hline
 	\end{tabularx}
 
@@ -446,6 +449,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		Descrizione & Permette a un Guest di creare e attivare una nuova utenza nel sistema, attraverso l'inserimento di dati anagrafici e di credenziali di accesso costituite da un indirizzo e-mail univoco e da una password. \\
 		\hline
+		Attore Principale & Guest \\
 		Attore Principale & Guest \\
 		\hline
 		Attori secondari & N/A \\
@@ -487,29 +491,30 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: Credenziali già presenti (mancata univocità)} \\
 		\hline
-		4.1 & Sistema: & Rileva, al passo 4, che l'indirizzo e-mail specificato è già associato a un profilo registrato. \\
+		4a.1 & Sistema: & Rileva, al passo 4, che l'indirizzo e-mail specificato è già associato a un profilo registrato. \\
 		\hline
-		4.2 & Sistema: & Interrompe la procedura di salvataggio, evidenzia il campo e-mail e mostra il messaggio \enquote{Credenziali già in uso}. \\
+		4a.2 & Sistema: & Interrompe la procedura di salvataggio, evidenzia il campo e-mail e mostra il messaggio \enquote{Credenziali già in uso}. \\
 		\hline
 		4.3 & Guest: & Decide di non proseguire e preme il pulsante \enquote{Annulla}. \\
 		\hline
-		4.4 & Sistema: & Scarta i dati inseriti e riporta l'utente alla pagina principale. \\
+		4a.4 & Sistema: & Scarta i dati inseriti e riporta l'utente alla pagina principale. \\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi di ERRORE: Formato dei dati o password non conformi} \\
 		\hline
-		4.1 & Sistema: & Rileva, al passo 4, che il formato dell'e-mail non è valido oppure che la password non rispetta i criteri minimi di robustezza definiti nei Special Requirements. \\
+		4b.1 & Sistema: & Rileva, al passo 4, che il formato dell'e-mail non è valido oppure che la password non rispetta i criteri minimi di robustezza definiti nei Special Requirements. \\
 		\hline
-		4.2 & Sistema: & Evidenzia i campi errati con appositi messaggi contestuali, mantiene i restanti dati già inseriti e richiede la correzione. \\
+		4b.2 & Sistema: & Evidenzia i campi errati con appositi messaggi contestuali, mantiene i restanti dati già inseriti e richiede la correzione. \\
 		\hline
 		4.3 & Guest: & Corregge i dati non conformi e preme nuovamente \enquote{Conferma registrazione}. \\
 		\hline
-		4.4 & Sistema: & Il caso d'uso riprende dal passo 4 del Flusso Principale, rieseguendo la validazione. \\
+		4b.4 & Sistema: & Il caso d'uso riprende dal passo 4 del Flusso Principale, rieseguendo la validazione. \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & \textbf{Passo 5:} La memorizzazione della password deve avvenire mediante un algoritmo di sicurezza elevato; la password in chiaro non deve mai essere salvata in persistenza né transitare non cifrata. \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & \textbf{Passo 5:} N/A \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[Sicurezza]} Il sistema deve cifrare il canale di trasmissione dei dati di registrazione e delle credenziali. \\
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & \textbf{[Validazione]} Il modulo di validazione deve richiedere una password di lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[Sicurezza]} La password deve essere trasmessa tramite canale cifrato (HTTPS) e
+non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & \textbf{[Sicurezza]} La password deve rispettare i seguenti criteri di sicurezza, lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale.\\
 		\hline
 	\end{tabularx}
 
@@ -665,7 +670,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		1 & Utente autenticato: & L'utente autenticato clicca sul bottone "Pubblica" \\
 		\hline
-		2 & Sistema: & Reindirizza l'utente sulla pagina di pubblicazione \\
+		2 & Sistema: & Reindirizza l'utente sul form di pubblicazione \\
 		\hline
 		3 & Utente autenticato: & Inserisce il contenuto da pubblicare e preme "Invio"  \\
 		\hline
@@ -687,7 +692,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		3.1 & Utente autenticato: & Carica un file diverso da quelli autorizzati e clicca il pulsante "Invio"  \\
 		\hline
-		3.2 & Sistema: & Manda un avviso di errore comunicando all'utente di aver caricato un file di tipo sbagliato, cancella il file e fa ritornare l'utente alla pagina di pubblicazione \\
+		3.2 & Sistema: & Manda un avviso di errore comunicando all'utente di aver caricato un file di tipo sbagliato, cancella il file e fa ritornare l'utente al form di pubblicazione \\
         \hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
@@ -987,16 +992,11 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\toprule
 		\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 		\midrule
-		\textbf{UtenteNonRegistrato} & Entity & Utente ancora non registrato. \\
+		\textbf{UtenteNonRegistrato} & Entity & Utente ancora non registrat (Guest). \\
 		\hline
 		\textbf{FormRegistrazione} & Boundary & Interfaccia grafica responsabile della presentazione del modulo di registrazione e dell'acquisizione dei dati inseriti dall'utente \\
 		\hline
-		\textbf{RegistrazioneCotroller} & Control & Oggetto di controllo che si occupa di validare i dati inseriti dall'utente nell'apposito form. Interroga il Database per verificare l'univocità dei dati e coordina la creazione del profilo \\
-		\hline
-		\textbf{ProfiloUtente} & Entity & Rappresentazione della scheda del profilo contenente i propri dati anagrafici, insieme alle credenziali \\
-		\hline
-		\textbf{Database} & Entity & Base di dati del sistema che memorizza in modo permanente i dati personali e le credenziali di ogni utente registrato con successo \\
-		\bottomrule
+\textbf{RegistrazioneCotroller} & Control & Oggetto di controllo che si occupa di validare i dati inseriti dall'utente nell'apposito form. Verifica inoltre se l'email inserita e già registrata o meno\\		\bottomrule
 	\end{tabularx}
 \end{table}
 
@@ -1034,13 +1034,11 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 			\midrule
 			\textbf{UtenteAutenticato} & Entity & Utente autenticato nel sistema che intende pubblicare un contenuto. \\
 			\hline
-			\textbf{BottonePubblica} & Boundary & Interfaccia grafica presentata nella schermata principale del sito. Da qui l'utente può accedere alla pagina di pubblicazione. \\
+			\textbf{BottonePubblica} & Boundary & Interfaccia grafica presentata nella schermata principale del sito. Da qui l'utente può accedere al form di pubblicazione. \\
 			\hline
-			\textbf{PubblicazioneControllo} & Control &  Componente che gestisce le operazioni di reindirizzamento, salvataggio e pubblicazione dei contenuti: riceve la richiesta dall'interfaccia, carica la pagina richiesta, aggiorna lo stato visivo del pulsante, conferma il contenuto caricato, salva i post e si occupa della creazione dei messaggi di errore.\\
+			\textbf{PubblicazioneControllo} & Control &  Componente che gestisce le operazioni di reindirizzamento, salvataggio e pubblicazione dei contenuti: riceve la richiesta dall'interfaccia, carica la pagina richiesta, aggiorna lo stato visivo del pulsante, conferma il contenuto caricato, salva i post e si occupa della creazione dei messaggi di errore. Comunica strettamente con l'interfaccia di pubblicazione e definisce se il contenuto caricato è accettabile.\\
 			\hline
 			\textbf{FormPubblicazione} & Boundary & Interfaccia dedicata completamente alla pubblicazione di contenuti. Attraverso questo form l'utente inserisce il file o testo che intende pubblicare. \\
-			\hline
-            \textbf{ValidatoreFormato} & Control & Oggetto dedicato alla conferma di validità del contenuto caricato dall'utente. Comunica strettamente con l'interfaccia di pubblicazione e definisce se il contenuto caricato è accettabile.\\
 			\hline
 			\textbf{Post} & Entity & Elemento che viene creato in caso di successo del procedimento. \\
 			\bottomrule
@@ -1136,32 +1134,47 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 \end{table}
 
 \newpage
-	\subsection{Dynamic Model}
-	
 
-
-
-	\iffalse
-	\section{System models}
-	
-	\subsection{Scenarios}
-	Scenari che rappresentano ciò che succederebbe, con buona creatività, per reificare mentalmente delle particolari funzionalità o situazioni in cui si possono trovare gli utenti, interfacciandosi con il sistema. Qui si richiede cura e precisione, dettaglio e realismo.
-	
-	\subsection{Use Case Models}
-	Casi d'uso. Non troppo complessi, non troppi. Devono essere esplicativi e ben articolati.
-	
 	\subsection{Object Model}
-	Class Diagram rappresentativo, iniziale basato su esperienza ed eventuale suddivisione iniziale dei moduli o dei concetti.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{class_diagram.jpeg}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{actor_diagram.jpeg}
+		\caption*{Diagramma degli attori}
+	\end{figure}
 	
+\newpage
 	\subsection{Dynamic Model}
-	Modelli dinamici. Anche qui pochi ma buoni.
-	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{SD-ACC-01.jpeg}
+		\caption*{Sequence diagram di UC-ACC-01: Registrare un nuovo profilo}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{SD-CON-01.jpeg}
+		\caption*{Sequence diagram di UC-CON-01: Pubblicare un post}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{SD-BEN-01.jpeg}
+		\caption*{Sequence diagram di UC-BEN-01: Impostazione del limite d'uso giornaliero}
+	\end{figure}
+
+\newpage
 	\subsection{User Interface}
-	Eventuali Mock-ups che vengono utilizzati per rappresentare ciò che ci aspettiamo.
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{diagramma_navigazionale.jpeg}
+		\caption*{Diagramma navigazionale}
+	\end{figure}
 	
-	\section{Glossary}
-	Termini importanti che sono stati utilizzati, come se fosse un mini-dizionario. Esempio? Ricordando la presentazione informale del progetto, si parlava di eye-candy, inserirlo qui e non nella sezione precedente.
-	\fi
 	
 	% ===========================
 	% GLOSSARY
