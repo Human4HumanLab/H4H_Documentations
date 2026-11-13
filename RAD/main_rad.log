@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.12)  13 NOV 2026 12:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.12)  13 NOV 2026 12:43
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -543,97 +543,92 @@ Package pdftex.def Info: images/H4H_logo_noBG.png  used on input line 79.
  (C:\Users\aless\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd) (C:\Users\aless\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd) (C:\Users\aless\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd) (C:\Users\aless\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd) [1
 
 {C:/Users/aless/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./images/H4H_logo_noBG.png>] [2]
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 143.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 144.
  (C:\Users\aless\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [3{C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}] [4{C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}] [5] [6] [7]
 <images/actor_diagram.jpeg, id=264, 1020.81375pt x 1030.85126pt>
 File: images/actor_diagram.jpeg Graphic file (type jpg)
 <use images/actor_diagram.jpeg>
-Package pdftex.def Info: images/actor_diagram.jpeg  used on input line 281.
+Package pdftex.def Info: images/actor_diagram.jpeg  used on input line 286.
 (pdftex.def)             Requested size: 466.62503pt x 471.22446pt.
- [8 <./images/actor_diagram.jpeg>] [9] [10] [11] [12] [13] [14] [15]
-Underfull \hbox (badness 3168) in paragraph at lines 574--574
-[]|\T1/lmr/m/n/10.95 (+20) Compila i cam-pi ri-chie-sti e pre-me il pul-san-te ^^S  Con-fer-ma
- []
-
-[16] [17] [18] [19]
-Underfull \hbox (badness 10000) in paragraph at lines 756--756
+ [8 <./images/actor_diagram.jpeg>] [9] [10] [11] [12] [13] [14] [15] [16] [17] [18] [19]
+Underfull \hbox (badness 10000) in paragraph at lines 760--760
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 756--756
+Underfull \hbox (badness 10000) in paragraph at lines 760--760
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 756--756
+Underfull \hbox (badness 10000) in paragraph at lines 760--760
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 756--756
+Underfull \hbox (badness 10000) in paragraph at lines 760--760
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 756--756
+Underfull \hbox (badness 10000) in paragraph at lines 760--760
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 [20] [21]
-Underfull \hbox (badness 10000) in paragraph at lines 835--835
+Underfull \hbox (badness 10000) in paragraph at lines 839--839
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 835--835
+Underfull \hbox (badness 10000) in paragraph at lines 839--839
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 835--835
+Underfull \hbox (badness 10000) in paragraph at lines 839--839
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 835--835
+Underfull \hbox (badness 10000) in paragraph at lines 839--839
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 835--835
+Underfull \hbox (badness 10000) in paragraph at lines 839--839
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 [22]
-Underfull \hbox (badness 10000) in paragraph at lines 875--875
+Underfull \hbox (badness 10000) in paragraph at lines 879--879
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 875--875
+Underfull \hbox (badness 10000) in paragraph at lines 879--879
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 875--875
+Underfull \hbox (badness 10000) in paragraph at lines 879--879
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 875--875
+Underfull \hbox (badness 10000) in paragraph at lines 879--879
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
 
-Underfull \hbox (badness 1803) in paragraph at lines 875--875
+Underfull \hbox (badness 1803) in paragraph at lines 879--879
 []|\T1/lmr/m/n/10.95 (+20) Ricerca l'ac-count per ac-ce-de-re al pro-fi-lo dal qua-le è sta-to
  []
 
 [23] [24]
-Underfull \hbox (badness 10000) in paragraph at lines 945--945
+Underfull \hbox (badness 10000) in paragraph at lines 949--949
 []|\T1/lmr/bx/n/10.95 (+20) Utente
  []
 
@@ -641,135 +636,135 @@ Underfull \hbox (badness 10000) in paragraph at lines 945--945
 <images/class_diagram.jpeg, id=349, 1606.0pt x 1098.1025pt>
 File: images/class_diagram.jpeg Graphic file (type jpg)
 <use images/class_diagram.jpeg>
-Package pdftex.def Info: images/class_diagram.jpeg  used on input line 1050.
+Package pdftex.def Info: images/class_diagram.jpeg  used on input line 1054.
 (pdftex.def)             Requested size: 466.62503pt x 319.04477pt.
  [28 <./images/class_diagram.jpeg>] [29] [30] [31] [32] [33]
 <images/SD-ACC-01.jpeg, id=382, 701.62125pt x 870.25125pt>
 File: images/SD-ACC-01.jpeg Graphic file (type jpg)
 <use images/SD-ACC-01.jpeg>
-Package pdftex.def Info: images/SD-ACC-01.jpeg  used on input line 1233.
+Package pdftex.def Info: images/SD-ACC-01.jpeg  used on input line 1237.
 (pdftex.def)             Requested size: 466.62503pt x 578.78949pt.
 <images/SD-CON-01.jpeg, id=383, 1170.3725pt x 675.52374pt>
 File: images/SD-CON-01.jpeg Graphic file (type jpg)
 <use images/SD-CON-01.jpeg>
-Package pdftex.def Info: images/SD-CON-01.jpeg  used on input line 1239.
+Package pdftex.def Info: images/SD-CON-01.jpeg  used on input line 1243.
 (pdftex.def)             Requested size: 466.62503pt x 269.32855pt.
  [34 <./images/SD-ACC-01.jpeg>]
 <images/SD-BEN-01.jpeg, id=389, 835.12pt x 1172.38pt>
 File: images/SD-BEN-01.jpeg Graphic file (type jpg)
 <use images/SD-BEN-01.jpeg>
-Package pdftex.def Info: images/SD-BEN-01.jpeg  used on input line 1245.
+Package pdftex.def Info: images/SD-BEN-01.jpeg  used on input line 1249.
 (pdftex.def)             Requested size: 466.62503pt x 655.07932pt.
  [35 <./images/SD-CON-01.jpeg>] [36 <./images/SD-BEN-01.jpeg>]
 <images/SC{UC-CON-01;UC-ACC-01}.jpg, id=400, 1052.93375pt x 590.205pt>
 File: images/SC{UC-CON-01;UC-ACC-01}.jpg Graphic file (type jpg)
 <use images/SC{UC-CON-01;UC-ACC-01}.jpg>
-Package pdftex.def Info: images/SC{UC-CON-01;UC-ACC-01}.jpg  used on input line 1262.
+Package pdftex.def Info: images/SC{UC-CON-01;UC-ACC-01}.jpg  used on input line 1266.
 (pdftex.def)             Requested size: 466.62503pt x 261.5642pt.
  [37 <./images/SC{UC-CON-01;UC-ACC-01}.jpg>]
 <images/diagramma_navigazionale.jpeg, id=407, 849.1725pt x 432.61626pt>
 File: images/diagramma_navigazionale.jpeg Graphic file (type jpg)
 <use images/diagramma_navigazionale.jpeg>
-Package pdftex.def Info: images/diagramma_navigazionale.jpeg  used on input line 1275.
+Package pdftex.def Info: images/diagramma_navigazionale.jpeg  used on input line 1279.
 (pdftex.def)             Requested size: 466.62503pt x 237.72844pt.
  [38 <./images/diagramma_navigazionale.jpeg>]
 <images/HomePubblica01.jpeg, id=413, 1135.24126pt x 734.745pt>
 File: images/HomePubblica01.jpeg Graphic file (type jpg)
 <use images/HomePubblica01.jpeg>
-Package pdftex.def Info: images/HomePubblica01.jpeg  used on input line 1292.
+Package pdftex.def Info: images/HomePubblica01.jpeg  used on input line 1296.
 (pdftex.def)             Requested size: 466.62503pt x 302.00977pt.
 <images/Registrazione02.jpeg, id=414, 1139.25626pt x 737.75626pt>
 File: images/Registrazione02.jpeg Graphic file (type jpg)
 <use images/Registrazione02.jpeg>
-Package pdftex.def Info: images/Registrazione02.jpeg  used on input line 1298.
+Package pdftex.def Info: images/Registrazione02.jpeg  used on input line 1302.
 (pdftex.def)             Requested size: 466.62503pt x 302.16682pt.
 <images/Login03.jpeg, id=415, 1134.2375pt x 737.75626pt>
 File: images/Login03.jpeg Graphic file (type jpg)
 <use images/Login03.jpeg>
-Package pdftex.def Info: images/Login03.jpeg  used on input line 1305.
+Package pdftex.def Info: images/Login03.jpeg  used on input line 1309.
 (pdftex.def)             Requested size: 466.62503pt x 303.50642pt.
  [39 <./images/HomePubblica01.jpeg> <./images/Registrazione02.jpeg>]
 <images/RecuperoPassword04.jpeg, id=422, 1140.26pt x 739.76375pt>
 File: images/RecuperoPassword04.jpeg Graphic file (type jpg)
 <use images/RecuperoPassword04.jpeg>
-Package pdftex.def Info: images/RecuperoPassword04.jpeg  used on input line 1312.
+Package pdftex.def Info: images/RecuperoPassword04.jpeg  used on input line 1316.
 (pdftex.def)             Requested size: 466.62503pt x 302.72942pt.
 <images/EmailRecuperoInviata05.jpeg, id=423, 1135.24126pt x 734.745pt>
 File: images/EmailRecuperoInviata05.jpeg Graphic file (type jpg)
 <use images/EmailRecuperoInviata05.jpeg>
-Package pdftex.def Info: images/EmailRecuperoInviata05.jpeg  used on input line 1319.
+Package pdftex.def Info: images/EmailRecuperoInviata05.jpeg  used on input line 1323.
 (pdftex.def)             Requested size: 466.62503pt x 302.00977pt.
  [40 <./images/Login03.jpeg> <./images/RecuperoPassword04.jpeg>]
 <images/HomePersonale06.jpeg, id=430, 1141.26375pt x 737.75626pt>
 File: images/HomePersonale06.jpeg Graphic file (type jpg)
 <use images/HomePersonale06.jpeg>
-Package pdftex.def Info: images/HomePersonale06.jpeg  used on input line 1326.
+Package pdftex.def Info: images/HomePersonale06.jpeg  used on input line 1330.
 (pdftex.def)             Requested size: 466.62503pt x 301.63773pt.
 <images/IlMioProfilo07.jpeg, id=431, 1144.275pt x 737.75626pt>
 File: images/IlMioProfilo07.jpeg Graphic file (type jpg)
 <use images/IlMioProfilo07.jpeg>
-Package pdftex.def Info: images/IlMioProfilo07.jpeg  used on input line 1333.
+Package pdftex.def Info: images/IlMioProfilo07.jpeg  used on input line 1337.
 (pdftex.def)             Requested size: 466.62503pt x 300.84972pt.
  [41 <./images/EmailRecuperoInviata05.jpeg> <./images/HomePersonale06.jpeg>]
 <images/ProfiloAltrui08.jpeg, id=438, 1137.24875pt x 744.7825pt>
 File: images/ProfiloAltrui08.jpeg Graphic file (type jpg)
 <use images/ProfiloAltrui08.jpeg>
-Package pdftex.def Info: images/ProfiloAltrui08.jpeg  used on input line 1340.
+Package pdftex.def Info: images/ProfiloAltrui08.jpeg  used on input line 1344.
 (pdftex.def)             Requested size: 466.62503pt x 305.59009pt.
 <images/Follower&Seguiti09.jpeg, id=439, 1137.24875pt x 734.745pt>
 File: images/Follower&Seguiti09.jpeg Graphic file (type jpg)
 <use images/Follower&Seguiti09.jpeg>
-Package pdftex.def Info: images/Follower&Seguiti09.jpeg  used on input line 1347.
+Package pdftex.def Info: images/Follower&Seguiti09.jpeg  used on input line 1351.
 (pdftex.def)             Requested size: 466.62503pt x 301.47162pt.
  [42 <./images/IlMioProfilo07.jpeg> <./images/ProfiloAltrui08.jpeg>]
 <images/Pubblicazione10.jpeg, id=446, 1136.245pt x 734.745pt>
 File: images/Pubblicazione10.jpeg Graphic file (type jpg)
 <use images/Pubblicazione10.jpeg>
-Package pdftex.def Info: images/Pubblicazione10.jpeg  used on input line 1354.
+Package pdftex.def Info: images/Pubblicazione10.jpeg  used on input line 1358.
 (pdftex.def)             Requested size: 466.62503pt x 301.74069pt.
 <images/PostPubblicato11.jpeg, id=447, 1137.24875pt x 740.7675pt>
 File: images/PostPubblicato11.jpeg Graphic file (type jpg)
 <use images/PostPubblicato11.jpeg>
-Package pdftex.def Info: images/PostPubblicato11.jpeg  used on input line 1361.
+Package pdftex.def Info: images/PostPubblicato11.jpeg  used on input line 1365.
 (pdftex.def)             Requested size: 466.62503pt x 303.9427pt.
  [43 <./images/Follower&Seguiti09.jpeg> <./images/Pubblicazione10.jpeg>]
 <images/Impostazioni12.jpeg, id=455, 1137.24875pt x 740.7675pt>
 File: images/Impostazioni12.jpeg Graphic file (type jpg)
 <use images/Impostazioni12.jpeg>
-Package pdftex.def Info: images/Impostazioni12.jpeg  used on input line 1368.
+Package pdftex.def Info: images/Impostazioni12.jpeg  used on input line 1372.
 (pdftex.def)             Requested size: 466.62503pt x 303.9427pt.
 <images/PannelloAdmin13.jpeg, id=456, 1136.245pt x 727.71875pt>
 File: images/PannelloAdmin13.jpeg Graphic file (type jpg)
 <use images/PannelloAdmin13.jpeg>
-Package pdftex.def Info: images/PannelloAdmin13.jpeg  used on input line 1375.
+Package pdftex.def Info: images/PannelloAdmin13.jpeg  used on input line 1379.
 (pdftex.def)             Requested size: 466.62503pt x 298.8552pt.
  [44 <./images/PostPubblicato11.jpeg> <./images/Impostazioni12.jpeg>]
 <images/FineSessione14.jpeg, id=463, 1140.26pt x 738.76pt>
 File: images/FineSessione14.jpeg Graphic file (type jpg)
 <use images/FineSessione14.jpeg>
-Package pdftex.def Info: images/FineSessione14.jpeg  used on input line 1382.
+Package pdftex.def Info: images/FineSessione14.jpeg  used on input line 1386.
 (pdftex.def)             Requested size: 466.62503pt x 302.31865pt.
 <images/ConnessioniDiLuca15.jpeg, id=464, 1136.245pt x 733.74126pt>
 File: images/ConnessioniDiLuca15.jpeg Graphic file (type jpg)
 <use images/ConnessioniDiLuca15.jpeg>
-Package pdftex.def Info: images/ConnessioniDiLuca15.jpeg  used on input line 1389.
+Package pdftex.def Info: images/ConnessioniDiLuca15.jpeg  used on input line 1393.
 (pdftex.def)             Requested size: 466.62503pt x 301.32849pt.
  [45 <./images/PannelloAdmin13.jpeg> <./images/FineSessione14.jpeg>]
 <images/SessioneConclusa16.jpeg, id=471, 1146.2825pt x 734.745pt>
 File: images/SessioneConclusa16.jpeg Graphic file (type jpg)
 <use images/SessioneConclusa16.jpeg>
-Package pdftex.def Info: images/SessioneConclusa16.jpeg  used on input line 1396.
+Package pdftex.def Info: images/SessioneConclusa16.jpeg  used on input line 1400.
 (pdftex.def)             Requested size: 466.62503pt x 299.09482pt.
 <images/NuovaPassword19.jpeg, id=472, 870.25125pt x 574.145pt>
 File: images/NuovaPassword19.jpeg Graphic file (type jpg)
 <use images/NuovaPassword19.jpeg>
-Package pdftex.def Info: images/NuovaPassword19.jpeg  used on input line 1403.
+Package pdftex.def Info: images/NuovaPassword19.jpeg  used on input line 1407.
 (pdftex.def)             Requested size: 466.62503pt x 307.86102pt.
  [46 <./images/ConnessioniDiLuca15.jpeg> <./images/SessioneConclusa16.jpeg>]
 <images/PasswordAggiornata20.jpeg, id=479, 868.24374pt x 582.175pt>
 File: images/PasswordAggiornata20.jpeg Graphic file (type jpg)
 <use images/PasswordAggiornata20.jpeg>
-Package pdftex.def Info: images/PasswordAggiornata20.jpeg  used on input line 1410.
+Package pdftex.def Info: images/PasswordAggiornata20.jpeg  used on input line 1414.
 (pdftex.def)             Requested size: 466.62503pt x 312.8863pt.
  [47 <./images/NuovaPassword19.jpeg> <./images/PasswordAggiornata20.jpeg>] [48] [49] [50] [51] (main_rad.aux)
  ***********
@@ -786,9 +781,9 @@ Here is how much of TeX's memory you used:
  45988 multiletter control sequences out of 15000+600000
  715521 words of font info for 191 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,12n,79p,1526b,753s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,11n,79p,1526b,753s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/aless/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb>
-Output written on main_rad.pdf (51 pages, 1863722 bytes).
+Output written on main_rad.pdf (51 pages, 1864473 bytes).
 PDF statistics:
  583 PDF objects out of 1000 (max. 8388607)
  143 named destinations out of 1000 (max. 500000)
