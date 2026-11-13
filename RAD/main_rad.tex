@@ -195,6 +195,7 @@
 		\item GDPR = Regolamento Generale sulla Protezione dei Dati
 		\item WCAG = Web Content Accessibility Guidelines
 		\item SUS = System Usability Scale
+		\item SC = State Chart 
 		\item CI/CD = Continuous Integration / Continuous Delivery o Deployment
 		\item QA = Quality Assurance
 		\item RACI = Responsible , Accountable , Consulted , Informed
@@ -265,6 +266,29 @@
 	\newpage
 	\subsection{Functional Requirements}
 	Elenco dei requisiti funzionali, espressi secondo lo standard ISO/IEC/IEEE 29148:2018
+	
+
+% -- INIZIO DIAGRAMMA DEGLI ATTORI
+% -- INIZIO DIAGRAMMA DEGLI ATTORI
+% -- INIZIO DIAGRAMMA DEGLI ATTORI
+% -- INIZIO DIAGRAMMA DEGLI ATTORI
+% -- INIZIO DIAGRAMMA DEGLI ATTORI
+
+
+	\section*{Actors Diagram}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{actor_diagram.jpeg}
+	\end{figure}
+
+
+% -- INIZIO REQUISITI FUNZIONALI
+% -- INIZIO REQUISITI FUNZIONALI
+% -- INIZIO REQUISITI FUNZIONALI
+% -- INIZIO REQUISITI FUNZIONALI
+% -- INIZIO REQUISITI FUNZIONALI
+
+
 
 	\begin{tabularx}{\textwidth}{@{}L{3.4cm}YL{2.4cm}@{}}
 		\toprule
@@ -274,15 +298,16 @@
 	    REQ-F-ACC-02 & Il sistema \textbf{deve} consentire l'autenticazione di un profilo già registrato tramite il confronto delle credenziali inserite. & Alta \\
 		REQ-F-ACC-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione del profilo (GDPR, Artt. 7, 12).	& Alta\\
 		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{deve} cancellare in modo permanente tutti i dati e i contenuti  a esso associati (GDPR, Art. 17). & Alta \\
-		REQ-F-ACC-05 & Il sistema \textbf{deve} consentire all'utente la possibilità di selezionare l'opzione per mantenere la sessione attiva. & Media \\
-		REQ-F-ACC-06 & Il sistema \textbf{deve} consentire all'utente di avviare il ripristino della password via e-mail. & Media \\
+		REQ-F-ACC-05 & Il sistema \textbf{deve} consentire all'utente la possibilità di selezionare l'opzione per mantenere la sessione attiva. & Basso \\
+		REQ-F-ACC-06 & Il sistema \textbf{deve} consentire all'utente di avviare il ripristino della password via e-mail. & Bassa \\
         REQ-F-ADM-01 & Il sistema \textbf{deve} poter definire un utente "utente admin". & Alta\\
-        REQ-F-ADM-02 & Il sistema \textbf{deve} permettere all'admin di eliminare qualsiasi post. & Alta\\
+        REQ-F-ADM-02 & Il sistema \textbf{deve} permettere all'admin di eliminare i post degli utenti autenticati. & Alta\\
         REQ-F-ADM-03 & Il sistema \textbf{deve} permettere ad un admin di bloccare qualunque utente non-admin. & Alta\\
 		REQ-F-CON-01 & Il sistema \textbf{deve} consentire all'utente di pubblicare post testuali o immagini. & Alta\\
 		REQ-F-CON-02 & Il sistema \textbf{deve} consentire all'utente la modifica di post testuali o immagini già pubblicati (GDPR, Artt. 4(1), 16.) & Alta\\ % -- modif
 		REQ-F-CON-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione dei post testuali o delle immagini già pubblicati (GDPR, Art. 17). & Alta\\
         REQ-F-CON-04 & Il sistema \textbf{deve} poter salvare i contenuti non pubblicati come bozza. & Bassa\\
+		REQ-F-CON-05 & Il sistema \textbf{deve} consentire all'utente di lasciare commenti ai post. & Bassa \\
 		REQ-F-REL-01 & Il sistema \textbf{deve} consentire all'utente di seguire altri utenti. &Alta\\
 		REQ-F-REL-02 & Il sistema \textbf{deve} consentire all'utente di smettere di seguire altri utenti. &Alta\\	
 		REQ-F-REL-03 & Il sistema \textbf{deve} consentire all'utente di visualizzare nel proprio feed i contenuti degli utenti seguiti. & Alta\\
@@ -292,6 +317,15 @@
 		\bottomrule
 	\end{tabularx}
 	
+
+
+% -- INIZIO REQUISITI NON FUNZIONALI
+% -- INIZIO REQUISITI NON FUNZIONALI
+% -- INIZIO REQUISITI NON FUNZIONALI
+% -- INIZIO REQUISITI NON FUNZIONALI
+% -- INIZIO REQUISITI NON FUNZIONALI
+
+
 	\newpage 
 	\subsection{NonFunctional Requirements}
 	I requisiti non funzionali sono stati suddivisi secondo lo standard FURPS+:
@@ -321,10 +355,22 @@
 		REQ-NF-SEC-03 & La password deve rispettare i seguenti criteri di sicurezza: lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. & Alta \\
 		\bottomrule
 	\end{tabularx}
-	
+
+% -- INIZIO SYSTEM MODELS
+% -- INIZIO SYSTEM MODELS
+% -- INIZIO SYSTEM MODELS
+% -- INIZIO SYSTEM MODELS
+% -- INIZIO SYSTEM MODELS
+
 	\newpage
 	\section{System Models}	
 	
+%-- INIZIO SCENARI
+%-- INIZIO SCENARI
+%-- INIZIO SCENARI
+%-- INIZIO SCENARI
+%-- INIZIO SCENARI
+
 	\subsection{Scenarios}
 	\subsubsection{SC-ACC-01.1: Indirizzo e-mail già presente}
 	Luca, 34 anni, geometra, in pausa pranzo decide di iscriversi alla piattaforma dal tablet dello studio. Dalla
@@ -334,7 +380,6 @@
 	quindi il salvataggio, evidenzia il campo e-mail e mostra il messaggio «Credenziali già in uso». Luca si accorge
 	di aver già creato un profilo in passato, decide di non proseguire e preme il pulsante «Annulla». Il Sistema
 	scarta i dati inseriti e lo riporta alla pagina principale.
-
 	\subsubsection{SC-ACC-01.2: Dati non conformi con correzione}
 	Giulia, 41 anni, infermiera, a fine turno vuole creare il proprio profilo e apre la pagina principale dallo smartphone. Seleziona l’opzione «Registrati», compila il modulo con nome, cognome ed e-mail e sceglie come
 	password «giulia2024», poi preme «Conferma registrazione». Il Sistema esegue la validazione formale e rileva
@@ -342,6 +387,7 @@
 	e le chiede di correggere l’errore. Giulia modifica la password in «Giulia!2024» e preme di nuovo «Conferma
 	registrazione». Il Sistema ripete la validazione, che questa volta ha esito positivo, verifica l’univocità dell’e-mail
 	e memorizza il nuovo profilo. Infine mostra a Giulia il messaggio di avvenuta registrazione.
+
 	\subsubsection{SC-ACC-02.1: Login con esito positivo}
 	Marta, 22 anni, studentessa di Economia, registrata a H4H, rientra a casa in tarda serata e desidera controllare la piattaforma
 	dal suo computer portatile. Apre la schermata di accesso e inserisce le proprie credenziali all’interno dei
@@ -354,7 +400,9 @@
 	password all’interno della schermata di accesso, dopodiché seleziona il pulsante "Accedi". Il Sistema verifica i dati confrontandoli con quelli registrati nell'account, rileva l’incongruenza tra le credenziali inserite e quelle registrate, blocca
 	la creazione della sessione e mostra un messaggio d’errore a schermo. Achille resta così sulla pagina di login
 	in attesa di correggere i dati inseriti o avviare la procedura di recupero.
+
 	\newpage
+
 	\subsubsection{SC-CON-01.1: Pubblicazione immagine con didascalia}
 	Alberto, 24 anni, studente, decide di pubblicare una foto del paesaggio visto dalla finestra della sua
 	stanza. Dalla pagina principale seleziona il pulsante «Pubblica» e viene reindirizzato al form
@@ -371,6 +419,7 @@
 	fiore ed essere rientrata nella pagina principale, Giovanna preme di nuovo il pulsante «Pubblica». Viene mostrato un messaggio con scritto «Bozza recuperata» e viene mostrato il form di pubblicazione
 	con il post lasciato incompleto precedentemente. A questo punto Giovanna può completare il testo e
 	pubblicarlo.
+
 	\subsubsection{SC-REL-01.1: Segui tramite ricerca del profilo}
 	Marco (utente autenticato) si collega al social network dal proprio laptop tramite browser per
 	cercare il profilo di una collega, Elena. Marco scrive il nome utente "elena\_eco" nella barra di ricerca. 
@@ -378,7 +427,6 @@
 	nome, accedendo alla pagina profilo, e preme il pulsante "Segui".
 	Il sistema elabora la richiesta, aggiorna l'interfaccia trasformando il pulsante "Segui" in "Segui già", incrementa di 1 il contatore dei follower di Elena e di 1 quello dei following di Marco. Contestualmente,
 	l’algoritmo del feed di Marco si adatta per includere i futuri post di Elena.
-
 	\subsubsection{SC-REL-01.2: Segui diretto a partire da un post nel feed}
 	Luca (utente autenticato) sta scorrendo la propria pagina principale sul browser e nota
 	un post interessante pubblicato da un utente che non segue ancora.
@@ -386,6 +434,7 @@
 	caricata la pagina, clicca direttamente sul pulsante "Segui".
 	Il sistema registra immediatamente la nuova relazione: il pulsante mostra "Segui già", i
 	post futuri dell’utente compaiono nel feed di Luca e i rispettivi contatori di follower e following si incrementano di 1.
+
 	\subsubsection{SC-REL-02.1: Flusso di Eventi Principale (Scenario Positivo)}
 	Giuseppe utente autenticato accede al profilo di Marianna che sta attualmente seguendo (soddisfacendo la
 condizione di ingresso definita in REQ-F-REL-01). Per interrompere la relazione, Giuseppe seleziona l’opzione
@@ -400,6 +449,7 @@ durante la fase di registrazione ed eliminazione della relazione dal database (p
 di rete o un malfunzionamento del database. Il sistema annulla l’operazione senza modificare lo stato nel
 database, mostra un messaggio a schermo con la dicitura "Impossibile completare l’operazione. Riprova" e
 ripristina visivamente il tasto allo stato "Segui già", mantenendo inalterata la relazione di "following".
+
 	\subsubsection{SC-BEN-01.1: Primo limite d’uso}
 	Concetta, 21 anni, studentessa di Giurisprudenza, apre Human 4 Human una sera dopo cena per rispondere a un messaggio di un’amica.
 Quando guarda l’orologio si accorge di essere sull’applicazione da quasi un’ora, senza aver fatto nulla di preciso. Decide che non vuole più perdere il controllo del proprio tempo: dalle impostazioni di benessere digitale
@@ -407,13 +457,11 @@ apre la sezione "Limite giornaliero" e vede che nessun limite è ancora attivo.
 Concetta seleziona un limite massimo di 45 minuti, poi conferma. Il sistema mostra un messaggio che riporta
 il limite appena impostato.
 Concetta chiude le impostazioni con la sensazione di aver messo un confine deciso da lei.
-
 \subsubsection{SC-BEN-01.2: Annullamento}
 Marco, 22 anni, studente di Economia, apre la sezione "Limite giornaliero" per aumentare il tempo da 1 a 2 ore. Mentre sta per confermare la scelta, si rende conto che in realtà 1 ora è più adatta per i suoi obiettivi di benessere digitale. Marco esce subito dalla schermata. Il sistema scarta la modifica e il limite resta invariato a 1 ora.
 
 \subsubsection{SC-BEN-01.3: Rimozione del limite}
 Scrivendo una tesi in Sociologia, Sara ha bisogno di consultare spesso l'applicazione. Poiché il limite giornaliero precedentemente impostato continuava a bloccarla, Sara entra nella sezione "Limite giornaliero" e sceglie l'opzione per rimuoverlo del tutto. Conferma la scelta: il sistema elimina la restrizione e mostra un messaggio di conferma. Sara può ora usare la piattaforma senza interruzioni.
-
 \subsubsection{SC-BEN-01.4: Errore di salvataggio}
 Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite di 45 minuti. A causa di un'improvvisa interruzione della connessione, il salvataggio fallisce. Il sistema intercetta l'errore e mantiene il limite precedente, e mostra a Luca un avviso di errore. Luca decide di riprovare l'operazione non appena la connessione torna stabile.
 
@@ -422,6 +470,12 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 %--		USECASEs
 %--		USECASEs
 %--		USECASEs
+%--		USECASEs
+%--		USECASEs
+%-- Requisiti diventati use case: req-f-acc-01, req-f-acc-02, req-f-con-01, req-f-rel-01, req-f-rel-02, req-f-ben-01.
+
+
+
 \newpage
 	
 	\subsection{Use Cases}
@@ -979,12 +1033,34 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 
 
 
-%--		INIZIO BCE
-%--		INIZIO BCE
-%--		INIZIO BCE
+% -- INIZIO CLASS DIAGRAM
+% -- INIZIO CLASS DIAGRAM
+% -- INIZIO CLASS DIAGRAM
+% -- INIZIO CLASS DIAGRAM
+% -- INIZIO CLASS DIAGRAM
+
+
+
 \newpage
 
 	\subsection{Object Model}
+	\section*{Class Diagram}
+	\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{class_diagram.jpeg}
+	\end{figure}
+
+
+
+%--		INIZIO BCE
+%--		INIZIO BCE
+%--		INIZIO BCE
+%--		INIZIO BCE
+%--		INIZIO BCE
+
+
+
+	\newpage
 \subsubsection{BCE UC-ACC-01}
 \begin{table}[htbp]
 	\centering
@@ -1071,23 +1147,21 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 				
 				
 				%-- sezione reindirizzamento pagina
-				\textbf{NomeProfiloUtente} & Boundary & L'utente che intende seguire un account, può cliccare sul nome (dal feed) dell'account che vuole seguire per essere reindirizzato alla pagina del profilo.\\
+				\textbf{NomeProfiloUtente} & Boundary & L'utente che intende seguire un account, può cliccare sul nome (dalla Home) dell'account che vuole seguire per essere reindirizzato alla pagina del profilo.\\
 				\hline
 				
 				%-- sezione del segui
 				\textbf{TastoSegui} & Boundary & Tasto che permette all'utente di seguire un altro account.\\
 				\hline
-				\textbf{TastoFollower} & Boundary & Appare come un numero che rappresenta il quantitativo di persone che seguono quell'account. \\
+				\textbf{ListaFollower} & Boundary & Lista dei follower che seguono un utente che il sistema mostra a schermo. \\
 				\hline
-				\textbf{ListaFollower} & Boundary & Lista dei follower che il sistema mostra a schermo quando si clicca sul numero di follower di un utente. \\
-				\hline
-				\textbf{TastoFollowing} & Boundary & Appare come un numero che rappresenta il quantitativo di persone che segue quell'account. \\
-				\hline
-				\textbf{ListaFollowing} & Boundary & Lista dei following che il sistema mostra a schermo quando si clicca sul numero dei following di un utente. \\
+				\textbf{ListaFollowing} & Boundary & Lista dei following che segue un utente che il sistema mostra a schermo. \\
 				\hline
 				\textbf{SeguiGiaControl} & Control & Controllo che verica se due utenti sono già collegati dalla relazione "following".	\\
-				\hline			%-- sezione degli errori
-				\textbf{NotificaDiErroreToast} & Boundary & Notifica di un eventuale errore che il sistema mostra a schermo.\\
+				\hline			
+
+				%-- sezione degli errori
+				\textbf{NotificaDiErrore} & Boundary & Notifica di un eventuale errore che il sistema mostra a schermo.\\
 				\bottomrule
 			\end{tabularx}
 		%--\end{adjustwidth}
@@ -1129,27 +1203,31 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
         \hline
         \textbf{LimiteGiornaliero} & Entity & Durata massima di utilizzo giornaliero scelta dall'utente, espressa in minuti, associata al suo profilo; è assente se l'utente non ha impostato alcun limite \\
         \hline
-        \textbf{Utente} & Entity & Utente autenticato a cui appartiene il limite d'uso giornaliero \\
+        \textbf{UtenteAutenticato} & Entity & Utente autenticato a cui appartiene il limite d'uso giornaliero \\
         \bottomrule
     \end{tabularx}
 \end{table}
-
 \newpage
 
-	\subsection{Object Model}
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=\textwidth]{class_diagram.jpeg}
-	\end{figure}
 
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=\textwidth]{actor_diagram.jpeg}
-		\caption*{Diagramma degli attori}
-	\end{figure}
-	
+
+% -- INIZIO DYNAMIC MODEL
+% -- INIZIO DYNAMIC MODEL
+% -- INIZIO DYNAMIC MODEL
+% -- INIZIO DYNAMIC MODEL
+% -- INIZIO DYNAMIC MODEL
+
+
 \newpage
 	\subsection{Dynamic Model}
+
+% -- INIZIO SEQUENCE DIAGRAM
+% -- INIZIO SEQUENCE DIAGRAM
+% -- INIZIO SEQUENCE DIAGRAM
+% -- INIZIO SEQUENCE DIAGRAM
+% -- INIZIO SEQUENCE DIAGRAM
+
+	\subsubsection{Sequence Diagram}
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=\textwidth]{SD-ACC-01.jpeg}
@@ -1168,6 +1246,28 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\caption*{Sequence diagram di UC-BEN-01: Impostazione del limite d'uso giornaliero}
 	\end{figure}
 
+
+
+% -- INIZIO SC E AD
+% -- INIZIO SC E AD
+% -- INIZIO SC E AD
+% -- INIZIO SC E AD
+% -- INIZIO SC E AD
+
+
+\newpage
+	\subsection{State Charts and Activiy Diagram}
+		\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{SC{UC-CON-01;UC-ACC-01}.jpg}
+		\caption*{SC-UC-ACC-01; SC-UC-CON-01}
+		\end{figure}
+
+% -- INIZIO USER INTERFACE (NAV PATH)
+% -- INIZIO USER INTERFACE (NAV PATH)
+% -- INIZIO USER INTERFACE (NAV PATH)
+% -- INIZIO USER INTERFACE (NAV PATH)
+% -- INIZIO USER INTERFACE (NAV PATH)
 \newpage
 	\subsection{User Interface}
 	\begin{figure}[H] 
@@ -1175,8 +1275,142 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\includegraphics[width=\textwidth]{diagramma_navigazionale.jpeg}
 		\caption*{Diagramma navigazionale}
 	\end{figure}
+
+
+
+% -- INIZIO MOCK-UPS
+% -- INIZIO MOCK-UPS
+% -- INIZIO MOCK-UPS
+% -- INIZIO MOCK-UPS
+% -- INIZIO MOCK-UPS
+
+\newpage 
+	\subsection{Mock-ups}
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{HomePubblica01.jpeg}
+		\caption*{Mock-up della pagina home}
+	\end{figure}
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{Registrazione02.jpeg}
+		\caption*{Mock-up della pagina di registrazione}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{Login03.jpeg}
+		\caption*{Mock-up della pagina di login}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{RecuperoPassword04.jpeg}
+		\caption*{Mock-up della pagina di recupero password}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{EmailRecuperoInviata05.jpeg}
+		\caption*{Mock-up della pagina di email inviata per il recupero password}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{HomePersonale06.jpeg}
+		\caption*{Mock-up della pagina home personale}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{IlMioProfilo07.jpeg}
+		\caption*{Mock-up della pagina del profilo personale}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{ProfiloAltrui08.jpeg}
+		\caption*{Mock-up della pagina del profilo altrui}
+	\end{figure}
+
 	
-	
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{Follower&Seguiti09.jpeg}
+		\caption*{Mock-up della pagina che mostrano i Follower e i Seguiti}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{Pubblicazione10.jpeg}
+		\caption*{Mock-up della pagina di pubblicazione contenuti}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{PostPubblicato11.jpeg}
+		\caption*{Mock-up della pagina del post pubblicato}
+	\end{figure}	
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{Impostazioni12.jpeg}
+		\caption*{Mock-up della pagina delle impostazioni}
+	\end{figure}	
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{PannelloAdmin13.jpeg}
+		\caption*{Mock-up della pagina delle impostazioni}
+	\end{figure}		
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{FineSessione14.jpeg}
+		\caption*{Mock-up della pagina del recap della sessione di utilizzo}
+	\end{figure}	
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{ConnessioniDiLuca15.jpeg}
+		\caption*{Mock-up della pagina della pagina dei seguiti del profilo altrui}
+	\end{figure}	
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{SessioneConclusa16.jpeg}
+		\caption*{Mock-up della pagina allo scadere della sessione}
+	\end{figure}	
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{NuovaPassword19.jpeg}
+		\caption*{Mock-up della pagina del cambio password}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{PasswordAggiornata20.jpeg}
+		\caption*{Mock-up della pagina dopo il cambio password}
+	\end{figure}
+
 	% ===========================
 	% GLOSSARY
 	% ===========================
