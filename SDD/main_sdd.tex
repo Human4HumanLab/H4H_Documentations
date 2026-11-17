@@ -1,0 +1,166 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+
+% ---------- Colori e stile ----------
+\definecolor{h4hblue}{HTML}{1F3864}
+\definecolor{headgray}{HTML}{D9E2F3}
+
+\titleformat{\section}{\Large\bfseries\color{h4hblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{h4hblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist[itemize]{itemsep=0.3em,topsep=0.2em,parsep=0pt}
+
+% ---------- Intestazione / piè di pagina ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Human 4 Human --- System Design Document}
+\fancyfoot[R]{\small Pagina \thepage}
+
+% ---------- Tabelle ----------
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\hd}[1]{\textbf{#1}}
+\newcommand{\hrow}{\rowcolor{headgray}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ----- Necessari per ogni documento per GitHub Actions -----
+
+\newcommand{\projectname}{H4H}
+\newcommand{\docname}{SDD}
+\newcommand{\docversion}{1.0.0}
+
+% -----------------------------
+
+
+
+% -----------------------------
+
+\begin{document}
+
+% ---------- Frontespizio ----------
+\begin{center}
+  {\Huge\bfseries\color{h4hblue} SYSTEM DESIGN DOCUMENT}\\[0.8em]
+  {\LARGE\bfseries Human 4 Human}\\[0.5em]
+  {\large\itshape «Il tuo tempo non è gratis»}
+\end{center}
+
+\begin{figure} 
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/H44_logo_noBG.png}
+    \label{fig:placeholder}
+\end{figure}
+
+\vspace{1em}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Valore} \\
+\midrule
+Team identifier & C11 \\
+Team name & Human4Human \\
+Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
+Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
+Versione del documento & 1.0.0 \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+Il seguente documento descrive l'architettura tecnica e le specifiche di progettazione del sistema softare \projectname, definendo la scomposizione in sottosistemi, le interfacce e i modelli di interazione dinamica. Quest'ultimo costituisce il ponte tra l'analisi dei requisiti e la loro effettiva implementazione realizzativa.
+
+\subsection*{Controllo delle versioni}
+
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2cm}L{3.8cm}Y@{}}
+\toprule
+\hrow \hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione} \\
+\midrule
+17/11/2026 & 1.0.0 & AC, AD, SDM, MI, DR & Versione iniziale \\
+\bottomrule
+\end{tabularx}
+
+
+\newpage
+
+
+% ===========================
+% INDICE
+% ===========================
+%\frontmatter
+%\tableofcontents
+
+%\mainmatter
+
+% ===========================
+% CAPITOLI
+% ===========================
+
+\section{System Design Document -- Human 4 Human}
+
+\textbf{Nota di lettura:} Inserire qui le fonti utilizzate per il template, linee guida etc. 
+Si può cambiare la lingua anche in italiano, completamente.
+
+\section{Introduction}
+
+\subsection{Purpose of the System}
+L'obiettivo di \textit{Human 4 Human} è realizzare una piattaforma di comunicazione social etica, progettata per mitigare le dinamiche di uso compulsivo, l'assuefazione e gli stati ansiogeni tipici delle reti sociali tradizionali. Il sistema mira a restituire valore all'interazione tra utenti, coniugando un'elevata usabilità dell'interfaccia  con meccanismi trasparenti a tutela del benessere digitale .
+
+\subsection{Design Goals}
+\begin{tabularx}{\textwidth}{@{}L{1cm}L{1cm}L{2.8cm}L{3cm}L{2.8cm}L{3.5cm}Y@{}}
+		\toprule
+		\hrow \hd{Rank} & \hd{ID} & \hd{Desgin Goal} & \hd{Definizione per H4H} & \hd{Origine} & \hd{Criterio Misurabile} \\
+		\midrule
+    4 & DG-1 & Usbilità ed Accessibilità & Il sistema è utilizzabile senza istruzioni da persone con competenze digitali e abilità diverse. & REQ-NF-USA-01,02,03,07 & Conformità WCAG 2.2 AA; $SUS \geq 68$ nei test con utenti\\
+    1 & DG-2 & Rispetto dell'attenzione (design etico) & Il sistema non compete per l'attenzione dell'utente: vede solo ciò che segue, in ordie cronologico, il feed non è infinito. & Vision del charter; REQ-NF-FUN-01, REQ-NF-USA-04,05,06 & Feed cronologico e finito; nessun meccaniscmo di engagement (scroll infinito, notifiche push di richiamo)\\
+    2 & DG-3 & Privacy by desgin & Si raccolgono solo i dati necessari, si informa l'utente e lo si lascia cancellare tutto & REQ-NF-PRI-01,02,03; GDPR Art. 17; DSA Art.25 & Cancellazione completa dei dati dell'utente su richiesta; nessun dato ceduto a terzi\\
+    3 & DG-4 & Sicurezza & Ogni azione è consentita solo a chi ne ha titolo; Le credenziali non sono mai esposte. & REQ-NF-SEC-01,02,03 & Da definire: autenticazione, controllo degli accessi per ruolo, protezione dei dati sensibili. \\
+		\bottomrule
+	\end{tabularx}
+
+\subsection{Definitions, Acronyms, and Abbreviations}
+
+\subsection{References}
+I riferimenti possono essere posti all'inizio della section al posto della nota di lettura. Pertanto, si può optare per lasciare questa sottosezione secondo razionale e consistenza.
+
+\subsection{Overview}
+
+\section{Current software architecture}
+Se esistente, inserire la current software architecture, altrimenti omettere temporaneamente la sezione e riprenderla ad un eventuale CR di modifica post-release.
+
+\section{Proposed software architecture}
+
+\subsection{Overview}
+Visione d'insieme del sistema, un minimo di frasi che descrivono lo stile architetturale adottato eventualmente e/o macro componenti del sistema ad alto livello e/o flusso di informazioni.
+Generalmente una descrizione breve può bastare se esplicativa, le sottosezioni successive corrispondono a descrizioni più dettagliate dei componenti e delle interazioni.
+
+\subsection{Subsystem decomposition}
+Descrizione dei sottosistemi e delle loro interazioni per comprendere modularità, problemi, relazioni, interfacce...
+
+\subsection{Hardware/software mapping}
+Descrizione della mappatura tra i componenti hardware e software del sistema.
+
+\section{Subsystem services Glossary}
+Glossario dei servizi sottosistema.
+\end{document}
