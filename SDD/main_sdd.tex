@@ -128,19 +128,18 @@ Si può cambiare la lingua anche in italiano, completamente.
 L'obiettivo di \textit{Human 4 Human} è realizzare una piattaforma di comunicazione social etica, progettata per mitigare le dinamiche di uso compulsivo, l'assuefazione e gli stati ansiogeni tipici delle reti sociali tradizionali. Il sistema mira a restituire valore all'interazione tra utenti, coniugando un'elevata usabilità dell'interfaccia  con meccanismi trasparenti a tutela del benessere digitale .
 
 \subsection{Design Goals}
-\begin{tabularx}{\textwidth}{@{}L{1cm}L{1cm}L{2.8cm}L{3cm}L{6.7cm}Y@{}}
+\begin{tabularx}{\textwidth}{@{}L{1cm}L{1cm}L{2.5cm}L{2.8cm}L{4cm}L{2.8cm}Y@{}}
 		\toprule
-		\hrow \hd{Rank} & \hd{ID} & \hd{Desgin Goal} & \hd{Definizione} & \hd{Origine} \\
-		\midrule
-    1 & DG-1 & Rispetto dell'attenzione (design etico) & Il sistema non compete per l'attenzione dell'utente: vede solo ciò che segue, il feed non è infinito. & Vision del charter; REQ-NF-FUN-01, REQ-NF-USA-04,05,06 \\ %-- & Feed cronologico e finito; nessun meccaniscmo di engagement (scroll infinito, notifiche push di richiamo)\\
-    2 & DG-2 & Privacy by desgin & Si raccolgono solo i dati necessari, si informa l'utente e lo si lascia cancellare tutto & REQ-NF-PRI-01,02,03; GDPR Art. 17; DSA Art.25 \\ %-- & Cancellazione completa dei dati dell'utente su richiesta; nessun dato ceduto a terzi\\ 
-    3 & DG-3 & Sicurezza & Ogni azione è consentita solo a chi ne ha titolo; Le credenziali non sono mai esposte. & REQ-NF-SEC-01,02,03 \\ %-- & Da definire: autenticazione, controllo degli accessi per ruolo, protezione dei dati sensibili. \\
-    4 & DG-4 & Usbilità ed Accessibilità & Il sistema è utilizzabile senza istruzioni da persone con competenze digitali e abilità diverse. & REQ-NF-USA-01,02,03,07\\ %-- & Conformità WCAG 2.2 AA; $SUS \geq 68$ nei test con utenti\\ 
-    5 & DG-5 & Performance & Il sistema deve garantire un tempo di risposta che sia inferiore a 2 secondi al 95° percentile, misurato in un ambiente e con un carico di test definiti & REQ-NF-PER-01 \\
-    6 & DG-6 & \\
-		\bottomrule
+		\hrow \hd{Rank} & \hd{ID} & \hd{Design Goal} & \hd{Criteria} & \hd{Definition} & \hd{Source}  \\ %-- cambiato il nome "design goal" in "categoria" perchè sul lubro è esplicitamente richiesto che un design goal rientri in uno dei 5 gruppi "In general, we can select design goals from a long list of highly desirable qualities. Tables 6-2 through 6-6 list a number of possible design criteria. These criteria are organized into five groups: performance, dependability, cost, maintenance, and end user criteria. Performance, dependability, and end user criteria are usually specified in the requirements or inferred from thecapplication domain. Cost and maintenance criteria are dictated by the customer and the supplier." 
+%-- A QUESTA TABELLA VA AGGIUNTA LA COLONNA DEI CRITERI MISURABILI
+  4 & DG-1 & Rispetto dell'attenzione (design etico) & End User Criteria & Il sistema non compete per l'attenzione dell'utente: il feed non è infinito. & REQ-NF-FUN-01, REQ-NF-USA-04,05,06 \\ %-- Feed cronologico e finito; nessun meccanismo di engagement (scroll infinito, notifiche push di richiamo)
+	2 & DG-2 & Rispetto per i dati dell'utente & Dependability & Si raccolgono solo i dati necessari evitando il più possibile il rilascio di questi ultimi a terzi a meno di stretta necessità, si informa l'utente in modo trasparente sul trattamento dei suoi dati e lo si lascia cancellare questi ultimi in modo completo in qualsiasi momento. & REQ-NF-PRI-01,02,03; GDPR Artt. 5, 13, 12, 17, 32; DSA Art. 25 \\ %-- Cancellazione completa dei dati dell'utente su richiesta; nessun dato ceduto a terzi
+	1 & DG-3 & Sicurezza e Integrità & Dependability & Il sistema garantisce la sicurezza dei dati sensibili di ogni utente, utilizzando protocolli di comunicazione sicuri e crittografando le password. Un utente può caricare un file solo se presente in un formato valido.  & REQ-NF-SEC-01,02,03; REQ-NF-USA-07 \\ %-- Autenticazione sicura (HTTPS), password cifrate, filtro sui formati file (JPG/PNG)
+  5 & DG-4 & Usabilità e Accessibilità & End User Criteria & Il sistema è utilizzabile senza istruzioni da persone con competenze digitali e abilità diverse, senza ostacoli all'annullamento. & REQ-NF-USA-01,02,03; DSA Art. 25 \\ %-- Conformità WCAG 2.2 AA; SUS >= 68 nei test con utenti; parità di passaggi per revoca/iscrizione
+	3 & DG-5 & Testabilità e Tracciabilità & Maintenance & Ogni funzionalità rilasciata è coperta da test di accettazione automatizzati e verificata prima dell'integrazione. Ogni requisito è collegato ad un test. & REQ-NF-SUP-01,02 \\ %-- Pipeline CI verde su ogni merge; tracciabilità 1:1 tra requisiti obbligatori e test
+  6 & DG-6 & Prestazioni & Performance & I tempi di risposta della piattaforma sono inferiori ai 2 secondi al 95° percentile, misurati in un ambiente e con un carico di test definiti. & REQ-NF-PER-01 \\
+	\bottomrule
 	\end{tabularx}
-
 \subsection{Definitions, Acronyms, and Abbreviations}
 
 \subsection{References}
