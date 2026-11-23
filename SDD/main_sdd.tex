@@ -51,7 +51,7 @@
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{SDD}
-\newcommand{\docversion}{1.0.0}
+\newcommand{\docversion}{1.1.0}
 
 % -----------------------------
 
@@ -84,7 +84,7 @@ Team identifier & C11 \\
 Team name & Human4Human \\
 Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
 Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
-Versione del documento & 1.0.0 \\
+Versione del documento & 1.1.0 \\
 \bottomrule
 \end{tabularx}
 
@@ -98,6 +98,7 @@ Il seguente documento descrive l'architettura tecnica e le specifiche di progett
 \hrow \hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione} \\
 \midrule
 17/11/2026 & 1.0.0 & AC, AD, SDM, MI, DR & Versione iniziale \\
+23/11/2026 & 1.1.0 & AC, AD, SDM, MI, DR & Allineamento suddivisione punti documento, modifica tabella Design Goals\\
 \bottomrule
 \end{tabularx}
 
@@ -119,14 +120,17 @@ Il seguente documento descrive l'architettura tecnica e le specifiche di progett
 
 \section{System Design Document -- Human 4 Human}
 
-% \textbf{Nota di lettura:} Inserire qui le fonti utilizzate per il template, linee guida etc. 
-% Si può cambiare la lingua anche in italiano, completamente.
+Per la stesura di questo documento abbiamo utilizzato come fonte primaria il libro "OBJECT-ORIENTED SOFTWARE ENGINEERING" B. Bruegge, A. H. Dutoit. A quest'ultimo abbiamo affiancato le slide proiettate durante le lezioni del corso.
+
+\textbf{Bibliografia}:
+\begin{itemize}
+  \item B. Bruegge e A. H. Dutoit, \textit{Object-Oriented Software Engineering: Using UML, Patterns, and Java}, 3rd ed. Upper Saddle River, NJ: Prentice Hall, 2010, ISBN: 978-0-13-606125-0.
+\end{itemize}
 
 \section{Introduction}
 
 \subsection{Purpose of the System}
-L'obiettivo di \textit{Human 4 Human} è realizzare una piattaforma di comunicazione social etica, progettata per mitigare le dinamiche di uso compulsivo, l'assuefazione e gli stati ansiogeni tipici delle reti sociali tradizionali. Il sistema mira a restituire valore all'interazione tra utenti, coniugando un'elevata usabilità dell'interfaccia  con meccanismi trasparenti a tutela del benessere digitale .
-
+L'obiettivo di \textit{Human 4 Human} è realizzare una piattaforma di comunicazione social etica, progettata per mitigare le dinamiche di uso compulsivo, l'assuefazione e gli stati ansiogeni tipici delle reti sociali tradizionali. Il sistema mira a restituire valore all'interazione tra utenti, coniugando un'elevata usabilità dell'interfaccia  con meccanismi trasparenti a tutela del benessere digitale. Particolare attenzione è inoltre rivolta alla protezione della privacy, garantendo un trattamento responsabile dei dati personali e offrendo agli utenti informaizoni chiari e trasparenti su come i loro dati vengano trattati, conservati, eliminati e in strettissime necessità condivisi.
 \subsection{Design Goals}
 \begin{tabularx}{\textwidth}{@{}L{1cm}L{1cm}L{2.5cm}L{2.8cm}L{4cm}L{2.8cm}Y@{}}
 		\toprule
@@ -155,19 +159,33 @@ L'obiettivo di \textit{Human 4 Human} è realizzare una piattaforma di comunicaz
 
 \subsection{Definitions, Acronyms, and Abbreviations}
 
-\subsection{References}
-I riferimenti possono essere posti all'inizio della section al posto della nota di lettura. Pertanto, si può optare per lasciare questa sottosezione secondo razionale e consistenza.
+%\subsection{References}
+%I riferimenti possono essere posti all'inizio della section al posto della nota di lettura. Pertanto, si può optare per lasciare questa sottosezione secondo razionale e consistenza.
 
-\subsection{Overview}
+%\subsection{Overview}
 
-\section{Current software architecture}
-Se esistente, inserire la current software architecture, altrimenti omettere temporaneamente la sezione e riprenderla ad un eventuale CR di modifica post-release.
+%\section{Current software architecture}
+%Se esistente, inserire la current software architecture, altrimenti omettere temporaneamente la sezione e riprenderla ad un eventuale CR di modifica post-release.
 
 \section{Proposed software architecture}
 
 \subsection{Overview}
-Visione d'insieme del sistema, un minimo di frasi che descrivono lo stile architetturale adottato eventualmente e/o macro componenti del sistema ad alto livello e/o flusso di informazioni.
-Generalmente una descrizione breve può bastare se esplicativa, le sottosezioni successive corrispondono a descrizioni più dettagliate dei componenti e delle interazioni.
+L'architettura software proposta per \textit{Human 4 Human} adotta uno stile architetturale \textbf{Three-tier}, che organizza il sistema in tre livelli distinti al fine di separare l'interfaccia utente, la logica applicativa e la gestione della persistenza dei dati:
+
+\begin{itemize}
+    \item \textbf{Interface Layer:} raccoglie i componenti di presentazione e gli oggetti \textit{Boundary} accessibili agli utenti tramite browser (desktop, tablet e smartphone), garantendo usabilità e accessibilità (DG-4) ed evitando meccanismi di \textit{dark pattern} quali scorrimento infinito o riproduzione automatica (DG-1).
+    \item \textbf{Application Logic Layer:} incapsula gli oggetti \textit{Control} ed \textit{Entity} responsabili dell'elaborazione delle richieste, dell'applicazione delle regole di dominio, della validazione dei dati e dei controlli di sicurezza (DG-3). Le funzionalità del sistema sono ripartite nei seguenti sottosistemi applicativi:
+    \begin{itemize}
+        \item \textit{Account Management \textbf{REQ-F-ACC}:} gestisce registrazione, autenticazione, sessioni, recupero credenziali ed eliminazione definitiva e irreversibile del profilo e di tutti i dati associati (DG-2).
+        \item \textit{Content Management \textbf{REQ-F-CON}:} gestisce pubblicazione, modifica, eliminazione di post testuali e immagini (con verifica dei formati supportati JPG/PNG), salvataggio delle bozze e commenti.
+        \item \textit{Relationship and Feed Management \textbf{REQ-F-REL}:} gestisce le relazioni tra utenti (\textit{follow}, \textit{unfollow}, blocco), la ricerca dei profili e la composizione del feed in ordine strettamente cronologico e finito, limitato ai soli utenti seguiti.
+        \item \textit{Digital Wellbeing and Notification Management \textbf{REQ-F-BEN}:} gestisce l'impostazione del limite d'uso giornaliero, la generazione dell'avviso al suo superamento e il controllo del consenso esplicito per le notifiche push.
+        \item \textit{Administration \textbf{REQ-F-ADM}:} gestisce le operazioni riservate agli amministratori, tra cui la rimozione di contenuti e il ban di utenti non-admin.
+    \end{itemize}
+    \item \textbf{Storage Layer:} gestisce la memorizzazione, il recupero e la cancellazione permanente dei dati persistenti (profili, credenziali cifrate, post, bozze, relazioni e limiti d'uso) mediante un database interno, senza cessione di dati a servizi di terze parti (DG-2).
+\end{itemize}
+
+Il flusso delle informazioni segue un modello richiesta-risposta su canale cifrato \textbf{HTTPS} (DG-3): l'utente interagisce con l'\textit{Interface Layer}, che inoltra le richieste all'\textit{Application Logic Layer}; quest'ultimo valida l'operazione, applica le regole di dominio e interroga o aggiorna lo \textit{Storage Layer}, restituendo infine l'esito all'interfaccia. La scomposizione dettagliata dei sottosistemi e la mappatura hardware/software sono approfondite nelle sottosezioni seguenti. Tale scelta progettuale rispetta la suddetta archittettura \textbf{Three-Tier} per garantire una forte coesione e un basso accoppiamento tra i moduli, permettendoci di manutenere e modificare diversi livelli in modo indipendente.
 
 \subsection{Subsystem decomposition}
 Descrizione dei sottosistemi e delle loro interazioni per comprendere modularità, problemi, relazioni, interfacce...
