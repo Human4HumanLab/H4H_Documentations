@@ -48,13 +48,13 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % ---------- Variables --------
-\def\minutedate{13/11/2026}
-\def\startdate{19:30}
-\def\enddate{21:20}
-\def\luogo{canale Discord}
+\def\minutedate{16/11/2026}
+\def\startdate{9:20}
+\def\enddate{11:00}
+\def\luogo{Laboratorio Hopper}
 \def\presenti{AC, AD, SDM, MI, TG, DR}
-\def\timekeeper{AC}
-\def\minutemaker{AD}
+\def\timekeeper{MI}
+\def\minutemaker{DR}
 \def\assentigiustificati{}
 \def\primaryfacilitator{LC, GS}
 \def\assentinongiustificati{}
@@ -63,7 +63,7 @@
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{Minute}
-\newcommand{\docversion}{13112026}
+\newcommand{\docversion}{16112026}
 % -----------------------------
 
 \begin{document}
@@ -91,14 +91,14 @@
 		Team name & Human4Human \\
 		Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
 		Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
-		Data & 13/11/2026 \\
-		Inizio & 19:30 \\
-		Fine & 21:20 \\
-		Luogo & Remote - Canale Discord\\
+		Data & \minutedate \\
+		Inizio & \startdate \\
+		Fine & \enddate \\
+		Luogo & In presenza - \luogo\\
 		Primary Facilitator & \primaryfacilitator \\
 		Presenti & \presenti \\
-		Timekeeper & AC\\
-		Minute Maker & AD\\
+		Timekeeper & \timekeeper\\
+		Minute Maker & \minutemaker\\
 		Assenti Giustificati & \assentigiustificati \\
 		Assenti Non Giustificati & \assentinongiustificati \\
 		\bottomrule
@@ -124,15 +124,27 @@
 	\end{tabularx}
 	
 	\section{Obiettivo}
-	L'obiettivo del meeting è lo svolgimento della \textbf{Sprint Review 4}: revisione della versione attuale del RAD da parte del team, con aggiunta di componenti finali per la completezza del RAD, quali riguardano revisioni sui dettagli, attuazione di Action Item e incorporamento delle ultime componenti RAD.
+	Presentazione sprint numero 5 (revisione e completamento SDD) e accenni sull’utilizzo della repo
+    github di documentazione per il contesto dei coding agents.
 	
 	\section{Comunicazione}
 	\begin{itemize}
-		\item \textbf{24 min 36 sec -- Review del versionamento del RAD +  Gestione degli Action Items}: Sono stati verificati i requisiti presenti nel RAD, già riportati, seppur solo in parte, nella matrice di tracciabilità proposta in formato Excel. Sono state individuate migliorie relative alla disposizione dei paragrafi del documento, all'uniformità delle nomenclature (ad esempio BCE) e alla molteplicità nei class diagram. È stata inoltre evidenziata la necessità di rivedere il class diagram, che deve modellare esclusivamente oggetti appartenenti al dominio del sistema e di cui occorre mantenere traccia: form, barra di ricerca e controller, appartenenti a sezioni differenti, non vi rientrano. Per quanto riguarda i mockup (priorità media), è assente la barra di ricerca e la home va rivisitata includendo le funzionalità più importanti previste negli scenari; va infine aggiunto il link al prototipo.
-	    È stato discusso se mantenere YouTrack nella sua configurazione standard oppure ricorrere a una soluzione esterna; per il momento viene mantenuta la gestione attuale.
-		\item \textbf{8 min 4 sec -- Introduzione al SDD e (nuovi) vincoli}: Non verranno trattate la gestione dei dati persistenti e il controllo degli accessi. Verranno invece realizzati il Component Diagram, i Design Goal e la decomposizione in sottosistemi.
-		\item \textbf{25 min 40 sec -- Accenni sui prossimi seminari su agentic workflow X code generation}: Verrà presentata un'infrastruttura di strumenti (Elephant e Goldfish) pensata per velocizzare il lavoro, dotata di condizioni di blocco sul codice a supporto dell'implementazione. Tali strumenti contribuiranno in modo significativo alla qualità e alla coerenza del codice, nonché al suo collegamento con la documentazione prodotta; per questo è fondamentale che SDD e ODD siano redatti correttamente. Saranno trattati il concetto di Governance e i workflow basati sulla documentazione, con metodologie per un uso efficace dell'agente (PlantUML e Mermaid), privilegiando i diagrammi testuali rispetto alle immagini. A breve verranno utilizzati OpenCode, GitHub Actions e Codex.
-		\item \textbf{41 min 21 sec -- Retrospective e Gestione degli Action Items (trattati congiuntamente)}: Il team ha ripercorso le modalità di svolgimento delle task, sia individuali sia di gruppo, e ha criticato YouTrack sul piano dell'usabilità e della reperibilità dei contenuti, giudicati macchinosi. Ne è stato comunque consigliato il mantenimento per le esigenze del progetto. Per le prossime task e i successivi sprint si raccomanda la piena tracciabilità di ogni attività: sono state proposte la condivisione di un Excel per action item e task (descrizione, data di creazione, data di chiusura, priorità, ecc.) oppure il mantenimento stabile di YouTrack con il supporto organizzativo dei PM sulla piattaforma. Sono emerse lacune e dubbi organizzativi nello svolgimento delle task; per risolverli si è ipotizzato di gestire gli incarichi tramite comunicazione diretta tra PM e TL, sottolineando l'importanza del ruolo del TL.
+		\item \textbf{10 min – Gestione action item su Youtrack}: i è proposto l’utilizzo di un formato
+        a tabella direttamente su youtrack, più leggibile al costo di un piccolo effort in più per la modifica degli action item.
+		\item \textbf{20 min – Team leader charter}: Presa visione del documento che definisce le responsabilità dei Team Leader nei confronti dei TM e del progetto stesso.
+		\item \textbf{8 min – Utilizzo AI agents nella repository github}: Viene accenato il probabile utilizzo futuro di un agente AI per la gestione della repository "H4H\_Documentations". In particolare, si è pensato di unificare la documentazione e l’implementazione in un’unica repository, e di usare l’agente per la seconda parte.
+		\item \textbf{19 min – Revisione primi documenti SDD e definizione dei nuovi action item}: Le modifiche principali da apportare ai documenti consegnati sono:
+        \begin{itemize}
+            \item Rimozione elementi del component diagram che rientrano nel dominio delle soluzioni (modifica da traslare anche nel sequence diagram di riferimento).
+            \item Riorganizzazione degli elementi nel component diagram in sezioni verticali basate sui moduli dei requirements, per migliorare la leggibilità.
+            \item Nessuna modifica necessaria nel Package diagram.
+        \end{itemize}
+        Inoltre vanno realizzati i restanti documenti per completare l’SDD (Deployment diagram e Design Goal).
+        \item \textbf{4 min – Divisione sotto Team e Saluti}: I sotto team per questo sprint saranno:
+        \begin{itemize}
+            \item SDM (Team Leader), AD, TG.
+            \item DR (Team Leader), AC, MI.
+        \end{itemize}
 	\end{itemize}
 	
 	\section{Status}
@@ -145,9 +157,9 @@
 			\hline
 			Task Number & Date Open & Description & Due Date & Priority \\
 			\hline
-			1 & 13/11/2026 & Completare la matrice di tracciabilità dei requisiti, riorganizzare i paragrafi del RAD e uniformare nomenclature e molteplicità & 16/11/2026 & Alta \\
+			1 & 16/11/2026 & Definizione dei Design Goal  & 20/11/2026 & Alta \\
 			\hline
-			2 & 13/11/2026 & Rivedere il class diagram, mantenendo solo oggetti del dominio di cui tenere traccia, e aggiornare i mockup (barra di ricerca, home, link al prototipo) & 16/11/2026 & Alta \\
+			2 & 16/11/2026 & Realizzazione del Deployment Diagram (Mappatura hard-ware/software) & 20/11/2026 & Alta \\
 			\hline
 		\end{tabular}
 	\end{table}
@@ -160,22 +172,39 @@
         \hline
         Action Item & Date Open & Description & Due Date & Priority \\
         \hline
-        1 & 13/11/2026 & Definire il sistema di tracciabilità di action item e task (Excel condiviso oppure YouTrack con supporto dei PM) & 16/11/2026 & Alta \\
+        1 & 16/11/2026 & Migliorare la leggibilità del component diagram & 20/11/2026 & Alta \\
         \hline
-        2 & 13/11/2026 & Gestire l'assegnazione degli incarichi tramite comunicazione diretta tra PM e TL & 16/11/2026 & Alta \\
+        2 & 16/11/2026 & Slicing verticale nel component diagram, diviso per moduli & 20/11/2026 & Alta \\
         \hline
-        3 & 13/11/2026 & Avviare l'SDD: Component Diagram, Design Goal e decomposizione in sottosistemi & 16/11/2026 & Alta \\
+        3 & 16/11/2026 & Riversionamento notifica toast nel component diagram & 20/11/2026 & Alta \\
         \hline
     \end{tabular}
 	\end{table}
 
 	\section{Discussion}
-    \textbf{Valutazione Generale dello Sprint}: lo sprint ha portato a un RAD con i requisiti presenti ma ancora da consolidare, sia nella struttura sia nella coerenza dei diagrammi. Sul RAD, i requisiti ci sono ma sono riportati solo in parte nella matrice di tracciabilità in Excel; la struttura va sistemata, sia nella disposizione dei paragrafi sia nell'uniformità delle nomenclature (ad esempio BCE). Il class diagram deve contenere solo gli oggetti del dominio di cui tenere traccia, perché form, barra di ricerca e controller appartengono ad altre sezioni, e va rivista la molteplicità; per ora resta invariato e verrà rivalutato più avanti. Sui mockup (priorità media) manca la barra di ricerca, la home va rivista con le funzionalità principali degli scenari e va aggiunto il link al prototipo. Per l'SDD, la gestione dei dati persistenti e il controllo degli accessi restano fuori dal perimetro, mentre verranno realizzati Component Diagram, Design Goal e decomposizione in sottosistemi. Sono poi stati anticipati i prossimi seminari su agentic workflow e code generation, che presenteranno strumenti (Elephant e Goldfish) per velocizzare l'implementazione, con blocchi sul codice a garanzia di qualità e coerenza con la documentazione; si è insistito su SDD e ODD corretti, sulla Governance e su workflow basati sulla documentazione con PlantUML e Mermaid, preferendo i diagrammi alle immagini, e a breve arriveranno anche OpenCode, GitHub Actions e Codex. Dalla retrospective è emerso che YouTrack è macchinoso per usabilità e reperibilità dei contenuti, ma conviene comunque tenerlo per le esigenze del progetto. Per le prossime task e i prossimi sprint si raccomanda la tracciabilità completa, con un Excel condiviso (descrizione, data di creazione, data di chiusura, priorità, ecc.) oppure con YouTrack, con il supporto organizzativo dei PM. Infine, sono emerse lacune e dubbi nello svolgimento delle task, quindi si ipotizza di gestire gli incarichi in comunicazione diretta tra PM e TL, di cui è stata ribadita l'importanza.
+    \textbf{Valutazione Generale dello Sprint}: Sono state definite chiaramente le correzioni da apportare e le nuove task per lo sprint corrente.
+        \subsection{Gestione degli action item}
+        È stato discusso quale sistema utilizzare per la creazione e l’organizzazione degli action item.
+        \begin{itemize}
+            \item \textbf{Opzione A – Sistema a divisione per righe su Youtrack}: Il sistema attualmente in uso, utilizza una divisione per righe dei vari action item.
+            \begin{itemize}
+                \item \textit{Pro}: Nessuna modifica necessaria, effort invariato per aggiunte e modifiche.
+                \item \textit{Contro}: Sistema macchinoso e poco intuitivo.
+            \end{itemize}
+            \item \textbf{Opzione B – Sistema a tabella su Youtrack}: Si introdurrebbe una tabella da aggiornare tramite markdown per gestire gli action item.
+            \begin{itemize}
+                \item \textit{Pro}: Sistema immediato e facile, leggibilità migliorata.
+                \item \textit{Contro}: Richiede effort maggiore per aggiunta e modifica elementi.
+            \end{itemize}
+        \end{itemize}
+    \textbf{Esito}: Il team adotta l’Opzione B: il team ritiene che l’effort maggiore sia gestibile ed è un trade off vantaggioso per avere una maggiore immediatezza nell’utilizzo dello strumento.
     
 	\section{Wrap Up}
-	Il team ha concordato di mantenere per ora la configurazione attuale di YouTrack, valutando in parallelo un Excel condiviso per garantire la tracciabilità di action item e task. Sono stati definiti gli interventi da apportare a RAD, class diagram e mockup, e il perimetro dell'SDD (Component Diagram, Design Goal e decomposizione in sottosistemi, con esclusione di dati persistenti e controllo degli accessi). Gli incarichi saranno gestiti tramite comunicazione diretta tra PM e TL.
+	Sono stati assegnati gli action item per lo sprint 5, con particolare attenzione agli impegni del team in settimana. Inoltre viene data ai team leader la responsabilità di gestire i TM e fare da tramite tra questi ultimi e i PM.
 	
 	\section{Meeting Critique}
-	Sono emerse criticità organizzative nello svolgimento delle task e nell'uso di YouTrack, ritenuto macchinoso per usabilità e reperibilità dei contenuti. È stata ribadita l'importanza del TL e la necessità di avere una tracciabilità completa di tutte le attività negli sprint successivi.
+	Le discussioni di questo meeting sono state particolarmente disordinate, portando ad un ritardo di circa mezz’ora rispetto all’agenda.
 
+    \section{Data e Ora Prossimo Meeting}
+    Prossimo Meeting: 20/11/2026 ore 19:30.
 \end{document}
