@@ -43,28 +43,27 @@
 % ---------- Tabelle ----------
 \renewcommand{\arraystretch}{1.25}
 \newcommand{\hd}[1]{\textbf{#1}}
-\newcommand{\todo}[1]{\textcolor{red}{[DA COMPLETARE: #1]}}
 \newcommand{\hrow}{\rowcolor{headgray}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % ---------- Variables --------
-\def\minutedate{09/11/2026}
-\def\startdate{9:40}
-\def\enddate{11:20}
-\def\luogo{Lab Hopper edificio F2 / canale Discord}
+\def\minutedate{13/11/2026}
+\def\startdate{19:30}
+\def\enddate{21:20}
+\def\luogo{canale Discord}
 \def\presenti{AC, AD, SDM, MI, TG, DR}
-\def\timekeeper{DR}
-\def\minutemaker{SDM}
+\def\timekeeper{AC}
+\def\minutemaker{AD}
 \def\assentigiustificati{}
-\def\primaryfacilitator{GS}
+\def\primaryfacilitator{LC, GS}
 \def\assentinongiustificati{}
 
 % ----- Necessari per ogni documento per GitHub Actions -----
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{Minute}
-\newcommand{\docversion}{09112026}
+\newcommand{\docversion}{13112026}
 % -----------------------------
 
 \begin{document}
@@ -92,14 +91,14 @@
 		Team name & Human4Human \\
 		Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
 		Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
-		Data & \minutedate \\
-		Inizio & \startdate \\
-		Fine & \enddate \\
-		Luogo & \luogo \\
+		Data & 13/11/2026 \\
+		Inizio & 19:30 \\
+		Fine & 21:20 \\
+		Luogo & Remote - Canale Discord\\
 		Primary Facilitator & \primaryfacilitator \\
 		Presenti & \presenti \\
-		Timekeeper & \timekeeper \\
-		Minute Maker & \minutemaker \\
+		Timekeeper & AC\\
+		Minute Maker & AD\\
 		Assenti Giustificati & \assentigiustificati \\
 		Assenti Non Giustificati & \assentinongiustificati \\
 		\bottomrule
@@ -119,34 +118,21 @@
 		MVP & Minimum Viable Product \\
 		REQ-NF & Requisito Non Funzionale \\
 		LC / GS & Lucageneroso Cammarota / Giuseppe Sabetta \\
-		AC / AD / SDM / MI / TG / DR  & Alessandro Coraggio / Alessandro D’Apolito / Simone De Martino / Michele Iervolino / Thomas Giordano / Daniele Rienzi \\
+		AC / AD / SDM / TG/ DR  & Alessandro Coraggio / Alessandro D’Apolito / Simone De Martino / Michele Iervolino/ Thomas Giordano / Daniele Rienzi \\
 		TM & Team Member \\
 		\bottomrule
 	\end{tabularx}
 	
 	\section{Obiettivo}
-	Presentazione della versione attuale del RAD da parte del team, con annesse revisioni di sequence diagram e diagramma degli attori.
+	L'obiettivo del meeting è lo svolgimento della \textbf{Sprint Review 4}: revisione della versione attuale del RAD da parte del team, con aggiunta di componenti finali per la completezza del RAD, quali riguardano revisioni sui dettagli, attuazione di Action Item e incorporamento delle ultime componenti RAD.
 	
 	\section{Comunicazione}
 	\begin{itemize}
-		\item \textbf{6 min 15 sec -- Presentazione del meeting e obiettivi}: Saluti iniziali 
-		\item \textbf{1h 6 min 48 sec -- Pianificazione e revisione Sprint 4}: Revisione dei vari deliverable e modifiche del RAD: 
-		\begin{itemize}
-			\item revisione del sequence diagram SEQ-ACC-01, manca ancora il nickname dell'utente, da aggiungere, richiesto un razionale per la presenza di ricorsione per modellare la validazione (si è concluso di rimuoverla), rettifica nella creazione dell'oggetto profilo utente nel flusso (raccomandata aggiunta di new() esplicita).
-			\item revisione delle modifiche a UC-BEN-01, richiesta uniformità nel versionamento
-			\item revisione dei nuovi REQ-NF-SEC-01 e REQ-NF-SEC-02. richiesta di generalizzare (niente menzione al "simbolo dell'occhio") SEC-01 e passare la sua priorità da alta a bassa. Richiesta di aggiungere una definizione chiara dei concetti di privacy e security nel glossario.
-			\item sollevato dubbio su BCE dell'UC-CON-01: per consistenza con SEQ-ACC-01, richiesta di rimozione del controller dedicato solo alla validazione del formato.
-			\item discussione sull'indicizzazione degli scenari (e in generale negli id): si è concluso che, dopo l'eventuale cancellazione di uno scenario, gli indici dei successivi \textbf{non} devono scalare di conseguenza.
-			\item discussione sul fatto che l'utente sia o meno entity o attore all'interno del BCE. Si è concluso di lasciare "entity" in accordo con la teoria vista a lezione.
-			\item definita creazione di una sezione glossario in fondo al RAD distinta dalla sezione "Definitions, acronyms and abbreviations".
-			\item modifica di SEQ-BEN-01: passaggio delle etichette delle frecce da linguaggio naturale a firme di funzioni (occhio alla consistenza col class diagram).
-			\item all'interno del glossario, passaggio delle etichette relative alle categorie dei requisiti da CON (per esempio) a REQ-CON-xxx.
-			\item richiesta unificazione degli use case model sotto un unico grande use case model
-			\item modifica del diagramma degli attori: rimozione dell'attore "utente registrato".
-			\item decisa sostituzione del termine "utente non registrato" o di "utente registrato" (ma non autenticato) con "guest" all'interno di tutta la documentazione.
-			\item infine, è stato definito che entro questo sprint verrà grossomodo chiuso il lavoro sul RAD, e quindi che il team dovrà dedicarsi ai mockup e a completare tutti i task lasciati in sospeso relativi ai WP dell'Area 2.
-		\end{itemize}
-		\item \textbf{15 min 51 sec -- Valutazione}: Valutazioni individuali in privato da parte di GS.
+		\item \textbf{24 min 36 sec -- Review del versionamento del RAD +  Gestione degli Action Items}: Sono stati verificati i requisiti presenti nel RAD, già riportati, seppur solo in parte, nella matrice di tracciabilità proposta in formato Excel. Sono state individuate migliorie relative alla disposizione dei paragrafi del documento, all'uniformità delle nomenclature (ad esempio BCE) e alla molteplicità nei class diagram. È stata inoltre evidenziata la necessità di rivedere il class diagram, che deve modellare esclusivamente oggetti appartenenti al dominio del sistema e di cui occorre mantenere traccia: form, barra di ricerca e controller, appartenenti a sezioni differenti, non vi rientrano. Per quanto riguarda i mockup (priorità media), è assente la barra di ricerca e la home va rivisitata includendo le funzionalità più importanti previste negli scenari; va infine aggiunto il link al prototipo.
+	    È stato discusso se mantenere YouTrack nella sua configurazione standard oppure ricorrere a una soluzione esterna; per il momento viene mantenuta la gestione attuale.
+		\item \textbf{8 min 4 sec -- Introduzione al SDD e (nuovi) vincoli}: Non verranno trattate la gestione dei dati persistenti e il controllo degli accessi. Verranno invece realizzati il Component Diagram, i Design Goal e la decomposizione in sottosistemi.
+		\item \textbf{25 min 40 sec -- Accenni sui prossimi seminari su agentic workflow X code generation}: Verrà presentata un'infrastruttura di strumenti (Elephant e Goldfish) pensata per velocizzare il lavoro, dotata di condizioni di blocco sul codice a supporto dell'implementazione. Tali strumenti contribuiranno in modo significativo alla qualità e alla coerenza del codice, nonché al suo collegamento con la documentazione prodotta; per questo è fondamentale che SDD e ODD siano redatti correttamente. Saranno trattati il concetto di Governance e i workflow basati sulla documentazione, con metodologie per un uso efficace dell'agente (PlantUML e Mermaid), privilegiando i diagrammi testuali rispetto alle immagini. A breve verranno utilizzati OpenCode, GitHub Actions e Codex.
+		\item \textbf{41 min 21 sec -- Retrospective e Gestione degli Action Items (trattati congiuntamente)}: Il team ha ripercorso le modalità di svolgimento delle task, sia individuali sia di gruppo, e ha criticato YouTrack sul piano dell'usabilità e della reperibilità dei contenuti, giudicati macchinosi. Ne è stato comunque consigliato il mantenimento per le esigenze del progetto. Per le prossime task e i successivi sprint si raccomanda la piena tracciabilità di ogni attività: sono state proposte la condivisione di un Excel per action item e task (descrizione, data di creazione, data di chiusura, priorità, ecc.) oppure il mantenimento stabile di YouTrack con il supporto organizzativo dei PM sulla piattaforma. Sono emerse lacune e dubbi organizzativi nello svolgimento delle task; per risolverli si è ipotizzato di gestire gli incarichi tramite comunicazione diretta tra PM e TL, sottolineando l'importanza del ruolo del TL.
 	\end{itemize}
 	
 	\section{Status}
@@ -159,15 +145,9 @@
 			\hline
 			Task Number & Date Open & Description & Due Date & Priority \\
 			\hline
-			1 & 09/11/2026 & Applicazione al RAD delle modifiche emerse (sequence diagram, requisiti, BCE, glossario) & 13/11/2026 & Alta \\
+			1 & 13/11/2026 & Completare la matrice di tracciabilità dei requisiti, riorganizzare i paragrafi del RAD e uniformare nomenclature e molteplicità & 16/11/2026 & Alta \\
 			\hline
-			2 & 09/11/2026 & Unificazione degli use case model in un unico use case model e revisione del diagramma degli attori & 13/11/2026 & Alta \\
-			\hline
-			3 & 09/11/2026 & Aggiunta del Glossario in fondo al RAD (con definizioni di privacy e security), distinto dalla sezione "Definitions, acronyms and abbreviations" & 13/11/2026 & Media \\
-			\hline
-			4 & 09/11/2026 & Realizzazione di mockup e percorsi di navigazione & 13/11/2026 & Alta \\
-			\hline
-			5 & 09/11/2026 & Verifica che tutti i WP 2.x siano stati completati in modo completo e corretto & 13/11/2026 & Alta \\
+			2 & 13/11/2026 & Rivedere il class diagram, mantenendo solo oggetti del dominio di cui tenere traccia, e aggiornare i mockup (barra di ricerca, home, link al prototipo) & 16/11/2026 & Alta \\
 			\hline
 		\end{tabular}
 	\end{table}
@@ -175,62 +155,27 @@
 	\subsection{Action Items}
 	
 	\begin{table}[H]
-		\centering
-		\begin{tabular}{l|l|p{4.5cm}|l|l}
-			\hline
-			Action Item & Date Open & Description & Due Date & Priority \\
-			\hline
-			1 & 09/11/2026 & SEQ-ACC-01: aggiunta del nickname, rimozione della ricorsione nella validazione, new() esplicita per la creazione del profilo utente & 13/11/2026 & Alta \\
-			\hline
-			2 & 09/11/2026 & SEQ-BEN-01: etichette delle frecce come firme di funzioni, coerenti col class diagram & 13/11/2026 & Alta \\
-			\hline
-			3 & 09/11/2026 & UC-BEN-01: uniformazione del versionamento & 13/11/2026 & Media \\
-			\hline
-			4 & 09/11/2026 & REQ-NF-SEC-01/02: generalizzazione di SEC-01 (senza riferimento al "simbolo dell'occhio") e priorità da alta a bassa & 13/11/2026 & Media \\
-			\hline
-			5 & 09/11/2026 & UC-CON-01: rimozione dal BCE del controller dedicato alla sola validazione del formato & 13/11/2026 & Alta \\
-			\hline
-			6 & 09/11/2026 & Scrittura dei termini degli id nel glossario in base al formato REQ-CON-xxx & 13/11/2026 & Bassa \\
-			\hline
-			7 & 09/11/2026 & Diagramma degli attori: rimozione dell'attore "utente registrato"; sostituzione dei termini "utente (non) registrato" con "guest" in tutta la documentazione & 13/11/2026 & Media \\
-			\hline
-			8 & 09/11/2026 & Uniformazione della terminologia nella documentazione ("guest") per mantenere consistenza col diagramma degli attori & 13/11/2026 & Media \\
-			\hline
-		\end{tabular}
+    \centering
+    \begin{tabular}{l|l|p{4.5cm}|l|l}
+        \hline
+        Action Item & Date Open & Description & Due Date & Priority \\
+        \hline
+        1 & 13/11/2026 & Definire il sistema di tracciabilità di action item e task (Excel condiviso oppure YouTrack con supporto dei PM) & 16/11/2026 & Alta \\
+        \hline
+        2 & 13/11/2026 & Gestire l'assegnazione degli incarichi tramite comunicazione diretta tra PM e TL & 16/11/2026 & Alta \\
+        \hline
+        3 & 13/11/2026 & Avviare l'SDD: Component Diagram, Design Goal e decomposizione in sottosistemi & 16/11/2026 & Alta \\
+        \hline
+    \end{tabular}
 	\end{table}
-	
+
 	\section{Discussion}
-	\textbf{Valutazione Generale dello Sprint}: La revisione ha richiesto molte modifiche ai deliverable, ma sono state definite chiaramente le correzioni da apportare, da completare in parallelo al lavoro dello sprint attuale.
-	
-	\subsection{Indicizzazione di scenari e identificativi}
-	È stato discusso come comportarsi con gli indici degli scenari (e in generale degli ID) in caso di cancellazione. Sono state considerate due alternative:
-	\begin{itemize}
-		\item \textbf{Opzione A -- Indici stabili}: dopo la cancellazione di uno scenario, gli indici dei successivi non cambiano.
-		\begin{itemize}
-			\item \textit{Pro}: gli ID restano validi e i riferimenti incrociati tra documenti non vanno aggiornati.
-			\item \textit{Contro}: la numerazione può presentare ``buchi''.
-		\end{itemize}
-		\item \textbf{Opzione B -- Rinumerazione}: gli indici successivi scalano di conseguenza.
-		\begin{itemize}
-			\item \textit{Pro}: numerazione sempre contigua.
-			\item \textit{Contro}: rischio di riferimenti incoerenti tra RAD, diagrammi e altri documenti.
-		\end{itemize}
-	\end{itemize}
-	\textbf{Esito}: il team adotta l'\textbf{Opzione A}: gli indici dei successivi \textbf{non} scalano.
-	
-	\subsection{Ruolo dell'utente nel BCE}
-	È stato discusso se, nel modello Boundary-Control-Entity, l'utente debba essere modellato come entity o come attore. \textbf{Esito}: si mantiene "entity", in accordo con la teoria vista a lezione.
-	
-	\subsection{Ricorsione nella validazione (SEQ-ACC-01)}
-	È stato richiesto un razionale per la ricorsione usata per modellare la validazione. \textbf{Esito}: la ricorsione viene rimossa; per coerenza, anche in UC-CON-01 viene rimosso dal BCE il controller dedicato alla sola validazione del formato.
-	
-	\subsection{Terminologia}
-	\textbf{Esito}: i termini "utente non registrato" e "utente registrato (ma non autenticato)" vengono sostituiti con "guest" in tutta la documentazione; di conseguenza l'attore "utente registrato" viene rimosso dal diagramma degli attori.
-	
+    \textbf{Valutazione Generale dello Sprint}: lo sprint ha portato a un RAD con i requisiti presenti ma ancora da consolidare, sia nella struttura sia nella coerenza dei diagrammi. Sul RAD, i requisiti ci sono ma sono riportati solo in parte nella matrice di tracciabilità in Excel; la struttura va sistemata, sia nella disposizione dei paragrafi sia nell'uniformità delle nomenclature (ad esempio BCE). Il class diagram deve contenere solo gli oggetti del dominio di cui tenere traccia, perché form, barra di ricerca e controller appartengono ad altre sezioni, e va rivista la molteplicità; per ora resta invariato e verrà rivalutato più avanti. Sui mockup (priorità media) manca la barra di ricerca, la home va rivista con le funzionalità principali degli scenari e va aggiunto il link al prototipo. Per l'SDD, la gestione dei dati persistenti e il controllo degli accessi restano fuori dal perimetro, mentre verranno realizzati Component Diagram, Design Goal e decomposizione in sottosistemi. Sono poi stati anticipati i prossimi seminari su agentic workflow e code generation, che presenteranno strumenti (Elephant e Goldfish) per velocizzare l'implementazione, con blocchi sul codice a garanzia di qualità e coerenza con la documentazione; si è insistito su SDD e ODD corretti, sulla Governance e su workflow basati sulla documentazione con PlantUML e Mermaid, preferendo i diagrammi alle immagini, e a breve arriveranno anche OpenCode, GitHub Actions e Codex. Dalla retrospective è emerso che YouTrack è macchinoso per usabilità e reperibilità dei contenuti, ma conviene comunque tenerlo per le esigenze del progetto. Per le prossime task e i prossimi sprint si raccomanda la tracciabilità completa, con un Excel condiviso (descrizione, data di creazione, data di chiusura, priorità, ecc.) oppure con YouTrack, con il supporto organizzativo dei PM. Infine, sono emerse lacune e dubbi nello svolgimento delle task, quindi si ipotizza di gestire gli incarichi in comunicazione diretta tra PM e TL, di cui è stata ribadita l'importanza.
+    
 	\section{Wrap Up}
-	Sono state raccolte le modifiche da apportare al RAD (sequence diagram, requisiti non funzionali, BCE, use case model, glossario e terminologia), da recepire nella prossima versione del documento. Sono stati inoltre definiti come priorità dello sprint i mockup e il completamento dei WP dell’Area 2.
+	Il team ha concordato di mantenere per ora la configurazione attuale di YouTrack, valutando in parallelo un Excel condiviso per garantire la tracciabilità di action item e task. Sono stati definiti gli interventi da apportare a RAD, class diagram e mockup, e il perimetro dell'SDD (Component Diagram, Design Goal e decomposizione in sottosistemi, con esclusione di dati persistenti e controllo degli accessi). Gli incarichi saranno gestiti tramite comunicazione diretta tra PM e TL.
 	
 	\section{Meeting Critique}
-	La revisione dei deliverable degli sprint precedenti ha assorbito quasi tutto il tempo utile, per cui non c'è stato molto tempo per discutere dei nuovi deliverable in maniera esaustiva.
+	Sono emerse criticità organizzative nello svolgimento delle task e nell'uso di YouTrack, ritenuto macchinoso per usabilità e reperibilità dei contenuti. È stata ribadita l'importanza del TL e la necessità di avere una tracciabilità completa di tutte le attività negli sprint successivi.
 
 \end{document}
