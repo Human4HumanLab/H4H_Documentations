@@ -272,7 +272,13 @@ Modello di classificazione dei requisiti di qualità del software originariament
 	\subsection{Functional Requirements}
 	Elenco dei requisiti funzionali, espressi secondo lo standard ISO/IEC/IEEE 29148:2018
 
-
+	\noindent I verbi modali seguono la convenzione RFC~2119:
+	\begin{itemize}
+	\item \textbf{deve} indica un requisito obbligatorio (priorità Alta);
+	\item \textbf{dovrebbe} indica un requisito raccomandato (priorità Media);
+	\item \textbf{può} indica un requisito opzionale (priorità Bassa);
+	\item \textbf{non deve} indica un divieto (priorità Alta).
+	\end{itemize}
 % -- INIZIO REQUISITI FUNZIONALI
 % -- INIZIO REQUISITI FUNZIONALI
 % -- INIZIO REQUISITI FUNZIONALI
@@ -287,22 +293,22 @@ Modello di classificazione dei requisiti di qualità del software originariament
 		\midrule
 		REQ-F-ACC-01 & Il sistema \textbf{deve} consentire la registrazione di un nuovo profilo tramite l'utilizzo di credenziali univoche. & Alta \\
 	    REQ-F-ACC-02 & Il sistema \textbf{deve} consentire l'autenticazione di un profilo già registrato tramite il confronto delle credenziali inserite. & Alta \\
-		REQ-F-ACC-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione del profilo (GDPR, Artt. 7, 12).	& Alta\\
-		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{deve} cancellare in modo permanente tutti i dati e i contenuti  a esso associati (GDPR, Art. 17). & Alta \\
-		REQ-F-ACC-05 & Il sistema \textbf{deve} consentire all'utente la possibilità di selezionare l'opzione per mantenere la sessione attiva. & Bassa \\
-		REQ-F-ACC-06 & Il sistema \textbf{deve} consentire all'utente di avviare il ripristino della password via e-mail. & Bassa \\
+		REQ-F-ACC-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione del profilo (GDPR, Artt. 7, 12). & Alta\\
+		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{deve} cancellare in modo permanente tutti i dati e i contenuti a esso associati (GDPR, Art. 17). & Alta \\
+		REQ-F-ACC-05 & Il sistema \textbf{può} consentire all'utente di mantenere la sessione attiva. & Bassa \\
+		REQ-F-ACC-06 & Il sistema \textbf{dovrebbe} consentire all'utente di avviare il ripristino della password via e-mail. & Media \\
         REQ-F-ADM-01 & Il sistema \textbf{deve} poter definire un utente "utente admin". & Alta\\
         REQ-F-ADM-02 & Il sistema \textbf{deve} permettere all'admin di eliminare i post degli utenti autenticati. & Alta\\
-        REQ-F-ADM-03 & Il sistema \textbf{deve} permettere ad un admin di bloccare qualunque utente non-admin. & Alta\\
-		REQ-F-CON-01 & Il sistema \textbf{deve} consentire all'utente di pubblicare post testuali o immagini. & Alta\\
-		REQ-F-CON-02 & Il sistema \textbf{deve} consentire all'utente la modifica di post testuali o immagini già pubblicati (GDPR, Artt. 4(1), 16.) & Alta\\ % -- modif
+        REQ-F-ADM-03 & Il sistema \textbf{deve} permettere ad un admin di bannare qualunque utente non-admin. & Alta\\
+		REQ-F-CON-01 & Il sistema \textbf{deve} consentire all'utente di pubblicare post contenenti testo e/o immagini. & Alta\\
+		REQ-F-CON-02 & Il sistema \textbf{deve} consentire all'utente la modifica di post testuali o immagini già pubblicati (GDPR, Artt. 4(1), 16). & Alta\\
 		REQ-F-CON-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione dei post testuali o delle immagini già pubblicati (GDPR, Art. 17). & Alta\\
-        REQ-F-CON-04 & Il sistema \textbf{deve} poter salvare i contenuti non pubblicati come bozza. & Bassa\\
-		REQ-F-CON-05 & Il sistema \textbf{deve} consentire all'utente di lasciare commenti ai post. & Bassa \\
-		REQ-F-REL-01 & Il sistema \textbf{deve} consentire all'utente di seguire altri utenti. &Alta\\
+        REQ-F-CON-04 & Il sistema \textbf{dovrebbe} salvare i contenuti non pubblicati come bozza. & Media\\
+		REQ-F-CON-05 & Il sistema \textbf{dovrebbe} consentire all'utente di lasciare commenti ai post. & Media \\
+		REQ-F-REL-01 & Il sistema \textbf{deve} consentire all'utente di seguire altri utenti. & Alta\\
 		REQ-F-REL-02 & Il sistema \textbf{deve} consentire all'utente di smettere di seguire altri utenti. &Alta\\	
 		REQ-F-REL-03 & Il sistema \textbf{deve} consentire all'utente di visualizzare nel proprio feed i contenuti degli utenti seguiti. & Alta\\
-		REQ-F-REL-04 & Il sistema \textbf{deve} consentire all'utente di bloccare gli altri utenti. & Media \\
+		REQ-F-REL-04 & Il sistema \textbf{dovrebbe} consentire all'utente di bloccare gli altri utenti. & Media \\
 		REQ-F-BEN-01 & Il sistema \textbf{deve} consentire all'utente di impostare un limite massimo per l'uso giornaliero. & Alta\\
 		REQ-F-BEN-02 & Al superamento del limite massimo impostato, il sistema \textbf{deve} avvisare l'utente con una notifica. & Alta\\
 		REQ-F-BEN-03 & Solo sotto esplicita autorizzazione dell'utente il sistema \textbf{deve} consentire l'invio di notifiche push (GDPR, Artt. 4(11), 7). & Alta\\
@@ -328,23 +334,24 @@ Modello di classificazione dei requisiti di qualità del software originariament
 		\toprule
 		\hrow \hd{ID} & \hd{Requisito Non Funzionale} & \hd{Priorità} \\
 		\midrule
-		REQ-NF-FUN-01 & Il feed \textbf{deve} mostrare solo contenuti di utenti seguiti; nei test di accettazione previsti non \textbf{deve} comparire alcun contenuto di utenti non seguiti. & Alta \\
+		REQ-NF-FUN-01 & Il feed \textbf{deve} mostrare solo contenuti di utenti seguiti; nei test di accettazione previsti \textbf{non deve} comparire alcun contenuto di utenti non seguiti. & Alta \\
 		REQ-NF-USA-01 & Il sistema \textbf{deve} garantire un'esperienza d'uso tale da conseguire un punteggio SUS $\ge 68$ su un campione di almeno 10 partecipanti rappresentativi degli utenti finali. & Alta \\
 		REQ-NF-USA-02 & L'interfaccia utente \textbf{deve} rispettare i criteri di accessibilità conformi allo standard \textbf{WCAG 2.2 Livello AA}. & Alta \\
-		REQ-NF-USA-03 & Le azioni di annullamento \textbf{devono} richiedere un numero di passaggi non superiore a quello delle azioni corrispondenti di accettazione o iscrizione (DSA, Art. 25). & Media \\
-		REQ-NF-USA-04 & Il sistema \textbf{non deve} utilizzare pattern che portano al consumo incontrollato di contenuti come lo scorrimento infinito. & Media \\ 
-		REQ-NF-USA-05 & Il sistema \textbf{non deve} utilizzare la riproduzione automatica dei contenuti. & Media \\
-        REQ-NF-USA-06 & Il sistema \textbf{non deve} incentivare attivamente serie di giorni consecutivi (\textit{streak}). & Media \\
-        REQ-NF-USA-07 &  Il sistema \textbf{deve} bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG). & Media \\  %-- IN RIFERIMENTO A [SR-CON-01] 
-		REQ-NF-PER-01 & Il sistema \textbf{deve} assicurare un tempo di risposta e caricamento inferiore a 2 secondi al 95° percentile, misurato in un ambiente e con un carico di test definiti. & Media \\ 
-		REQ-NF-PRI-01 & Il sistema \textbf{deve} trattare solo i dati personali necessari al proprio funzionamento (GDPR, Art.5(1)(c)). & Media \\
-        REQ-NF-PRI-02 & Il sistema \textbf{deve} garantire la trasparenza del trattamento dei dati personali in sede di inserimento da parte dell'utente (GDPR, Art.~13(1)-(2)). & Media \\
-        REQ-NF-PRI-03 & Il sistema \textbf{deve} garantire la riservatezza dei dati personali, in modo che nessun dato risulti accessibile a soggetti non autorizzati (GDPR, Art.~32(1)(a)-(b)). & Media \\
-		REQ-NF-SUP-01 & Tutti i requisiti obbligatori \textbf{devono} essere collegati a test di accettazione & Alta \\
+		REQ-NF-USA-03 & Le azioni di annullamento \textbf{dovrebbero} richiedere un numero di passaggi non superiore a quello delle azioni corrispondenti di accettazione o iscrizione (DSA, Art. 25). & Media \\
+		REQ-NF-USA-04 & Il sistema \textbf{non deve} utilizzare pattern che portano al consumo incontrollato di contenuti come lo scorrimento infinito. & Alta \\ 
+		REQ-NF-USA-05 & Il sistema \textbf{non deve} utilizzare la riproduzione automatica dei contenuti. & Alta \\
+        REQ-NF-USA-06 & Il sistema \textbf{non deve} incentivare attivamente serie di giorni consecutivi (\textit{streak}). & Alta \\
+        REQ-NF-USA-07 & Il sistema \textbf{dovrebbe} bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG). & Media \\
+		REQ-NF-PER-01 & Il sistema \textbf{dovrebbe} assicurare un tempo di risposta e caricamento inferiore a 2 secondi al 95° percentile, misurato in un ambiente e con un carico di test definiti. & Media \\ 
+		REQ-NF-PRI-01 & Il sistema \textbf{dovrebbe} trattare solo i dati personali necessari al proprio funzionamento (GDPR, Art.5(1)(c)). & Media \\
+        REQ-NF-PRI-02 & Il sistema \textbf{dovrebbe} garantire la trasparenza del trattamento dei dati personali in sede di inserimento da parte dell'utente (GDPR, Art.~13(1)-(2)). & Media \\
+        REQ-NF-PRI-03 & Il sistema \textbf{dovrebbe} garantire la riservatezza dei dati personali, in modo che nessun dato risulti accessibile a soggetti non autorizzati (GDPR, Art.~32(1)(a)-(b)). & Media \\
+		REQ-NF-SUP-01 & Tutti i requisiti con priorità alta \textbf{devono} essere collegati a test di accettazione. & Alta \\
 		REQ-NF-SUP-02 & La pipeline CI \textbf{deve} risultare verde su tutti i merge accettati. & Alta \\
-		REQ-NF-SEC-01 & L'interfaccia utente deve offuscare la password di default, rendendola visibile solo tramite interazione con l'icona a forma di occhio. & Alta \\
-		REQ-NF-SEC-02 & La trasmissione delle credenziali deve avvenire tramite canale cifrato (HTTPS) e la password non deve mai comparire in chiaro nei log di sistema. & Alta \\
-		REQ-NF-SEC-03 & La password deve rispettare i seguenti criteri di sicurezza: lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. & Alta \\
+		REQ-NF-SEC-01 & L'interfaccia utente \textbf{dovrebbe} offuscare la password di default. & Media \\
+		REQ-NF-SEC-02 & La trasmissione delle credenziali \textbf{deve} avvenire tramite canale cifrato (HTTPS). & Alta \\
+		REQ-NF-SEC-03 & La password \textbf{deve} rispettare i seguenti criteri di sicurezza: lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. & Alta \\
+		REQ-NF-SEC-04 & La password \textbf{non deve} mai comparire in chiaro nei log di sistema. & Alta \\
 		\bottomrule
 	\end{tabularx}
 
@@ -1516,7 +1523,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		Credenziali & Coppia formata dall'indirizzo e-mail, univoco nel sistema, e dalla password, utilizzata per autenticarsi. \\
 		Dark pattern & Scelta di design dell'interfaccia che induce l'utente a comportamenti che non adotterebbe in modo consapevole, ad esempio scorrimento infinito, riproduzione automatica, \textit{streak} o procedure di annullamento più complesse di quelle di iscrizione. \\
 		Dati personali & Qualsiasi informazione riguardante una persona fisica identificata o identificabile (GDPR, Art.~4(1)). Nel sistema comprendono i dati anagrafici, l'indirizzo e-mail, i contenuti pubblicati e le relazioni con gli altri utenti. \\
-		Eliminazione del profilo & Cancellazione definitiva e irreversibile del profilo e di tutti i dati e contenuti a esso associati (REQ-F-ACC-03, REQ-F-ACC-04). Va distinta dall'eliminazione di un singolo post da parte del suo autore (REQ-F-CON-03) e dall'eliminazione di un post da parte di un admin (REQ-F-ADM-02). \\
+		Eliminazione del profilo & Cancellazione definitiva e irreversibile del profilo e di tutti i dati e contenuti a esso associati (REQ-F-ACC-03, REQ-F-ACC-04). Va distinta dall'eliminazione di un singolo post da parte del suo autore (REQ-F-CON-03) e dall'eliminazione di un post da parte di un admin (REQ-F-ADM-02).\\
 		Feed & Elenco, in ordine cronologico, dei post pubblicati dagli utenti seguiti (REQ-F-REL-03). Non contiene contenuti di utenti non seguiti né contenuti raccomandati o sponsorizzati (REQ-NF-FUN-01). Quando negli scenari si parla di \enquote{algoritmo del feed}, si intende esclusivamente questa regola di composizione cronologica, non un sistema di raccomandazione. \\
 		Feed algoritmico & Feed ordinato da un sistema di raccomandazione in base all'engagement previsto, che può includere contenuti di utenti non seguiti. È escluso dal sistema. \\
 		FOMO & \textit{Fear Of Missing Out}: timore di perdere informazioni o eventi, sfruttato da meccaniche come i contenuti a tempo limitato per indurre accessi frequenti. \\
