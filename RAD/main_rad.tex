@@ -302,6 +302,7 @@ Modello di classificazione dei requisiti di qualità del software originariament
 		REQ-F-REL-01 & Il sistema \textbf{deve} consentire all'utente di seguire altri utenti. &Alta\\
 		REQ-F-REL-02 & Il sistema \textbf{deve} consentire all'utente di smettere di seguire altri utenti. &Alta\\	
 		REQ-F-REL-03 & Il sistema \textbf{deve} consentire all'utente di visualizzare nel proprio feed i contenuti degli utenti seguiti. & Alta\\
+		REQ-F-REL-04 & Il sistema \textbf{deve} consentire all'utente di bloccare gli altri utenti. & Media \\
 		REQ-F-BEN-01 & Il sistema \textbf{deve} consentire all'utente di impostare un limite massimo per l'uso giornaliero. & Alta\\
 		REQ-F-BEN-02 & Al superamento del limite massimo impostato, il sistema \textbf{deve} avvisare l'utente con una notifica. & Alta\\
 		REQ-F-BEN-03 & Solo sotto esplicita autorizzazione dell'utente il sistema \textbf{deve} consentire l'invio di notifiche push (GDPR, Artt. 4(11), 7). & Alta\\
@@ -763,7 +764,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Azione di segui da parte di utente autenticato} \\
 		\hline
-		Versione & 1.2.0 & Autore & AC \\
+		Versione & 1.3.0 & Autore & AC \\
 		\hline
 	\end{tabularx}
 	
@@ -1093,7 +1094,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\hline
 		\textbf{LoginController} & Control & Oggetto di controllo che si occupa di validare le credenziali inserite dall'utente e di autenticarlo nel sistema. \\
 		\hline
-		\textbf{Utente} & Entity & Rappresentazione della scheda del profilo contenente i propri dati anagrafici, insieme alle credenziali. \\
+		\textbf{Guest} & Entity & Rappresentazione della scheda del profilo contenente i propri dati anagrafici, insieme alle credenziali. \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -1109,7 +1110,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 			\toprule
 			\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 			\midrule
-			\textbf{UtenteAutenticato} & Entity & Utente autenticato nel sistema che intende pubblicare un contenuto. \\
+			\textbf{Guest} & Entity & Utente autenticato nel sistema che intende pubblicare un contenuto. \\
 			\hline
 			\textbf{BottonePubblica} & Boundary & Interfaccia grafica presentata nella schermata principale del sito. Da qui l'utente può accedere al form di pubblicazione. \\
 			\hline
@@ -1134,35 +1135,27 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 				\toprule
 				\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 				\midrule
-				\textbf{UtenteAutenticato} & Entity & Utente che ha effettuato la registrazione e ha fatto accesso al suo account. \\
+				\textbf{Guest} & Entity & Utente che ha effettuato la registrazione e ha fatto accesso al suo account. \\
 				\hline
 
 				%-- sezione ricerca nome utente
 				\textbf{BarraDiRicerca} & Boundary & Componente grafico di input per la ricerca degli utenti. \\
-				\hline
-				\textbf{RicercaController} & Control & Controllo interno che tramite operazioni asincrone fa comparire i risultati in tempo reale degli account trovati in base all'input immesso (o eventualmente segnala che non esiste alcun account).\\
+				% \textbf{RicercaController} & Control & Controllo interno che tramite operazioni asincrone fa comparire i risultati in tempo reale degli account trovati in base all'input immesso (o eventualmente segnala che non esiste alcun account).\\
 				\hline
 				\textbf{ListaUtenti} & Boundary & Lista che appare a schermo sulla quale l'utente può cliccare e selezionare un account.\\
 				\hline
-				
-				
+		
 				%-- sezione reindirizzamento pagina
 				\textbf{NomeProfiloUtente} & Boundary & L'utente che intende seguire un account, può cliccare sul nome (dalla Home) dell'account che vuole seguire per essere reindirizzato alla pagina del profilo.\\
 				\hline
-				
 				%-- sezione del segui
-				\textbf{TastoSegui} & Boundary & Tasto che permette all'utente di seguire un altro account.\\
+				\textbf{TastoSegui} & Boundary & Tasto che permette all'utente di seguire un altro account/smettere di seguire un altro account.\\
 				\hline
 				\textbf{ListaFollower} & Boundary & Lista dei follower che seguono un utente che il sistema mostra a schermo. \\
 				\hline
 				\textbf{ListaFollowing} & Boundary & Lista dei following che segue un utente che il sistema mostra a schermo. \\
 				\hline
-				\textbf{SeguiGiaControl} & Control & Controllo che verica se due utenti sono già collegati dalla relazione "following".	\\
-				\hline			
-
-				%-- sezione degli errori
-				\textbf{NotificaDiErrore} & Boundary & Notifica di un eventuale errore che il sistema mostra a schermo.\\
-				\bottomrule
+				\textbf{SeguiGiaControl} & Control & Controllo che verica se due utenti sono già collegati dalla relazione "following".	\\				
 			\end{tabularx}
 		%--\end{adjustwidth}
 	\end{table}
@@ -1175,7 +1168,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 			\toprule
 			\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 			\midrule
-			\textbf{UtenteAutenticato} & Entity & Utente registrato e autenticato nel sistema che intende interrompere la relazione di "following" con un altro utente. \\
+			\textbf{Guest} & Entity & Utente registrato e autenticato nel sistema che intende interrompere la relazione di "following" con un altro utente. \\
 			\hline
 			\textbf{SchedaProfiloUtente} & Boundary & Interfaccia grafica che presenta il profilo dell'utente target e gestisce l'interazione con il pulsante dinamico ("Segui già" / "Segui"), oltre a mostrare eventuali messaggi di errore. \\
 			\hline
@@ -1201,7 +1194,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
         \hline
         \textbf{LimiteGiornaliero} & Entity & Durata massima di utilizzo giornaliero scelta dall'utente, espressa in minuti, associata al suo profilo; è assente se l'utente non ha impostato alcun limite \\
         \hline
-        \textbf{UtenteAutenticato} & Entity & Utente autenticato a cui appartiene il limite d'uso giornaliero \\
+        \textbf{Guest} & Entity & Utente autenticato a cui appartiene il limite d'uso giornaliero \\
         \bottomrule
     \end{tabularx}
 \end{table}
