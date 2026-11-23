@@ -37,7 +37,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\small Human 4 Human --- Minuta}
+\fancyfoot[L]{\small Human 4 Human --- Project Charter}
 \fancyfoot[R]{\small Pagina \thepage}
 
 % ---------- Tabelle ----------
@@ -48,13 +48,13 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % ---------- Variables --------
-\def\minutedate{13/11/2026}
+\def\minutedate{19/10/2026}
 \def\startdate{19:30}
-\def\enddate{21:20}
-\def\luogo{canale Discord}
-\def\presenti{AC, AD, SDM, MI, TG, DR}
-\def\timekeeper{AC}
-\def\minutemaker{AD}
+\def\enddate{21:15}
+\def\luogo{Remoto, canali Discord}
+\def\timekeeper{TG}
+\def\minutetaker{AC}
+\def\presenti{GS, LC, AC, SDM, AD, DR, MI,TG}
 \def\assentigiustificati{}
 \def\primaryfacilitator{LC, GS}
 \def\assentinongiustificati{}
@@ -63,119 +63,179 @@
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{Minute}
-\newcommand{\docversion}{13112026}
+\newcommand{\docversion}{20112026}
+
 % -----------------------------
 
 \begin{document}
-	
-	% ---------- Frontespizio ----------
-	
-	\begin{center}
-		{\Huge\bfseries\color{h4hblue} MINUTA}\\[0.8em]
-		{\LARGE\bfseries Human 4 Human}\\[0.5em]
-		{\large\itshape "Il tuo tempo non è gratis"}
-	\end{center}
-	
-	\begin{figure}[H] 
-		\centering
-		\includegraphics[width=0.45\linewidth]{images/H44_logo_noBG.png}
-	\end{figure}
-	
-	\vspace{1em}
-	
-	\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
-		\toprule
-		\hrow \hd{Campo} & \hd{Valore} \\
-		\midrule
-		Team identifier & C11 \\
-		Team name & Human4Human \\
-		Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
-		Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
-		Data & 13/11/2026 \\
-		Inizio & 19:30 \\
-		Fine & 21:20 \\
-		Luogo & Remote - Canale Discord\\
-		Primary Facilitator & \primaryfacilitator \\
-		Presenti & \presenti \\
-		Timekeeper & AC\\
-		Minute Maker & AD\\
-		Assenti Giustificati & \assentigiustificati \\
-		Assenti Non Giustificati & \assentinongiustificati \\
-		\bottomrule
-	\end{tabularx}
-	
-	\newpage
-	
-	\section{Glossario}
-	
-	\begin{tabularx}{\textwidth}{@{}L{4.2cm}Y@{}}
-		\toprule
-		\hrow \hd{Sigla} & \hd{Significato} \\
-		\midrule
-		PM & Project Manager \\
-		RACI & Responsible, Accountable, Consulted, Informed \\
-		RAD & Requirements Analysis Document \\
-		MVP & Minimum Viable Product \\
-		REQ-NF & Requisito Non Funzionale \\
-		LC / GS & Lucageneroso Cammarota / Giuseppe Sabetta \\
-		AC / AD / SDM / TG/ DR  & Alessandro Coraggio / Alessandro D’Apolito / Simone De Martino / Michele Iervolino/ Thomas Giordano / Daniele Rienzi \\
-		TM & Team Member \\
-		\bottomrule
-	\end{tabularx}
-	
-	\section{Obiettivo}
-	L'obiettivo del meeting è lo svolgimento della \textbf{Sprint Review 4}: revisione della versione attuale del RAD da parte del team, con aggiunta di componenti finali per la completezza del RAD, quali riguardano revisioni sui dettagli, attuazione di Action Item e incorporamento delle ultime componenti RAD.
-	
-	\section{Comunicazione}
-	\begin{itemize}
-		\item \textbf{24 min 36 sec -- Review del versionamento del RAD +  Gestione degli Action Items}: Sono stati verificati i requisiti presenti nel RAD, già riportati, seppur solo in parte, nella matrice di tracciabilità proposta in formato Excel. Sono state individuate migliorie relative alla disposizione dei paragrafi del documento, all'uniformità delle nomenclature (ad esempio BCE) e alla molteplicità nei class diagram. È stata inoltre evidenziata la necessità di rivedere il class diagram, che deve modellare esclusivamente oggetti appartenenti al dominio del sistema e di cui occorre mantenere traccia: form, barra di ricerca e controller, appartenenti a sezioni differenti, non vi rientrano. Per quanto riguarda i mockup (priorità media), è assente la barra di ricerca e la home va rivisitata includendo le funzionalità più importanti previste negli scenari; va infine aggiunto il link al prototipo.
-	    È stato discusso se mantenere YouTrack nella sua configurazione standard oppure ricorrere a una soluzione esterna; per il momento viene mantenuta la gestione attuale.
-		\item \textbf{8 min 4 sec -- Introduzione al SDD e (nuovi) vincoli}: Non verranno trattate la gestione dei dati persistenti e il controllo degli accessi. Verranno invece realizzati il Component Diagram, i Design Goal e la decomposizione in sottosistemi.
-		\item \textbf{25 min 40 sec -- Accenni sui prossimi seminari su agentic workflow X code generation}: Verrà presentata un'infrastruttura di strumenti (Elephant e Goldfish) pensata per velocizzare il lavoro, dotata di condizioni di blocco sul codice a supporto dell'implementazione. Tali strumenti contribuiranno in modo significativo alla qualità e alla coerenza del codice, nonché al suo collegamento con la documentazione prodotta; per questo è fondamentale che SDD e ODD siano redatti correttamente. Saranno trattati il concetto di Governance e i workflow basati sulla documentazione, con metodologie per un uso efficace dell'agente (PlantUML e Mermaid), privilegiando i diagrammi testuali rispetto alle immagini. A breve verranno utilizzati OpenCode, GitHub Actions e Codex.
-		\item \textbf{41 min 21 sec -- Retrospective e Gestione degli Action Items (trattati congiuntamente)}: Il team ha ripercorso le modalità di svolgimento delle task, sia individuali sia di gruppo, e ha criticato YouTrack sul piano dell'usabilità e della reperibilità dei contenuti, giudicati macchinosi. Ne è stato comunque consigliato il mantenimento per le esigenze del progetto. Per le prossime task e i successivi sprint si raccomanda la piena tracciabilità di ogni attività: sono state proposte la condivisione di un Excel per action item e task (descrizione, data di creazione, data di chiusura, priorità, ecc.) oppure il mantenimento stabile di YouTrack con il supporto organizzativo dei PM sulla piattaforma. Sono emerse lacune e dubbi organizzativi nello svolgimento delle task; per risolverli si è ipotizzato di gestire gli incarichi tramite comunicazione diretta tra PM e TL, sottolineando l'importanza del ruolo del TL.
-	\end{itemize}
-	
-	\section{Status}
-	
-	\subsection{Tasks}
-	
-	\begin{table}[H]
-		\centering
-		\begin{tabular}{l|l|p{5.5cm}|l|l}
-			\hline
-			Task Number & Date Open & Description & Due Date & Priority \\
-			\hline
-			1 & 13/11/2026 & Completare la matrice di tracciabilità dei requisiti, riorganizzare i paragrafi del RAD e uniformare nomenclature e molteplicità & 16/11/2026 & Alta \\
-			\hline
-			2 & 13/11/2026 & Rivedere il class diagram, mantenendo solo oggetti del dominio di cui tenere traccia, e aggiornare i mockup (barra di ricerca, home, link al prototipo) & 16/11/2026 & Alta \\
-			\hline
-		\end{tabular}
-	\end{table}
-	
-	\subsection{Action Items}
-	
-	\begin{table}[H]
-    \centering
-    \begin{tabular}{l|l|p{4.5cm}|l|l}
-        \hline
-        Action Item & Date Open & Description & Due Date & Priority \\
-        \hline
-        1 & 13/11/2026 & Definire il sistema di tracciabilità di action item e task (Excel condiviso oppure YouTrack con supporto dei PM) & 16/11/2026 & Alta \\
-        \hline
-        2 & 13/11/2026 & Gestire l'assegnazione degli incarichi tramite comunicazione diretta tra PM e TL & 16/11/2026 & Alta \\
-        \hline
-        3 & 13/11/2026 & Avviare l'SDD: Component Diagram, Design Goal e decomposizione in sottosistemi & 16/11/2026 & Alta \\
-        \hline
-    \end{tabular}
-	\end{table}
 
-	\section{Discussion}
-    \textbf{Valutazione Generale dello Sprint}: lo sprint ha portato a un RAD con i requisiti presenti ma ancora da consolidare, sia nella struttura sia nella coerenza dei diagrammi. Sul RAD, i requisiti ci sono ma sono riportati solo in parte nella matrice di tracciabilità in Excel; la struttura va sistemata, sia nella disposizione dei paragrafi sia nell'uniformità delle nomenclature (ad esempio BCE). Il class diagram deve contenere solo gli oggetti del dominio di cui tenere traccia, perché form, barra di ricerca e controller appartengono ad altre sezioni, e va rivista la molteplicità; per ora resta invariato e verrà rivalutato più avanti. Sui mockup (priorità media) manca la barra di ricerca, la home va rivista con le funzionalità principali degli scenari e va aggiunto il link al prototipo. Per l'SDD, la gestione dei dati persistenti e il controllo degli accessi restano fuori dal perimetro, mentre verranno realizzati Component Diagram, Design Goal e decomposizione in sottosistemi. Sono poi stati anticipati i prossimi seminari su agentic workflow e code generation, che presenteranno strumenti (Elephant e Goldfish) per velocizzare l'implementazione, con blocchi sul codice a garanzia di qualità e coerenza con la documentazione; si è insistito su SDD e ODD corretti, sulla Governance e su workflow basati sulla documentazione con PlantUML e Mermaid, preferendo i diagrammi alle immagini, e a breve arriveranno anche OpenCode, GitHub Actions e Codex. Dalla retrospective è emerso che YouTrack è macchinoso per usabilità e reperibilità dei contenuti, ma conviene comunque tenerlo per le esigenze del progetto. Per le prossime task e i prossimi sprint si raccomanda la tracciabilità completa, con un Excel condiviso (descrizione, data di creazione, data di chiusura, priorità, ecc.) oppure con YouTrack, con il supporto organizzativo dei PM. Infine, sono emerse lacune e dubbi nello svolgimento delle task, quindi si ipotizza di gestire gli incarichi in comunicazione diretta tra PM e TL, di cui è stata ribadita l'importanza.
-    
-	\section{Wrap Up}
-	Il team ha concordato di mantenere per ora la configurazione attuale di YouTrack, valutando in parallelo un Excel condiviso per garantire la tracciabilità di action item e task. Sono stati definiti gli interventi da apportare a RAD, class diagram e mockup, e il perimetro dell'SDD (Component Diagram, Design Goal e decomposizione in sottosistemi, con esclusione di dati persistenti e controllo degli accessi). Gli incarichi saranno gestiti tramite comunicazione diretta tra PM e TL.
-	
-	\section{Meeting Critique}
-	Sono emerse criticità organizzative nello svolgimento delle task e nell'uso di YouTrack, ritenuto macchinoso per usabilità e reperibilità dei contenuti. È stata ribadita l'importanza del TL e la necessità di avere una tracciabilità completa di tutte le attività negli sprint successivi.
+% ---------- Frontespizio ----------
+
+\begin{center}
+  {\Huge\bfseries\color{h4hblue} MINUTA}\\[0.8em]
+  {\LARGE\bfseries Human 4 Human}\\[0.5em]
+  {\large\itshape «Il tuo tempo non è gratis»}
+\end{center}
+
+\begin{figure} 
+    \centering
+  %--  \includegraphics[width=0.5\linewidth]{images/H44_logo_noBG.png}
+    \label{fig:placeholder}
+\end{figure}
+
+\vspace{1em}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Valore} \\
+\midrule
+Team identifier & C11 \\
+Team name & Human4Human \\
+Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
+Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
+Data & \minutedate \\
+Inizio & \startdate \\
+Fine & \enddate \\
+Luogo & \luogo \\
+Timekeeper & \timekeeper \\
+Primary Facilitator & \primaryfacilitator \\
+Minute Taker & \minutetaker \\
+Presenti & \presenti \\
+Assenti Giustificati & \assentigiustificati \\
+Assenti Non Giustificati & \assentinongiustificati \\
+% -- Bisogna inserire chi non è giustificato o chi non ha avvisato
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+\section{Glossario}
+Qui vengono riportati tutti gli acronimi e i riferimenti definiti nel seguente documento.
+\begin{itemize}
+\item AC / AD / SDM / MI / TG / DR = Alessandro Coraggio / Alessandro D'Apolito / Simone De Martino / Michele Iervolino / Thomas Giordano / Daniele Rienzi
+\item LC / GS = Lucageneroso Cammarota / Giuseppe Sabetta
+\item TM = Team Member
+\item PM = Project Manager
+\item RAD = Requirements Analysis Document
+\item CLD = Class Diagram
+\item CD = Component Diagram
+\item CPU = Central Processing Unit
+\item GPU = Graphics Processing Unit
+\item RAM = Random Access Memory
+\end{itemize}
+
+\section{Obiettivo}
+Il meeting aveva l'obiettivo di fare una retrospettiva iniziale dove ci si è confontati tra TM e PM sulla progressione del progetto in generale e su come sono stati affrontati ed efficentati i problemi di gestione del tempo riscontrati negli ultimi sprint.
+In seguito si sono revisionati gli artefatti da consegnare per il seguente sprint.
+In conclusione si è discusso su quali erano i prossimi step per l'avanzamento del progetto e su come il workflow agentico avrebbe accompagnato la fine di quest'ultimo.
+
+\section{Comunicazione}
+Sulla base dell'agenda, il minute taker dovrà prima di tutto stilare il documento per avere la stessa forma (così da facilitare il lavoro) e, per ogni sezione dell'agenda, definire una subsection o un elenco puntato di tutto ciò che si è discusso, così da avere un \textit{riassunto}
+\begin{itemize}
+\item \textbf{Retrospettiva dello sprint (18 min, 19:30-19:48)}: I PM sono stati ragguagliati su come i TM hanno gestito il proprio tempo suddividendosi le task sincrone ed asincrone.
+\item \textbf{Review degli artefatti (63 min, 19:48-20:51)}:
+    \begin{itemize}
+        \item Migliorare consistenza del RAD.
+        \item Revisione e consigli sul mioglioramento del \smallskip CLD.
+        \item Revisione e discussione sulle modifiche da applicare al CD.
+    \end{itemize}
+\item \textbf{Discussione sul workflow agentico (24 min, 20:51-21:15)}: Si è ragionato assieme su quale practice utilizzare per affrontare la parte di implementazione agentica e i PM hanno chiesto ai TM di condividere alcune informaizoni sull'hardware delle proprie macchine (CPU, GPU, RAM...).
+\item \textbf{Saluti e conlcusione}: I partecipanti al meeting si sono salutati e dati appuntamento al prossimo meeting.
+\end{itemize}
+
+\section{Status}
+In questa sezione viene descritto di seguito lo stato operativo (e non) del progetto suddiviso in Tasks e Action Items.
+
+\subsection{Tasks}
+Qui si definiscono tasks che si sono preposti durante il meeting da fare e servono per il completamento del progetto
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l|l|p{4cm}|l|l|p{1cm}}
+    \hline
+    Task Number & Date Open & Description & Due Date & Priority \\
+    \hline
+    1 & 20/11/2026 & Controllare definitvamente la consistenza del RAD & 27/11/2026 & Molto Alta\\
+    \hline
+    \end{tabular}
+    \caption{Tasks}
+    \label{tab:tasks}
+\end{table}
+
+\subsection{Action Items}
+Qui si definiscono le attività da svolgere per risolvere delle problematiche discusse durante la riunione.
+Fare poi riferimento all'excel disponibile in drive per il template e il seguito delle operazioni riguardanti l'action item discusso nel meeting.
+\bigskip
+
+\bigskip
+\begin{table}[H]
+    \centering
+    % Ho cambiato la 3° colonna (Description) in p{5cm} e la 6° (Notes) in p{3cm}
+    \begin{tabular}{l|l|p{4cm}|l|l|p{1cm}}
+    \hline
+    Action Item Number & Date Open & Description & Due Date & Priority \\
+    \hline
+    1 & 20/11/2026 & Modificare con "Nome, cognome, nickname" laddove in UC-ACC-01 appare "dati anagrafici" & 27/11/2029 & Alta \\
+    \hline
+    2 & 20/11/2026 & Inserire flusso alternativo in UC-ACC-02, cosa accade se l'utente è bannato? & 27/11/2026 & Alta \\
+    \hline
+    Action Item Number & 20/11/2026 & guarda il documento di simone per contnuare & 28/11/2026 & Priority \\
+    \hline
+    3 & 20/11/2026 & Eliminare Notifica di Errore dal BCE-REL-01 & 28/11/2026 & Alta \\
+    \hline
+    4 & 20/11/2026 & Eliminare la relazione di "Seguito" come composizione di Utente & 28/11/2026 & Alta \\
+    \hline
+    5 & 20/11/2026 & Creare due relazioni e chiamarle "Following-Follower" / "Seugace-Seguito". Aggiungere parametri come la data & 28/11/2026 & Alta \\
+    \hline
+    6 & 20/11/2026 & Aggiungere l'entity della relazione seguito & 28/11/2026 & Alta \\
+    \hline
+    7 & 20/11/2026 & Eliminare il post come composizione di untente  & 28/11/2026 & Alta \\
+    \hline
+    Action Item Number & 20/11/2026 & partendo dagl scenari vedi qauanto è presente la parola profilo e dove viene menzionato post, e vediamo se lasciare l'associazione tra post e profilo, oppure una composizione l'altro dell'uno & 28/11/2026& Alta \\
+    \hline
+    Action Item Number & 20/11/2026 & se banniamo non cancelliamo i dati, bannaot diventa una flag booleana? & 28/11/2026& Priority \\
+     \hline
+    \end{tabular}
+    \label{tab:action_items}
+\end{table}
+
+\newpage
+\begin{table}[H]
+    \centering
+    \begin{tabular}{l|l|p{4cm}|l|l|p{1cm}}
+    \hline
+    Action Item Number & Date Open & Description & Due Date & Priority \\
+    \hline
+    Action Item Number & 20/11/2026 & Tenere conto tramite requisito funzionale di come la piattafroma traccia il tempo rimanente dal limite giornaliero & 28/11/2026& Alta \\
+    Action Item Number & 20/11/2026 & Indicare tramite requisito funzionale il comportamento del sistema dopo il superamento del limite giornaliero aggiungere cosa succede dopo il limite giornaliero & 28/11/2026& Priority \\
+    Action Item Number & 20/11/2026 & Description & 28/11/2026& Priority \\
+    Action Item Number & 20/11/2026 & Description & 28/11/2026& Priority \\
+    % a un certo punto ho perso connessione quindi potrei averl perso 1-2 informazioni
+    \hline
+    \end{tabular}
+    \caption{Tasks}
+    \label{tab:action_items}
+\end{table}
+
+\section{Discussion}
+RETROSPETTIVA: fine 19:49
+i work package  li toccano solo i PM
+workpackage lette sulla tabella saranno lasciati pke ci siamo trovati bene
+abbiamo parlato dell'"intensità" della riduzione del carico di lavoro
+tenere conto degli e delle wbs per le "definition of done"
+
+REVIEW: in
+Come communication ma non ci sono solo comunicazioni da parte dei PM o dei Referenti, bensì anche oggetti di discussione, cosa si è deciso insieme, problematiche riscontrate da partecipanti ed eventuali risoluzioni. Quindi per ogni issue fornire proposte, argomenti a favore e contrari, resolution ed eventuali action items definiti.
+lasciata la possibilità di bloccare in uc-rel-01! metti in decision log! modifica traccibil (abbiamo discusso assai su questa cosa)
+agg requisito funzionale priorità bassa
+aggiungi razionale sotto il diagramma degli attori che intruduce al diagram
+\section{Wrap Up}
+Quanti minuti sono stati allocati per riassumere gli argomenti di cui abbiamo parlato
+
+\section{Meeting Critique}
+Critica alla gestione organizzativa o alle discussioni del meeting
+
+\section{Data e Ora del Prossimo Meeting}
+Qui inserire il prossimo meeting fornito dal meeting.
 
 \end{document}
