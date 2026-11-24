@@ -13,6 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - cartella: 'DPD'
+            file: 'main_dpd.tex'
           - cartella: 'RAD'
             file: 'main_rad.tex'
           - cartella: 'ODD'
