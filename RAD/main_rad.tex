@@ -508,7 +508,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{4.5cm}|X|}
 		\hline
-		Descrizione & Permette a un Guest di creare e attivare una nuova utenza nel sistema, attraverso l'inserimento di dati anagrafici e di credenziali di accesso costituite da un indirizzo e-mail univoco, un nickname e da una password. \\
+		Descrizione & Permette a un Guest di creare e attivare una nuova utenza nel sistema, attraverso l'inserimento di nome, cognome e nickname e di credenziali di accesso costituite da un indirizzo e-mail univoco e da una password. \\
 		\hline
 		Attore Principale & Guest \\
 		\hline
@@ -540,7 +540,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		1 & Guest: & Seleziona l'opzione \enquote{Registrati} dalla pagina principale del sistema. \\
 		\hline
-		2 & Sistema: & Presenta il modulo di registrazione, che richiede le credenziali di accesso (nickname, e-mail e password), e rende disponibile il pulsante \enquote{Annulla}. \\
+		2 & Sistema: & Presenta il modulo di registrazione, composto dai campi nome, cognome, nickname, e-mail e password, e rende disponibile il pulsante \enquote{Annulla}. \\
 		\hline
 		3 & Guest: & Compila i campi richiesti e preme il pulsante \enquote{Crea Account}. \\
 		\hline
@@ -549,7 +549,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		5 & Sistema: & Memorizza il nuovo profilo utente e mostra a schermo il messaggio di avvenuta registrazione. \\
 		\hline
 		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: Credenziali già presenti (mancata univocità)} \\
+		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: E-mail già in uso (mancata univocità)} \\
 		\hline
 		4a.1 & Sistema: & Rileva, al passo 4, che l'indirizzo e-mail specificato è già associato a un profilo registrato. \\
 		\hline
@@ -1122,7 +1122,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\hline
 		\textbf{LoginController} & Control & Oggetto di controllo che si occupa di validare le credenziali inserite dall'utente e di autenticarlo nel sistema. \\
 		\hline
-		\textbf{Guest} & Entity & Rappresentazione della scheda del profilo contenente i propri dati anagrafici, insieme alle credenziali. \\
+		\textbf{Utente} & Entity & Rappresentazione dell'utente registrato, comprensiva dei dati del profilo, delle credenziali di accesso e dello stato dell'account. \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -1524,14 +1524,14 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\endhead
 		\bottomrule
 		\endlastfoot
-		Account / Profilo & Insieme dei dati anagrafici, delle credenziali, dei contenuti e delle relazioni associati a un utente registrato. Nel documento i due termini sono sinonimi. \\
+		Account / Profilo & Insieme dei dati personali, delle credenziali, dei contenuti e delle relazioni associati a un utente registrato. Nel documento i due termini sono sinonimi. \\
 		Admin & Utente registrato a cui è attribuito il ruolo di amministratore, che gli consente di eliminare post di qualsiasi utente e di bloccare utenti non-admin (REQ-F-ADM). Un admin resta a tutti gli effetti un utente e conserva tutte le funzionalità ordinarie. \\
 		Attention economy & Modello di business delle piattaforme social tradizionali, in cui il valore economico deriva dal tempo e dall'attenzione che l'utente dedica alla piattaforma. È il paradigma a cui \projectname{} si contrappone. \\
 		Benessere digitale & Condizione in cui l'uso della piattaforma resta una scelta consapevole e sotto il controllo dell'utente. È l'obiettivo principale del sistema, perseguito sia con funzionalità dedicate (REQ-F-BEN) sia con il divieto di dark pattern (REQ-NF-USA-04, -05, -06). \\
 		Bozza & Contenuto composto ma non ancora pubblicato, salvato per poter essere completato e pubblicato in seguito (REQ-F-CON-04). Una bozza non è un post: non compare nel feed né nel profilo. \\
 		Credenziali & Coppia formata dall'indirizzo e-mail, univoco nel sistema, e dalla password, utilizzata per autenticarsi. \\
 		Dark pattern & Scelta di design dell'interfaccia che induce l'utente a comportamenti che non adotterebbe in modo consapevole, ad esempio scorrimento infinito, riproduzione automatica, \textit{streak} o procedure di annullamento più complesse di quelle di iscrizione. \\
-		Dati personali & Qualsiasi informazione riguardante una persona fisica identificata o identificabile (GDPR, Art.~4(1)). Nel sistema comprendono i dati anagrafici, l'indirizzo e-mail, i contenuti pubblicati e le relazioni con gli altri utenti. \\
+		Dati personali & Qualsiasi informazione riguardante una persona fisica identificata o identificabile (GDPR, Art.~4(1)). Nel sistema comprendono i dati del profilo (nome, cognome, nickname e biografia), le credenziali, i contenuti pubblicati o salvati in bozza, le relazioni con gli altri utenti e i dati sul tempo di utilizzo della piattaforma. \\
 		Eliminazione del profilo & Cancellazione definitiva e irreversibile del profilo e di tutti i dati e contenuti a esso associati (REQ-F-ACC-03, REQ-F-ACC-04). Va distinta dall'eliminazione di un singolo post da parte del suo autore (REQ-F-CON-03) e dall'eliminazione di un post da parte di un admin (REQ-F-ADM-02).\\
 		Feed & Elenco, in ordine cronologico, dei post pubblicati dagli utenti seguiti (REQ-F-REL-03). Non contiene contenuti di utenti non seguiti né contenuti raccomandati o sponsorizzati (REQ-NF-FUN-01). Quando negli scenari si parla di \enquote{algoritmo del feed}, si intende esclusivamente questa regola di composizione cronologica, non un sistema di raccomandazione. \\
 		Feed algoritmico & Feed ordinato da un sistema di raccomandazione in base all'engagement previsto, che può includere contenuti di utenti non seguiti. È escluso dal sistema. \\
