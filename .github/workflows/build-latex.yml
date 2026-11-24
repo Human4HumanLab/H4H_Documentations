@@ -29,6 +29,8 @@ jobs:
             file: 'main_tir.tex'
           - cartella: 'TSR'
             file: 'main_tsr.tex'
+          - cartella: 'MTP'
+            file: 'main_mtp.tex'
           - cartella: 'TeamContract'
             file: 'main_teamcontract.tex'
           - cartella: 'Minute'            
