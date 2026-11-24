@@ -603,7 +603,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\hline
 		Attori secondari & N/A \\
 		\hline
-		Entry Condition & L'Utente si trova sulla schermata di login, e possiede un account attivo realizzato durante la registrazione \\  %-- (REQ-F-ACC-01)
+		Entry Condition & L'Utente si trova sulla schermata di login, e possiede un account realizzato durante la registrazione \\  %-- (REQ-F-ACC-01)
 		\hline
 		Exit condition (On success) & L'Utente accede correttamente alla piattaforma e viene reindirizzato alla Home. \\
 		\hline
@@ -667,6 +667,15 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		4a.2 & Sistema: & Il Sistema blocca l'accesso in sessione e fornisce a Schermo l'informazione appena elaborata riguardo un'incongruenza delle credenziali per l'Utente. \\
 		\hline
 		4a.3 & Guest: & L'Utente è fermo alla schermata di accesso in attesa di inserire nuovamente credenziali. \\
+		\hline
+		\rowcolor{gray!20}
+		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{III Scenario/Flusso di eventi di ERRORE: Account Bannato} \\
+		\hline
+		4b.1 & Sistema: & Il Sistema, dopo aver verificato la correttezza delle credenziali, rileva che l'account dell'Utente è stato bannato da un Admin. \\
+		\hline
+		4b.2 & Sistema: & Il Sistema blocca l'accesso senza avviare alcuna sessione e mostra a schermo un messaggio che informa l'Utente che il suo account è stato bannato. \\
+		\hline
+		4b.3 & Guest: & L'Utente rimane sulla schermata di accesso e non può entrare nella piattaforma. \\
 		\hline
 		
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
