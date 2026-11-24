@@ -257,8 +257,8 @@ Modello di classificazione dei requisiti di qualità del software originariament
 	\subsection{X}
 	\begin{itemize}
 		\item Conosciuta in passato come Twitter, è una piattaforma di micro-blogging e notizie in tempo reale che ruota su feed algoritmico e sulla sezione dei trend dinamici.
-		\item Il motere di ranking privilegia sistematicamente post a elevata reattività (risposte, citazioni, polemiche), integrando la gesture tattile del pull-to-refresh con ritorno a molla per l'aggiornamento costante dei flussi informativi.
-		\item L'algoritmo premia e diffonde contenuti controversi e polarizzanti. La percezione di una minaccia o di una violazione morale innesca una scarica neurobiolagica reattiva che spinge l'utente all'interazione immediata, alimentando un loop di ricompensa basato sulla contesa sociale.
+		\item Il sistema di ranking privilegia sistematicamente post a elevata reattività (risposte, citazioni, polemiche), integrando la gesture tattile del pull-to-refresh con ritorno a molla per l'aggiornamento costante dei flussi informativi.
+		\item L'algoritmo premia e diffonde contenuti controversi e polarizzanti. La percezione di una minaccia o di una violazione morale innesca una scarica neurobiologica reattiva che spinge l'utente all'interazione immediata, alimentando un loop di ricompensa basato sulla contesa sociale.
 		\item L'esposizione continua a flussi caotici di opinioni conflittuali e notizie allarmanti genera un ambiente che si sostiene unicamente sui contenuti negativi che spinge gli utenti all'aumento dell'ipervigilanza e al logorio emotivo.
 	\end{itemize}
 	
@@ -375,16 +375,15 @@ Modello di classificazione dei requisiti di qualità del software originariament
 	Luca, 34 anni, geometra, in pausa pranzo decide di iscriversi alla piattaforma dal tablet dello studio. Dalla
 	pagina principale seleziona il pulsante «Registrati» e il Sistema gli mostra il modulo di registrazione. Luca
 	inserisce nome e cognome, digita la propria e-mail e una password che rispetta i requisiti richiesti, poi preme
-	«Conferma registrazione». Il Sistema verifica la correttezza formale dei dati e interroga il Database per accertare l’univocità dell’indirizzo e-mail, rilevando che è già associato a un profilo registrato. Il Sistema interrompe
+	«Crea Account». Il Sistema verifica la correttezza formale dei dati e interroga il Database per accertare l’univocità dell’indirizzo e-mail, rilevando che è già associato a un profilo registrato. Il Sistema interrompe
 	quindi il salvataggio, evidenzia il campo e-mail e mostra il messaggio «Credenziali già in uso». Luca si accorge
 	di aver già creato un profilo in passato, decide di non proseguire e preme il pulsante «Annulla». Il Sistema
 	scarta i dati inseriti e lo riporta alla pagina principale.
 	\subsubsection{SC-ACC-01.2: Dati non conformi con correzione}
 	Giulia, 41 anni, infermiera, a fine turno vuole creare il proprio profilo e apre la pagina principale dallo smartphone. Seleziona l’opzione «Registrati», compila il modulo con nome, cognome ed e-mail e sceglie come
-	password «giulia2024», poi preme «Conferma registrazione». Il Sistema esegue la validazione formale e rileva
+	password «giulia2024», poi preme «Crea Account». Il Sistema esegue la validazione formale e rileva
 	che la password non rispetta i criteri minimi di robustezza, perché priva di lettera maiuscola e di simbolo speciale. Il Sistema evidenzia il campo password con un messaggio contestuale, mantiene gli altri dati già inseriti
-	e le chiede di correggere l’errore. Giulia modifica la password in «Giulia!2024» e preme di nuovo «Conferma
-	registrazione». Il Sistema ripete la validazione, che questa volta ha esito positivo, verifica l’univocità dell’e-mail
+	e le chiede di correggere l’errore. Giulia modifica la password in «Giulia!2024» e preme di nuovo «Crea Account». Il Sistema ripete la validazione, che questa volta ha esito positivo, verifica l’univocità dell’e-mail
 	e memorizza il nuovo profilo. Infine mostra a Giulia il messaggio di avvenuta registrazione.
 
 	\subsubsection{SC-ACC-02.1: Login con esito positivo}
@@ -406,8 +405,7 @@ Modello di classificazione dei requisiti di qualità del software originariament
 	Alberto, 24 anni, studente, decide di pubblicare una foto del paesaggio visto dalla finestra della sua
 	stanza. Dalla pagina principale seleziona il pulsante «Pubblica» e viene reindirizzato al form
 	di pubblicazione. Alberto inserisce la fotografia e una didascalia in cui scrive "My View", poi preme
-	«Invio» nel form di pubblicazione. Alberto viene riportato alla pagina principale dove vedrà come primo post la fotografia
-	che ha appena pubblicato e un messaggio di conferma della pubblicazione.
+	«Invio» nel form di pubblicazione. Alberto viene riportato alla pagina principale dove vedrà un messaggio di conferma della pubblicazione.
 	\subsubsection{SC-CON-01.2:  Salvataggio bozza e pubblicazione successiva}
 	Giovanna, 47 anni, casalinga, vuole scrivere un post testuale per condividere il suo nuovo vaso di
 	fiori. Tuttavia non ricorda il nome scientifico di quei fiori, quindi preme il pulsante «Indietro» per
@@ -424,19 +422,18 @@ Modello di classificazione dei requisiti di qualità del software originariament
 	cercare il profilo di una collega, Elena. Marco scrive il nome utente "elena\_eco" nella barra di ricerca. 
 	Durante la digitazione, il sistema aggiorna l’elenco in tempo reale mostrando tra i risultati il profilo di Elena. Marco clicca sul suo
 	nome, accedendo alla pagina profilo, e preme il pulsante "Segui".
-	Il sistema elabora la richiesta, aggiorna l'interfaccia trasformando il pulsante "Segui" in "Segui già", incrementa di 1 il contatore dei follower di Elena e di 1 quello dei following di Marco. Contestualmente,
-	l’algoritmo del feed di Marco si adatta per includere i futuri post di Elena.
+	Il sistema elabora la richiesta, aggiorna l'interfaccia trasformando il pulsante "Segui" in "Segui già". Contestualmente,
+	il feed di Marco si adatta per includere i futuri post di Elena.
 	\subsubsection{SC-REL-01.2: Segui diretto a partire da un post nel feed}
 	Luca (utente autenticato) sta scorrendo la propria pagina principale sul browser e nota
 	un post interessante pubblicato da un utente che non segue ancora.
 	Luca clicca sul nome utente del creatore del post per aprirne il profilo. Una volta
 	caricata la pagina, clicca direttamente sul pulsante "Segui".
 	Il sistema registra immediatamente la nuova relazione: il pulsante mostra "Segui già", i
-	post futuri dell’utente compaiono nel feed di Luca e i rispettivi contatori di follower e following si incrementano di 1.
+	post futuri dell’utente compaiono nel feed di Luca.
 
 	\subsubsection{SC-REL-02.1: Flusso di Eventi Principale (Scenario Positivo)}
-	Giuseppe utente autenticato accede al profilo di Marianna che sta attualmente seguendo (soddisfacendo la
-condizione di ingresso definita in REQ-F-REL-01). Per interrompere la relazione, Giuseppe seleziona l’opzione
+	Giuseppe utente autenticato accede al profilo di Marianna che sta attualmente seguendo. Per interrompere la relazione, Giuseppe seleziona l’opzione
 "Segui già" (o "Unfollow") presente in corrispondenza del profilo. Il sistema registra immediatamente l’azione
 e rimuove la relazione di "following" dal database. Successivamente, il sistema aggiorna l’interfaccia utente
 mutando il pulsante nella dicitura "Segui" e garantisce che i contenuti dell’utente target non compaiano più nel
@@ -460,7 +457,7 @@ Concetta chiude le impostazioni con la sensazione di aver messo un confine decis
 Marco, 22 anni, studente di Economia, apre la sezione "Limite giornaliero" per aumentare il tempo da 1 a 2 ore. Mentre sta per confermare la scelta, si rende conto che in realtà 1 ora è più adatta per i suoi obiettivi di benessere digitale. Marco esce subito dalla schermata. Il sistema scarta la modifica e il limite resta invariato a 1 ora.
 
 \subsubsection{SC-BEN-01.3: Rimozione del limite}
-Scrivendo una tesi in Sociologia, Sara ha bisogno di consultare spesso l'applicazione. Poiché il limite giornaliero precedentemente impostato continuava a bloccarla, Sara entra nella sezione "Limite giornaliero" e sceglie l'opzione per rimuoverlo del tutto. Conferma la scelta: il sistema elimina la restrizione e mostra un messaggio di conferma. Sara può ora usare la piattaforma senza interruzioni.
+Scrivendo una tesi in Sociologia, Sara ha bisogno di consultare spesso l'applicazione. Sara entra nella sezione "Limite giornaliero" e sceglie l'opzione per rimuovere del tutto il limite. Conferma la scelta: il sistema elimina la restrizione e mostra un messaggio di conferma. Sara può ora usare la piattaforma senza interruzioni.
 \subsubsection{SC-BEN-01.4: Errore di salvataggio}
 Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite di 45 minuti. A causa di un'improvvisa interruzione della connessione, il salvataggio fallisce. Il sistema intercetta l'errore e mantiene il limite precedente, e mostra a Luca un avviso di errore. Luca decide di riprovare l'operazione non appena la connessione torna stabile.
 
@@ -544,7 +541,7 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		3 & Guest: & Compila i campi richiesti e preme il pulsante \enquote{Crea Account}. \\
 		\hline
-		4 & Sistema: & Verifica la correttezza formale dei dati inseriti per accertare che l'indirizzo e-mail fornito non sia già associato a un profilo esistente. \\
+		4 & Sistema: & Verifica la correttezza dei dati inseriti per accertare che l'indirizzo e-mail fornito non sia già associato a un profilo esistente. \\
 		\hline
 		5 & Sistema: & Memorizza il nuovo profilo utente e mostra a schermo il messaggio di avvenuta registrazione. \\
 		\hline
@@ -566,15 +563,15 @@ Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite d
 		\hline
 		4b.2 & Sistema: & Evidenzia i campi errati con appositi messaggi contestuali, mantiene i restanti dati già inseriti e richiede la correzione. \\
 		\hline
-		4.3 & Guest: & Corregge i dati non conformi e preme nuovamente \enquote{Crea Account}. \\
+		4b.3 & Guest: & Corregge i dati non conformi e preme nuovamente \enquote{Crea Account}. \\
 		\hline
 		4b.4 & Sistema: & Il caso d'uso riprende dal passo 4 del Flusso Principale, rieseguendo la validazione. \\
 		\hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[Sicurezza]} La password deve essere trasmessa tramite canale cifrato (HTTPS) e
-non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & \textbf{[Sicurezza]} La password deve rispettare i seguenti criteri di sicurezza, lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale.\\
+non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-04 \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & \textbf{[Sicurezza]} La password deve rispettare i seguenti criteri di sicurezza, lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale (REQ-NF-SEC-03).\\
 		\hline
 	\end{tabularx}
 
@@ -681,7 +678,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & La password deve essere offuscata di default, risultando visibile solo premendo l'icona a forma di occhio. REQ-NF-SEC-01\\ 
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & La password deve essere trasmessa tramite canale cifrato (HTTPS) e non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02\\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & La password deve essere trasmessa tramite canale cifrato (HTTPS) e non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-04\\
 		\hline
 	\end{tabularx}
 	\endgroup
@@ -707,7 +704,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 	\noindent
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{4.5cm}|X|}
 		\hline
-		Descrizione & L'utente può pubblicare contenuti che saranno visibili a tutti gli altri utenti che lo seguono. Questi contenuti possono essere un post testuale o un immagine con didascalia. \\
+		Descrizione & L'utente può pubblicare contenuti che saranno visibili a tutti gli altri utenti che lo seguono. Questi contenuti possono essere un post testuale o immagini con testo allegato. \\
 		\hline
 		Attore Principale & Utente autenticato \\
 		\hline
@@ -748,24 +745,24 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
         \rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi Alternativo: L'utente salva una bozza} \\
 		\hline
-		3.1 & Utente autenticato: & L'utente inserisce il contenuto da pubblicare e cerca di tornare alla pagina principale \\
+		3a.1 & Utente autenticato: & L'utente inserisce il contenuto da pubblicare e cerca di tornare alla pagina principale \\
 		\hline
-		3.2 & Sistema: & Manda un avviso che chiede all'utente se intende salvare il contenuto inserito per pubblicarlo successivamente e presenta due bottoni: "Salva come Bozza" o "Elimina" \\
+		3a.2 & Sistema: & Manda un avviso che chiede all'utente se intende salvare il contenuto inserito per pubblicarlo successivamente e presenta due bottoni: "Salva come Bozza" o "Elimina" \\
 		\hline
-    	3.3 & Utente autenticato: & Sceglie l'opzione "Salva come Bozza" \\
+    	3a.3 & Utente autenticato: & Sceglie l'opzione "Salva come Bozza" \\
 		\hline
-		3.4 & Sistema: & Salva il contenuto caricato in precedenza e reindirizza l'utente alla pagina principale \\
+		3a.4 & Sistema: & Salva il contenuto caricato in precedenza e reindirizza l'utente alla pagina principale \\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: L'utente carica un file sbagliato} \\
 		\hline
-		3.1 & Utente autenticato: & Carica un file diverso da quelli autorizzati e clicca il pulsante "Invio"  \\
+		3b.1 & Utente autenticato: & Carica un file diverso da quelli autorizzati e clicca il pulsante "Invio"  \\
 		\hline
-		3.2 & Sistema: & Manda un avviso di errore comunicando all'utente di aver caricato un file di tipo sbagliato, cancella il file e fa ritornare l'utente al form di pubblicazione \\
+		3b.2 & Sistema: & Manda un avviso di errore comunicando all'utente di aver caricato un file di tipo sbagliato, cancella il file e fa ritornare l'utente al form di pubblicazione \\
         \hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[REQ-NF-USA-07]} Il sistema deve bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG) \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[REQ-NF-USA-07]} Il sistema blocca la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG) \\
 		\hline
 	\end{tabularx}
 
@@ -796,7 +793,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\hline
 		Attori secondari & N/A \\
 		\hline
-		Entry Condition & L'utente si trova sul profilo da seguire. \\
+		Entry Condition & L'utente inizia la ricerca di un altro utente. \\
 		\hline
 		Exit condition (On success) & Il bottone atto al segui di un profilo cambierà da "Segui" a "Segui già". L'utente A che ha seguito l'utente B, avrà l'utente B nei suoi following. L'utente B avrà l'utente A nei suoi follower.  \\
 		\hline
@@ -835,16 +832,16 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi Alternativo: Nome utente inesistente} \\
 		\hline
-		1.1 & Utente autenticato: & Inserisce un nome utente che non corrisponde a nessun account esistente. \\
+		1a.1 & Utente autenticato: & Inserisce un nome utente che non corrisponde a nessun account esistente. \\
 		\hline
-		1.2 & Sistema: & Al posto della lista, mostra a schermo l'avviso che non esiste alcun account con tale nome utente.\\
+		1a.2 & Sistema: & Al posto della lista, mostra a schermo l'avviso che non esiste alcun account con tale nome utente.\\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi Alternativo: Visita dell'account senza passare dalla ricerca} \\
 		\hline
-		3.1 & Utente autenticato: & Arriva alla pagina dell'utente tramite un link diretto oppure cliccando sul nome dell'utente da seguire dalla  pagina della home. \\
+		3a.1 & Utente autenticato: & Arriva alla pagina dell'utente tramite un link diretto oppure cliccando sul nome dell'utente da seguire dalla  pagina della home. \\
 		\hline
-		3.2 & Sistema: & Mostra a schermo direttamente il profilo dell'utente di cui si vuole visitare l'account. \\
+		3a.2 & Sistema: & Mostra a schermo direttamente il profilo dell'utente di cui si vuole visitare l'account. \\
 		\hline
 	\end{tabularx}
 	
@@ -857,30 +854,30 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: Account eliminato mentre si schiaccia il segui} \\
 		\hline
-		5.1 & Utente autenticato: & Schiaccia il segui su un profilo ma il possessore dell'account ha appena eliminato quest'ultimo. \\
+		5a.1 & Utente autenticato: & Schiaccia il segui su un profilo ma il possessore dell'account ha appena eliminato quest'ultimo. \\
 		\hline
-		5.2 & Sistema: & Rileva l'avvenuta eliminazione dell'account, l'azione di segui e avvisa l'utente tramite una notifica toast che l'account non è più disponibile.\\
+		5a.2 & Sistema: & Rileva l'avvenuta eliminazione dell'account, l'azione di segui e avvisa l'utente tramite una notifica che l'account non è più disponibile.\\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi di ERRORE: Account blocca mentre un altro schiaccia il segui} \\
 		\hline
-		5.1 & Utente autenticato: & Schiaccia il segui su un profilo ma il possessore dell'account ha appena bloccato chi desidera seguirlo \\
+		5b.1 & Utente autenticato: & Schiaccia il segui su un profilo ma il possessore dell'account ha appena bloccato chi desidera seguirlo \\
 		\hline
-		5.2 & Sistema: & Rileva il blocco, rifiuta l'operazione di segui e mostra all'utente una notifica toast. Una volta che l'utente abbandona la pagina profilo, questa non sarà più visibile a meno di uno sblocco.\\
+		5b.2 & Sistema: & Rileva il blocco, rifiuta l'operazione di segui e mostra all'utente una notifica. Una volta che l'utente abbandona la pagina profilo, questa non sarà più visibile a meno di uno sblocco.\\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{III Scenario/Flusso di eventi di ERRORE: Utente bloccato durante la ricerca di un profilo} \\
 		\hline
-		3.1 & Utente autenticato: & Trova l'utente d'interesse e clicca il suo nome.\\
+		3b.1 & Utente autenticato: & Trova l'utente d'interesse e clicca il suo nome.\\
 		\hline
-		3.2 & Sistema: & Rileva il blocco e se l'utente prova ad accedere alla pagina profilo mostra una notifica toast dell'account non disponibile. Non appena l'utente abbandona la sezione di ricerca l'account non sarà più visibile a meno di uno sblocco \\
+		3b.2 & Sistema: & Rileva il blocco e se l'utente prova ad accedere alla pagina profilo mostra una notifica dell'account non disponibile. Non appena l'utente abbandona la sezione di ricerca l'account non sarà più visibile a meno di uno sblocco \\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{IV Scenario/Flusso di eventi di ERRORE: Utente precedentemente bloccato dall'account da seguire} \\
 		\hline
-		1.1 & Utente autenticato: & Ricerca l'account per accedere al profilo dal quale è stato  precedentemente bloccato.\\
+		1b.1 & Utente autenticato: & Ricerca l'account per accedere al profilo dal quale è stato  precedentemente bloccato.\\
 		\hline
-		1.2 & Sistema: & Rileva il blocco e non mostra l'account nella lista. \\
+		1b.2 & Sistema: & Rileva il blocco e non mostra l'account nella lista. \\
 		\hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
@@ -915,7 +912,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\hline
 		Attori secondari & N/A \\
 		\hline
-		Entry Condition & L'utente segue attualmente l'utente target\\ %-- (funzionalità implementata in REQ-F-REL-01 )
+		Entry Condition & L'utente segue attualmente l'utente target\\
 		\hline
 		Exit condition (On success) & La relazione di "following" viene interrotta. L'utente target viene rimosso dalla lista dei seguiti e il tasto torna su "Segui"\\
 		\hline
@@ -1079,7 +1076,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=\textwidth]{actor_diagram.jpeg}
-	\end{figure}Il seguente diagramma descrive come gli attori che interagiscono con il nostro sistema sonon stati definiti.
+	\end{figure}Il seguente diagramma descrive come gli attori che interagiscono con il nostro sistema sono stati definiti.
 
 
 
@@ -1100,11 +1097,11 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		\toprule
 		\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 		\midrule
-		\textbf{Guest} & Entity & Utente ancora non autenticato. \\
+		\textbf{Utente} & Entity & Utente aggiunto al sistema a seguito della registrazione. \\
 		\hline
 		\textbf{FormRegistrazione} & Boundary & Interfaccia grafica responsabile della presentazione del modulo di registrazione e dell'acquisizione dei dati inseriti dall'utente \\
 		\hline
-\textbf{RegistrazioneController} & Control & Oggetto di controllo che si occupa di validare i dati inseriti dall'utente nell'apposito form. Verifica inoltre se l'email inserita e già registrata o meno\\		\bottomrule
+\textbf{RegistrazioneController} & Control & Oggetto di controllo che si occupa di validare i dati inseriti dall'utente nell'apposito form. Verifica inoltre se l'email inserita è già registrata o meno\\		\bottomrule
 	\end{tabularx}
 \end{table}
 
@@ -1138,7 +1135,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 			\toprule
 			\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 			\midrule
-			\textbf{Guest} & Entity & Utente autenticato nel sistema che intende pubblicare un contenuto. \\
+			\textbf{Utente} & Entity & Utente autenticato nel sistema che intende pubblicare un contenuto. \\
 			\hline
 			\textbf{BottonePubblica} & Boundary & Interfaccia grafica presentata nella schermata principale del sito. Da qui l'utente può accedere al form di pubblicazione. \\
 			\hline
@@ -1163,7 +1160,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 				\toprule
 				\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 				\midrule
-				\textbf{Guest} & Entity & Utente che ha effettuato la registrazione e ha fatto accesso al suo account. \\
+				\textbf{Utente} & Entity & Utente che ha effettuato la registrazione e ha fatto accesso al suo account. \\
 				\hline
 
 				%-- sezione ricerca nome utente
@@ -1183,7 +1180,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 				\hline
 				\textbf{ListaFollowing} & Boundary & Lista dei following che segue un utente che il sistema mostra a schermo. \\
 				\hline
-				\textbf{SeguiGiaControl} & Control & Controllo che verica se due utenti sono già collegati dalla relazione "following".	\\				
+				\textbf{SeguiGiaControl} & Control & Controllo che verifica se due utenti sono già collegati dalla relazione "following".	\\				
 			\end{tabularx}
 		%--\end{adjustwidth}
 	\end{table}
@@ -1196,7 +1193,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 			\toprule
 			\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 			\midrule
-			\textbf{Guest} & Entity & Utente registrato e autenticato nel sistema che intende interrompere la relazione di "following" con un altro utente. \\
+			\textbf{Utente} & Entity & Utente registrato e autenticato nel sistema che intende interrompere la relazione di "following" con un altro utente. \\
 			\hline
 			\textbf{SchedaProfiloUtente} & Boundary & Interfaccia grafica che presenta il profilo dell'utente target e gestisce l'interazione con il pulsante dinamico ("Segui già" / "Segui"), oltre a mostrare eventuali messaggi di errore. \\
 			\hline
@@ -1222,7 +1219,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
         \hline
         \textbf{LimiteGiornaliero} & Entity & Durata massima di utilizzo giornaliero scelta dall'utente, espressa in minuti, associata al suo profilo; è assente se l'utente non ha impostato alcun limite \\
         \hline
-        \textbf{Guest} & Entity & Utente autenticato a cui appartiene il limite d'uso giornaliero \\
+        \textbf{Utente} & Entity & Utente autenticato a cui appartiene il limite d'uso giornaliero \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -1275,7 +1272,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 
 
 \newpage
-	\subsection{State Charts and Activiy Diagram}
+	\subsection{State Charts and Activity Diagram}
 		\begin{figure}[H]
 		\centering
 		\includegraphics[width=\textwidth]{SC{UC-CON-01;UC-ACC-01}.jpg}
@@ -1397,7 +1394,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 	\begin{figure}[H] 
 		\centering
 		\includegraphics[width=\textwidth]{PannelloAdmin13.jpeg}
-		\caption*{Mock-up della pagina delle impostazioni}
+		\caption*{Mock-up del pannello Admin}
 	\end{figure}		
 
 
@@ -1411,7 +1408,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 	\begin{figure}[H] 
 		\centering
 		\includegraphics[width=\textwidth]{ConnessioniDiLuca15.jpeg}
-		\caption*{Mock-up della pagina della pagina dei seguiti del profilo altrui}
+		\caption*{Mock-up della pagina dei seguiti del profilo altrui}
 	\end{figure}	
 
 
@@ -1539,7 +1536,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 \\
 		Follower / Following & I follower di un utente sono gli utenti che lo seguono; i following di un utente sono gli utenti che egli segue. \\
 		Guest & Utente che utilizza il sistema senza essersi autenticato, e che quindi non ha a disposizione tutte le funzionalità che esso offre.\\
 		Limite d'uso giornaliero & Durata massima, espressa in minuti, entro cui l'utente sceglie di utilizzare la piattaforma in una giornata (REQ-F-BEN-01). È facoltativo, compreso tra 5 minuti e 20 ore con passi di 5 minuti, e al suo superamento il sistema avvisa l'utente con una notifica (REQ-F-BEN-02). \\
-		Post / Contenuto & Unità di contenuto pubblicata da un utente: un testo oppure un'immagine con eventuale didascalia, nei formati ammessi da REQ-NF-USA-07. Una volta pubblicato è visibile nel profilo dell'autore e nel feed dei suoi follower. \\
+		Post / Contenuto & Unità di contenuto pubblicata da un utente. Una volta pubblicato è visibile nel profilo dell'autore e nel feed dei suoi follower. \\
 		Relazione di seguito & Legame orientato tra due utenti, creato quando un utente ne segue un altro. Non è reciproca: se A segue B, non ne consegue che B segua A. \\
 		Riproduzione automatica & Avvio di un contenuto senza un'azione esplicita dell'utente (\textit{autoplay}). È esclusa dal sistema (REQ-NF-USA-05). \\
 		Scorrimento infinito & Caricamento continuo di nuovi contenuti man mano che l'utente scorre, senza un punto di arresto (\textit{infinite scroll}). È escluso dal sistema (REQ-NF-USA-04). \\
