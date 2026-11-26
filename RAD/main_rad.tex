@@ -1461,7 +1461,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 		\multicolumn{3}{@{}l}{\textit{Requisiti funzionali}} \\
 		\midrule
 		REQ-F-ACC-\textit{nn} & Account & Ciclo di vita del profilo utente: registrazione con credenziali univoche, autenticazione (inclusi sessione persistente e recupero della password), eliminazione del profilo e cancellazione permanente di tutti i dati e contenuti associati. \\
-		REQ-F-ADM-\textit{nn} & Amministrazione & Funzionalità riservate agli utenti con ruolo di admin: attribuzione del ruolo, eliminazione di post di qualsiasi utente e blocco di utenti non-admin. Non comprende le azioni che un utente ordinario compie sui propri contenuti (CON) o sulle proprie relazioni (REL). \\
+		REQ-F-ADM-\textit{nn} & Amministrazione & Funzionalità riservate agli utenti con ruolo di admin: attribuzione del ruolo, eliminazione di post di qualsiasi utente e ban di utenti non-admin. Non comprende le azioni che un utente ordinario compie sui propri contenuti (CON) o sulle proprie relazioni (REL). \\
 		REQ-F-CON-\textit{nn} & Contenuti & Pubblicazione, modifica ed eliminazione dei post da parte del loro autore e salvataggio dei contenuti non ancora pubblicati come bozza. \\
 		REQ-F-REL-\textit{nn} & Relazioni & Gestione dei legami tra utenti (seguire e smettere di seguire) e visualizzazione, nel feed, dei contenuti degli utenti seguiti. \\
 		REQ-F-BEN-\textit{nn} & Benessere digitale & Strumenti che l'utente utilizza attivamente per controllare il proprio uso della piattaforma: impostazione del limite d'uso giornaliero, avviso al suo superamento e consenso esplicito alle notifiche push. Si distinguono dai requisiti REQ-NF-USA che vietano i dark pattern: i primi descrivono funzionalità offerte all'utente, i secondi comportamenti che il sistema non deve adottare. \\
@@ -1517,7 +1517,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 		\bottomrule
 		\endlastfoot
 		Account / Profilo & Insieme dei dati personali, delle credenziali, dei contenuti e delle relazioni associati a un utente registrato. Nel documento i due termini sono sinonimi. \\
-		Admin & Utente registrato a cui è attribuito il ruolo di amministratore, che gli consente di eliminare post di qualsiasi utente e di bloccare utenti non-admin (REQ-F-ADM). Un admin resta a tutti gli effetti un utente e conserva tutte le funzionalità ordinarie. \\
+		Admin & Utente registrato a cui è attribuito il ruolo di amministratore, che gli consente di eliminare post di qualsiasi utente e di bannare utenti non-admin (REQ-F-ADM). Un admin resta a tutti gli effetti un utente e conserva tutte le funzionalità ordinarie. \\
 		Attention economy & Modello di business delle piattaforme social tradizionali, in cui il valore economico deriva dal tempo e dall'attenzione che l'utente dedica alla piattaforma. È il paradigma a cui \projectname{} si contrappone. \\
 		Benessere digitale & Condizione in cui l'uso della piattaforma resta una scelta consapevole e sotto il controllo dell'utente. È l'obiettivo principale del sistema, perseguito sia con funzionalità dedicate (REQ-F-BEN) sia con il divieto di dark pattern (REQ-NF-USA-04, -05, -06). \\
 		Bozza & Contenuto composto ma non ancora pubblicato, salvato per poter essere completato e pubblicato in seguito (REQ-F-CON-04). Una bozza non è un post: non compare nel feed né nel profilo. \\
