@@ -1149,40 +1149,29 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 	\end{table}
 
 \newpage
-\subsubsection{BCE UC-REL-01}
-\begin{table}[htbp]
+	\subsubsection{BCE UC-REL-01}
+	\begin{table}[htbp]
 		\centering
-		\renewcommand{\arraystretch}{1.5}
-		% Estende la tabella di 1.5 cm a sinistra e 1.5 cm a destra (3 cm in più in totale)
-		%--\begin{adjustwidth}{-1.5cm}{-1.5cm}
-			\centering
-			\begin{tabularx}{\linewidth}{l | l | X}
-				\toprule
-				\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
-				\midrule
-				\textbf{Utente} & Entity & Utente che ha effettuato la registrazione e ha fatto accesso al suo account. \\
-				\hline
-
-				%-- sezione ricerca nome utente
-				\textbf{BarraDiRicerca} & Boundary & Componente grafico di input per la ricerca degli utenti. \\
-				% \textbf{RicercaController} & Control & Controllo interno che tramite operazioni asincrone fa comparire i risultati in tempo reale degli account trovati in base all'input immesso (o eventualmente segnala che non esiste alcun account).\\
-				\hline
-				\textbf{ListaUtenti} & Boundary & Lista che appare a schermo sulla quale l'utente può cliccare e selezionare un account.\\
-				\hline
-		
-				%-- sezione reindirizzamento pagina
-				\textbf{NomeProfiloUtente} & Boundary & L'utente che intende seguire un account, può cliccare sul nome (dalla Home) dell'account che vuole seguire per essere reindirizzato alla pagina del profilo.\\
-				\hline
-				%-- sezione del segui
-				\textbf{TastoSegui} & Boundary & Tasto che permette all'utente di seguire un altro account/smettere di seguire un altro account.\\
-				\hline
-				\textbf{ListaFollower} & Boundary & Lista dei follower che seguono un utente che il sistema mostra a schermo. \\
-				\hline
-				\textbf{ListaFollowing} & Boundary & Lista dei following che segue un utente che il sistema mostra a schermo. \\
-				\hline
-				\textbf{SeguiGiaControl} & Control & Controllo che verifica se due utenti sono già collegati dalla relazione "following".	\\				
-			\end{tabularx}
-		%--\end{adjustwidth}
+		\renewcommand{\arraystretch}{1.6}
+		\noindent\begin{tabularx}{\textwidth}{l | l | X}
+			\toprule
+			\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
+			\midrule
+			\textbf{BarraDiRicerca} & Boundary & Componente grafico in cui l'utente digita il nome utente cercato; mostra l'elenco dei profili corrispondenti, aggiornato a ogni carattere inserito, oppure l'avviso che nessun account corrisponde alla ricerca. \\
+			\hline
+			\textbf{SchedaProfiloUtente} & Boundary & Interfaccia grafica che presenta il profilo dell'utente target, raggiungibile dai risultati della ricerca o dal nome dell'autore di un post. Contiene il pulsante dinamico (\enquote{Segui} / \enquote{Segui già}) e mostra le notifiche di errore. \\
+			\hline
+			\textbf{NomeProfiloUtente} & Boundary & L'utente che intende seguire un account, può cliccare sul nome (dalla Home) dell'account che vuole seguire per essere reindirizzato alla scheda del profilo.\\
+			\hline
+			\textbf{RicercaController} & Control & Oggetto di controllo che riceve il testo digitato, recupera i profili corrispondenti ed esclude dai risultati gli account da cui l'utente è stato bloccato. \\
+			\hline
+			\textbf{GestioneRelazioniController} & Control & Oggetto di controllo che coordina l'operazione di segui: verifica che l'account target esista ancora e che non abbia bloccato l'utente, crea la relazione e aggiorna lo stato del pulsante; in caso contrario rifiuta l'operazione e segnala l'errore. \\
+			\hline
+			\textbf{Utente} & Entity & Rappresentazione degli utenti coinvolti: chi effettua la ricerca e il segui, e l'utente target. \\
+			\hline
+			\textbf{RelazioneUtente} & Entity & Legame orientato tra due utenti: indica se un utente ne segue un altro oppure lo ha bloccato. \\
+			\bottomrule
+		\end{tabularx}
 	\end{table}
 \newpage
 \subsubsection{BCE UC-REL-02}
@@ -1246,7 +1235,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 	\subsubsection{Sequence Diagram}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth]{SD-ACC-01.jpeg}
+		\includegraphics[width=\textwidth]{SD-ACC-01.png}
 		\caption*{Sequence diagram di UC-ACC-01: Registrare un nuovo profilo}
 	\end{figure}
 
