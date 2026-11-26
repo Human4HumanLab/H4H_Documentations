@@ -1,0 +1,262 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+
+% ---------- Colori e stile ----------
+\definecolor{h4hblue}{HTML}{1F3864}
+\definecolor{headgray}{HTML}{D9E2F3}
+
+\titleformat{\section}{\Large\bfseries\color{h4hblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{h4hblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist[itemize]{itemsep=0.3em,topsep=0.2em,parsep=0pt}
+
+% ---------- Intestazione / piè di pagina ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Human 4 Human --- Test Plan}
+\fancyfoot[R]{\small Pagina \thepage}
+
+
+% ---------- Tabelle ----------
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\hd}[1]{\textbf{#1}}
+\newcommand{\hrow}{\rowcolor{headgray}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ----- Necessari per ogni documento per GitHub Actions -----
+
+\newcommand{\projectname}{H4H}
+\newcommand{\docname}{TP}
+\newcommand{\docversion}{1.0.0} % TODO
+
+% -----------------------------
+
+\begin{document}
+
+% ---------- Frontespizio ----------
+\begin{center}
+  {\Huge\bfseries\color{h4hblue} TEST PLAN}\\[0.8em]
+  {\LARGE\bfseries Human 4 Human}\\[0.5em]
+  {\large\itshape «Il tuo tempo non è gratis»}
+\end{center}
+
+\begin{figure}[H]
+  \centering
+  % \includegraphics[width=0.5\linewidth]{images/H44_logo_noBG.png}
+  \label{fig:placeholder}
+\end{figure}
+
+\vspace{1em}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
+  \toprule
+  \hrow \hd{Campo}       & \hd{Valore}                                        \\
+  \midrule
+  Team identifier        & C11                                                \\
+  Team name              & Human4Human                                        \\
+  Proponenti / PM        & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
+  Sponsor                & SeSaLAB --- Filomena Ferrucci e Fabio Palomba      \\
+  Versione del documento & 1.0.0                                              \\
+  \bottomrule
+\end{tabularx}
+
+\bigskip
+Documento descrivente il piano di verifica e validazione (\textit{Test Plan}) del sistema software \textit{Human 4 Human} (H4H). Il presente documento definisce obiettivi, ambito, tracciabilità documentale, panoramica strutturale, strategia di integrazione e progettazione dei test, criteri di superamento, condizioni di sospensione e ripresa, risorse necessarie, catalogo dei casi di test e pianificazione delle attività di prova.
+
+\subsection*{Controllo delle versioni}
+
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2cm}L{3.8cm}Y@{}}
+  \toprule
+  \hrow \hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione}  \\
+  \midrule
+  26/11/2026      & 1.0.0         & MI          & Versione iniziale \\
+  \bottomrule
+\end{tabularx}
+
+
+\newpage
+
+% ===========================
+% INDICE
+% ===========================
+%\frontmatter
+%\tableofcontents
+
+%\mainmatter
+
+% ===========================
+% CAPITOLI
+% ===========================
+
+
+\section{Test Plan -- Human 4 Human}
+Il documento segue i template OOSE di Bruegge \& Dutoit (Cap. 11) e gli standard \textbf{IEEE 829-1998} e \textbf{IEEE 29119}, ed è redatto in italiano mantenendo i soli termini tecnici consolidati (\textit{Integration/System Testing}, \textit{Black-Box}, \textit{Category Partition}, \textit{Stub/Mock}, \textit{Regression Testing}). Le specifiche operative di ogni test sono demandate al documento \textit{Test Case Specification} (TCS); esiti e anomalie saranno raccolti in \textit{Test Execution Report}, \textit{Test Incident Report} e \textit{Test Summary Report}.
+
+\section{Introduction}
+Il \textit{Test Plan} definisce obiettivi, perimetro e modalità di esecuzione delle verifiche sul sistema, offrendo a PM e team un riferimento condiviso per pianificare ed eseguire i test in modo sistematico.
+
+L'obiettivo è verificare la conformità funzionale dei \textbf{6 casi d'uso principali} del RAD (UC-ACC-01, UC-ACC-02, UC-CON-01, UC-REL-01, UC-REL-02, UC-BEN-01) mediante \textbf{6 casi di test} (ciascuno su un singolo \textit{test frame}), oltre al rispetto dei requisiti non funzionali e dei \textit{Design Goal} critici definiti in SDD e DPD (sicurezza, manutenibilità, estendibilità, testabilità/tracciabilità e prestazioni).
+
+\textbf{Scope:} Rientrano nel piano l'\textit{Integration Testing} tra sottosistemi e il \textit{System/Functional Testing} sui 6 casi d'uso prioritari. Sono esclusi i test unitari sui singoli metodi, i casi d'uso secondari, l'analisi algoritmica e le sessioni di usabilità con utenti finali.
+
+\section{Relationship to Other Documents}
+Il documento si collega agli altri artefatti di progetto per garantire tracciabilità bidirezionale.
+\begin{itemize}
+  \item \textbf{RAD (\textit{Requirements Analysis Document}):} oracolo funzionale di riferimento (requisiti REQ-*, 6 casi d'uso UC-*, scenari SC-*, BCE, \textit{Sequence Diagram} e \textit{State Chart}).
+  \item \textbf{SDD (\textit{System Design Document}):} architettura \textit{3-tier}, scomposizione in sottosistemi, dipendenze, \textit{design pattern} e \textit{Design Goal}.
+  \item \textbf{ (\textit{Design Patterns Document}):} formalizzazione dei 5 \textit{Design Pattern} adottati (\textit{Facade}, \textit{Bridge}, \textit{Protection Proxy}, \textit{Strategy}, \textit{Singleton}) e dei relativi partecipanti, che guidano l'isolamento tramite \textit{stub} e la gestione dello stato condiviso in fase di test.
+  \item \textbf{TCS (\textit{Test Case Specification}):} documenti dedicati rispettivamente alla specifica di dettaglio dei 6 \textit{test case}, alla registrazione degli esiti, alla tracciatura dei fallimenti e al bilancio finale.
+\end{itemize}
+
+\textbf{Nomenclatura:} In coerenza con i requisiti REQ-<F|NF>-<CAT>-<nn> e i casi d'uso UC-<CAT>-<nn> del RAD, ogni caso di test è identificato come TC-<CAT>-<nn> (es. TC-BEN-01 per UC-BEN-01 / REQ-F-BEN-01).
+
+\section{System Overview}
+La granularità del testing è a livello di analisi e architettura (RAD, SDD e DPD), in assenza dell'ODD. H4H adotta un'architettura web \textit{3-tier} (\textit{Interface Layer} in Thymeleaf desktop orizzontale, \textit{Application Logic Layer} in Spring Boot, \textit{Storage Layer} su MySQL via JDBC), strutturata nei seguenti sottosistemi e componenti:
+\begin{itemize}
+  \item \textbf{Account e Sessione:} form di registrazione/login, GestoreUtenti e GestoreSessione, unico punto di accesso centralizzato allo stato della sessione corrente.
+  \item \textbf{Contenuti:} ContenutiFacade che delega ai controllori interni coesi e alle entità Post, Immagine, Commento, Bozza.
+  \item \textbf{Relazioni:} viste profilo/pulsante segui, GestoreRelazioni ed entità RelazioneSeguito.
+  \item \textbf{Benessere Digitale e Notifiche:} FormLimiteGiornaliero, GestoreUtilizzo ed entità UtilizzoGiornaliero / ImpostazioniUtente, collegati al sottosistema \textit{Notifiche}.
+  \item \textbf{Storage Layer:} repository di persistenza; in particolare, PostRepository adotta il pattern \textit{Bridge} tramite l'interfaccia PostStorageImplementor per disaccoppiare JDBCMySQLPostImplementor (produzione) da StubPostImplementor (test automatizzati).
+\end{itemize}
+
+\textbf{Dipendenze:} \textit{Contenuti}, \textit{Relazioni} e \textit{Benessere Digitale} dipendono tutti dal sottosistema \textit{Account} e dal \textit{Singleton} GestoreSessione oltre che dallo \textit{Storage Layer}; \textit{Benessere Digitale} dipende inoltre da \textit{Notifiche}.
+
+\section{Features to be Tested / not to be Tested}
+\begin{itemize}
+  \item \textbf{In-Scope:}
+        \begin{itemize}
+          \item Registrazione nuovo profilo con e-mail univoca (UC-ACC-01, REQ-F-ACC-01).
+          \item Login autenticato su HTTPS con password offuscata e inizializzazione della sessione in GestoreSessione (UC-ACC-02, REQ-F-ACC-02, REQ-NF-SEC-01/02).
+          \item Pubblicazione post testuale o immagine JPG/PNG tramite ContenutiFacade / PostControl (UC-CON-01, REQ-F-CON-01, REQ-NF-USA-07).
+          \item Azioni di \textit{segui} e \textit{unfollow} con aggiornamento liste e pulsante (UC-REL-01/02, REQ-F-REL-01/02).
+          \item Impostazione del limite d'uso giornaliero nel \textit{range} [5 min, 20 ore] a passi di 5 min e aggiornamento coerente in GestoreSessione (UC-BEN-01, REQ-F-BEN-01).
+        \end{itemize}
+
+  \item \textbf{Out-of-Scope:}
+        \begin{itemize}
+          \item Test unitari sui singoli metodi di classe.
+          \item Funzionalità secondarie o non modellate nei 6 UC.
+          \item Funzionalità escluse dal prodotto nel RAD.
+          \item Sessioni di usabilità (SUS), analisi algoritmica e funzionamento interno di tecnologie di terze parti.
+        \end{itemize}
+\end{itemize}
+
+\section{Pass/Fail Criteria}
+\textbf{Nota terminologica:} Nella terminologia IEEE 829 l'esito ``\textit{fail}'' (difetto rilevato) corrisponde a un ``\textit{successful test}'' nella terminologia OOSE. Nel presente piano si adottano i criteri operativi di \textbf{PASS} e \textbf{FAIL}:
+\begin{itemize}
+  \item \textbf{PASS:} dati precondizioni e input del \textit{test frame}, output UI e stato persistente coincidono esattamente con l'oracolo del RAD, senza errori né effetti collaterali.
+  \item \textbf{FAIL:} si rileva una qualsiasi deviazione rispetto all'oracolo, una corruzione dei dati o un'eccezione non gestita.
+\end{itemize}
+
+\section{Approach}
+\textbf{Livelli di testing:}
+\begin{itemize}
+  \item \textbf{Integration Testing (\textit{3-tier} e BCE):} verifica la comunicazione tra \textit{Interface}, \textit{Application Logic} e \textit{Storage Layer} lungo i flussi di \textit{Sequence Diagram} e \textit{State Chart} del RAD.
+  \item \textbf{System / Functional Testing:} verifica \textit{end-to-end} dei 6 casi d'uso del RAD e dei relativi vincoli non funzionali.
+\end{itemize}
+
+\section{Suspension and Resumption}
+\textbf{Sospensione:} Il testing non si ferma per un normale \textbf{FAIL} isolato, ma viene sospeso solo per eventi gravi/bloccanti:
+\begin{itemize}
+  \item difetto critico nel modulo \textit{Account} o nel \textit{Singleton} GestoreSessione che impedisce di autenticare utenti o mantenere uno stato di sessione coerente.
+  \item indisponibilità grave dell'ambiente di test (server Spring Boot o DB MySQL non funzionanti).
+  \item build corrotta o \textit{pipeline} CI rossa sul branch main.
+  \item errore bloccante nella specifica del \textit{test frame} o dell'oracolo nel TCS.
+\end{itemize}
+In tali casi si apre un \textit{Test Incident Report}, si congela la sessione e si notifica il team.
+
+\textbf{Ripresa:} Le prove riprendono solo dopo la risoluzione del blocco e l'integrazione sul branch main protetto con \textit{pipeline} CI verde (REQ-NF-SUP-02), rieseguendo i test interrotti/falliti più una verifica di \textit{Regression Testing} sui moduli impattati.
+
+
+\section{Testing materials (hardware/software requirements)}
+\begin{itemize}
+  \item \textbf{Hardware:} postazione desktop o laptop standard (schermo orizzontale) per esecuzione in locale (localhost) o \textit{staging}.
+  \item \textbf{Software:} Java JDK, Spring Boot, Thymeleaf, DBMS MySQL di test + implementazioni dello \textit{Storage Layer}, browser aggiornato (Chrome/Firefox) con DevTools per ispezione HTTPS e simulazione \textit{offline}, repository GitHub con GitHub Actions.
+  \item \textbf{Documentazione e dati:} RAD, SDD, DPD, \textit{Test Plan}, TCS e \textit{dataset} iniziale di test.
+\end{itemize}
+
+\section{Test Cases}
+Di seguito sono elencati i \textbf{6 casi di test} previsti dal presente piano (un \textit{test frame} per ciascun caso d'uso principale del RAD), le cui specifiche operative di dettaglio sono riportate nel documento separato \textit{Test Case Specification} (TCS). La matrice di tracciabilità di progetto verrà aggiornata collegando ciascun requisito e caso d'uso al rispettivo TC-*.
+
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}YL{3.6cm}L{2.2cm}@{}}
+  \toprule
+  \hrow \hd{ID Test} & \hd{Descrizione sintetica}                                                                                                       & \hd{Requisiti}                 & \hd{Caso d'uso} \\
+  \midrule
+  \textbf{TC-ACC-01} & Registrazione nuovo profilo Guest con e-mail univoca e salvataggio utenza attiva.                                                & REQ-F-ACC-01                   & UC-ACC-01       \\
+  \addlinespace[0.3em]
+  \textbf{TC-ACC-02} & Login utente con credenziali valide, password offuscata, sessione HTTPS (GestoreSessione) e \textit{redirect} alla Home.         & REQ-F-ACC-02, REQ-NF-SEC-01/02 & UC-ACC-02       \\
+  \addlinespace[0.3em]
+  \textbf{TC-CON-01} & Pubblicazione post testuale o immagine (JPG/PNG) tramite ContenutiFacade e visibilità sul profilo.                               & REQ-F-CON-01, REQ-NF-USA-07    & UC-CON-01       \\
+  \addlinespace[0.3em]
+  \textbf{TC-REL-01} & Azione di \textit{segui}, aggiornamento liste follower/following e cambio pulsante in ``Segui già''.                             & REQ-F-REL-01                   & UC-REL-01       \\
+  \addlinespace[0.3em]
+  \textbf{TC-REL-02} & Azione di \textit{unfollow}, rimozione dai seguiti e ripristino pulsante in ``Segui''.                                           & REQ-F-REL-02                   & UC-REL-02       \\
+  \addlinespace[0.3em]
+  \textbf{TC-BEN-01} & Impostazione limite giornaliero valido (5 min -- 20 ore, passo 5 min), salvataggio, aggiornamento in GestoreSessione e conferma. & REQ-F-BEN-01                   & UC-BEN-01       \\
+  \bottomrule
+\end{tabularx}
+
+\section{Testing Schedule}
+\subsection{Personale e responsabilità}
+
+\begin{itemize}
+  \item \textbf{Test Lead / QA Coordinator (...):} coordina il piano di testing, verifica l'allineamento tra TP, TCS e matrice di tracciabilità, gestisce i \textit{Test Incident Report} e redige il \textit{Test Execution Report} e il \textit{Test Summary Report}.
+  \item \textbf{Test Designer \& Executor (Team):} progettazione del \textit{test frame} (uno per membro: MI per TC-ACC-01, AD per TC-ACC-02, DR per TC-CON-01, AC per TC-REL-01, TG per TC-REL-02, SDM per TC-BEN-01) ed esecuzione incrociata tra membri per ridurre i bias cognitivi.
+  \item \textbf{Supervisione:} PM Lucageneroso Cammarota (LC) e Giuseppe Sabetta (GS).
+\end{itemize}
+
+\subsection{Pianificazione in fasi}
+
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}YL{3.8cm}L{3.5cm}@{}}
+  \toprule
+  \hrow \hd{Fase}                 & \hd{Attività}                                                                    & \hd{Razionale}                                         & \hd{Deliverable}                                       \\
+  \midrule
+  \textbf{Fase 1} \newline [Date] & Stesura TP, definizione dei 6 \textit{test frame} nel TCS e setup ambiente/stub. & Fissare oracoli e ambiente prima dell'esecuzione.      & TP, bozza TCS, ambiente di test pronto.                \\
+  \addlinespace[0.3em]
+  \textbf{Fase 2} \newline [Date] & Esecuzione di TC-ACC-01 e TC-ACC-02 su HTTPS.                                    & Validare il nucleo \textit{Account} e GestoreSessione. & Esiti Account, eventuali \textit{Incident Report}.     \\
+  \addlinespace[0.3em]
+  \textbf{Fase 3} \newline [Date] & Esecuzione in parallelo di TC-CON-01, TC-REL-01/02 e TC-BEN-01.                  & Testare in parallelo i moduli dipendenti.              & Esiti dei 4 TC, eventuali \textit{Incident Report}.    \\
+  \addlinespace[0.3em]
+  \textbf{Fase 4} \newline [Date] & Regressione su CI, aggiornamento matrice di tracciabilità e reportistica.        & Confermare 100\% PASS e zero bug critici.              & Matrice aggiornata, \textit{Execution/Summary Report}. \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Rischi e piani di contingenza}
+
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}L{1.8cm}L{2.2cm}Y@{}}
+  \toprule
+  \hrow \hd{Rischio}                                                           & \hd{Impatto} & \hd{Probabilità} & \hd{Piano di contingenza}                                                                                                                                          \\
+  \midrule
+  Ritardo nello sviluppo di un sottosistema o dello \textit{Storage Layer}.    & Alto         & Media            & Procedere incrementalmente dal modulo \textit{Account} isolando i moduli non pronti tramite \textit{Stub/Mock} (es. StubPostImplementor, pattern \textit{Bridge}). \\
+  \addlinespace[0.3em]
+  Bug bloccante nel modulo di autenticazione (UC-ACC-02) o in GestoreSessione. & Alto         & Bassa            & Sospendere i test dipendenti, aprire \textit{Incident Report} prioritario e usare temporaneamente una sessione in locale.                                  \\
+  \bottomrule
+\end{tabularx}
+
+\end{document}
