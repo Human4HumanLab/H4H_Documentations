@@ -1,0 +1,451 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+
+% ---------- Colori e stile ----------
+\definecolor{h4hblue}{HTML}{1F3864}
+\definecolor{headgray}{HTML}{D9E2F3}
+
+\titleformat{\section}{\Large\bfseries\color{h4hblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{h4hblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist[itemize]{itemsep=0.3em,topsep=0.2em,parsep=0pt}
+
+% ---------- Intestazione / piè di pagina ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Human 4 Human --- System Design Document}
+\fancyfoot[R]{\small Pagina \thepage}
+
+% ---------- Tabelle ----------
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\hd}[1]{\textbf{#1}}
+\newcommand{\hrow}{\rowcolor{headgray}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ----- Necessari per ogni documento per GitHub Actions -----
+
+\newcommand{\projectname}{H4H}
+\newcommand{\docname}{SDD}
+\newcommand{\docversion}{1.2.0}
+
+% -----------------------------
+
+
+
+% -----------------------------
+
+\begin{document}
+
+% ---------- Frontespizio ----------
+\begin{center}
+  {\Huge\bfseries\color{h4hblue} SYSTEM DESIGN DOCUMENT}\\[0.8em]
+  {\LARGE\bfseries Human 4 Human}\\[0.5em]
+  {\large\itshape «Il tuo tempo non è gratis»}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/H4H_logo_noBG.png}
+    \label{fig:placeholder}
+\end{figure}
+
+\vspace{1em}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Valore} \\
+\midrule
+Team identifier & C11 \\
+Team name & Human4Human \\
+Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
+Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
+Versione del documento & 1.2.0 \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+Il seguente documento descrive l'architettura tecnica e le specifiche di progettazione del sistema software \projectname, definendo la scomposizione in sottosistemi, le interfacce e i modelli di interazione dinamica. Quest'ultimo costituisce il ponte tra l'analisi dei requisiti e la loro effettiva implementazione realizzativa.
+
+\subsection*{Controllo delle versioni}
+
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2cm}L{3.8cm}Y@{}}
+\toprule
+\hrow \hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione} \\
+\midrule
+17/11/2026 & 1.0.0 & AC, AD, SDM, MI, DR & Versione iniziale \\
+23/11/2026 & 1.1.0 & AC, AD, SDM, MI, DR & Allineamento suddivisione punti documento, modifica tabella Design Goals\\
+24/11/2026 & 1.2.0 & AC, AD, SDM, MI, DR & Riversionamento del documento con modifiche su diversi punti di esso.\\
+\bottomrule
+\end{tabularx}
+
+
+\newpage
+
+
+% ===========================
+% INDICE
+% ===========================
+%\frontmatter
+%\tableofcontents
+
+%\mainmatter
+
+% ===========================
+% CAPITOLI
+% ===========================
+
+\section{System Design Document -- Human 4 Human}
+
+Per la stesura di questo documento abbiamo utilizzato come fonte primaria il libro "OBJECT-ORIENTED SOFTWARE ENGINEERING" B. Bruegge, A. H. Dutoit. A quest'ultimo abbiamo affiancato le slide proiettate durante le lezioni del corso.
+
+\textbf{Bibliografia}:
+\begin{itemize}
+  \item B. Bruegge e A. H. Dutoit, \textit{Object-Oriented Software Engineering: Using UML, Patterns, and Java}, 3rd ed. Upper Saddle River, NJ: Prentice Hall, 2010, ISBN: 978-0-13-606125-0.
+\end{itemize}
+
+\section{Introduction}
+
+\subsection{Purpose of the System}
+L'obiettivo di \textit{Human 4 Human} è realizzare una piattaforma di comunicazione social etica, progettata per mitigare le dinamiche di uso compulsivo, l'assuefazione e gli stati ansiogeni tipici delle reti sociali tradizionali. Il sistema mira a restituire valore all'interazione tra utenti, coniugando un'elevata usabilità dell'interfaccia  con meccanismi trasparenti a tutela del benessere digitale. Particolare attenzione è inoltre rivolta alla protezione della privacy, garantendo un trattamento responsabile dei dati personali e offrendo agli utenti informazioni chiari e trasparenti su come i loro dati vengano trattati, conservati, eliminati e in strettissime necessità condivisi.
+\subsection{Design Goals}
+\begingroup
+\small
+\begin{longtable}{@{}L{1.0cm}L{1.1cm}L{2.6cm}L{2.3cm}L{4.9cm}L{2.4cm}@{}}
+		\toprule
+		\hrow \hd{Rank} & \hd{ID} & \hd{Design Goal} & \hd{Criteria} & \hd{Definition} & \hd{Source}  \\ %-- cambiato il nome "design goal" in "categoria" perchè sul libro è esplicitamente richiesto che un design goal rientri in uno dei 5 gruppi "In general, we can select design goals from a long list of highly desirable qualities. Tables 6-2 through 6-6 list a number of possible design criteria. These criteria are organized into five groups: performance, dependability, cost, maintenance, and end user criteria. Performance, dependability, and end user criteria are usually specified in the requirements or inferred from the application domain. Cost and maintenance criteria are dictated by the customer and the supplier." 
+		\midrule
+		\endfirsthead
+		\toprule
+		\hrow \hd{Rank} & \hd{ID} & \hd{Design Goal} & \hd{Criteria} & \hd{Definition} & \hd{Source}  \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		\bottomrule
+		\endlastfoot
+    1 & DG-1 & Rispetto dell'attenzione (design etico) & End User Criteria & Il sistema non compete per l'attenzione dell'utente: il feed è cronologico e finito. & REQ-NF-FUN-01, REQ-NF-USA-04,05,06 \\ %-- Feed cronologico e finito; nessun meccanismo di engagement (scroll infinito, notifiche push di richiamo)
+	2 & DG-2 & Rispetto per i dati dell'utente & Dependability & Si raccolgono solo i dati necessari evitando il più possibile il rilascio di questi ultimi a terzi, salvo stretta necessità, inoltre si informa l'utente, con trasparenza, riguardo il trattamento dei suoi dati. In aggiunta gli è permesso di cancellare i suoi dati in modo completo in qualsiasi momento. & REQ-NF-PRI-01,02,03 ; GDPR Artt. 5, 13, 12, 17, 32; DSA Art. 25 \\ %-- Cancellazione completa dei dati dell'utente su richiesta; nessun dato ceduto a terzi
+	3 & DG-3 & Sicurezza & Dependability & Il sistema garantisce la sicurezza dei dati sensibili di ogni utente, utilizzando protocolli di comunicazione sicuri e salvando le password come hash.& REQ-NF-SEC-01,02,03,04 \\ %-- Autenticazione sicura (HTTPS), password cifrate.
+    4 & DG-4 & Robustezza e integrità dei dati & Dependability & Il sistema accetta solo input validi (es. file JPG/PNG) e, in caso di errore o operazione interrotta, non perde né corrompe dati: le operazioni in sospeso vengono annullate e l'utente è informato.    & REQ-NF-USA-07 \\ %-- filtro sui formati file (JPG/PNG)
+    5 & DG-5 & Usabilità e Accessibilità & End User Criteria & Il sistema è utilizzabile senza istruzioni da persone con competenze digitali e abilità diverse, senza ostacoli all'annullamento. & REQ-NF-USA-01,02,03; DSA Art. 25 \\ %-- Conformità WCAG 2.2 AA; SUS >= 68 nei test con utenti; parità di passaggi per revoca/iscrizione
+	6 & DG-6 & Testabilità e Tracciabilità & Maintenance & Ogni funzionalità rilasciata è coperta da test di accettazione automatizzati e verificata prima dell'integrazione. Ogni requisito è collegato ad un test. & REQ-NF-SUP-01,02 \\ %-- Pipeline CI verde su ogni merge; tracciabilità 1:1 tra requisiti obbligatori e test
+    7 & DG-7 & Prestazioni & Performance & I tempi di risposta della piattaforma sono inferiori ai 2 secondi al 95° percentile, misurati in un ambiente e con un carico di test definiti. & REQ-NF-PER-01 \\
+\end{longtable}
+\endgroup
+
+\subsection{Trade Off}
+  \begin{longtable}{@{}L{2.5cm}L{6cm}L{7cm}@{}}
+    \toprule
+    \hrow \hd{Coppia in tensione} & \hd{Perché è un conflitto} & \hd{Decisione e motivazione} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \hrow \hd{Coppia in tensione} & \hd{Perché è un conflitto} & \hd{Decisione e motivazione} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    \bottomrule
+    \endlastfoot
+    DG-2 e DG-7 & Applicare controlli sulla privacy, permettere la cancellazione completa aggiunge operazioni di verifica e rallenta il sistema; d'altra parte, usare servizi esterni per velocizzare il caricamento comporterebbe cedere dati a terzi. & \textbf{Prevale DG-2.} Evitiamo servizi di terze parti per tutelare la riservatezza degli utenti. Manteniamo comunque i tempi di risposta entro la soglia prevista in DG-7 ottimizzando la gestione interna dei dati. \\
+    DG-3 e DG-7 & Cifrare le comunicazioni e proteggere le credenziali (hash delle password) aggiunge passaggi di elaborazione su ogni richiesta, aumentando inevitabilmente la latenza. & \textbf{Prevale DG-3.} La sicurezza dei dati ha la precedenza sulla velocità di risposta. Accettiamo il leggero rallentamento dovuto ai controlli di sicurezza, compensandolo con una gestione efficiente delle operazioni. \\
+    DG-1 e DG-5 & Rinunciare a meccanismi di suggerimento automatico e mantenere lo stesso numero di passaggi sia per attivare che per annullare un'azione rende l'interfaccia meno immediata rispetto a soluzioni basate su scorciatoie. & \textbf{Prevale DG-1.} Preferiamo un'interfaccia coerente e priva di meccanismi che spingano all'uso compulsivo, riducendo al minimo gli schermi necessari affinché il sistema resti comunque semplice e intuitivo per tutti. \\
+    DG-1 e DG-4 & In caso di errori di rete o operazioni interrotte, tentativi automatici di riconnessione o notifiche di avviso migliorerebbero la continuità del servizio, ma agirebbero come meccanismi di richiamo per l'utente. & \textbf{Prevale DG-1.} Non utilizziamo notifiche di richiamo né ripetizioni automatiche: è l'utente a decidere se riprovare. L'integrità dei dati viene comunque garantita, annullando le operazioni in sospeso. \\
+  \end{longtable}
+
+\subsection{Definitions, Acronyms, and Abbreviations}
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}Y@{}}
+  \toprule
+  \hrow \hd{Termine} & \hd{Definizione} \\
+  \midrule
+  \textbf{REQ} & \textit{Requirement} (Requisito). Specifica di una capacità, condizione o vincolo che il sistema deve soddisfare (nel documento compaiono ad esempio i prefissi \texttt{REQ-F-} per i requisiti funzionali e \texttt{REQ-NF-} per i requisiti non funzionali). \\
+  \textbf{NFR} & \textit{Non-Functional Requirement} (Requisito Non Funzionale). Vincolo o attributo di qualità del sistema (es.\ sicurezza, privacy, usabilità, prestazioni, affidabilità e manutenibilità) anziché uno specifico comportamento funzionale. \\
+  \textbf{CI} & \textit{Continuous Integration} (Integrazione Continua). Pratica di sviluppo in cui le modifiche al codice vengono integrate frequentemente in un repository condiviso con esecuzione automatizzata di build e test (richiamata ad esempio in DG-6). \\
+  \textbf{GDPR} & \textit{General Data Protection Regulation} (Regolamento Generale sulla Protezione dei Dati --- Regolamento UE 2016/679). Quadro normativo europeo sulla protezione dei dati personali e sulla privacy (richiamato in DG-2). \\
+  \textbf{DSA} & \textit{Digital Services Act} (Regolamento sui Servizi Digitali --- Regolamento UE 2022/2065). Regolamento europeo sulle piattaforme online, inclusi gli obblighi di trasparenza e il divieto di \textit{dark pattern} o interfacce ingannevoli (richiamato in DG-2 e DG-5). \\
+  \textbf{WCAG} & \textit{Web Content Accessibility Guidelines}. Linee guida del W3C per rendere i contenuti e le applicazioni web accessibili a persone con disabilità o abilità diverse (richiamate in DG-5). \\
+  \textbf{SUS} & \textit{System Usability Scale}. Metodo standardizzato basato su questionario per misurare l'usabilità percepita di un sistema o di un'interfaccia (richiamato in DG-5). \\
+  \bottomrule
+\end{tabularx}
+
+%\subsection{References}
+%I riferimenti possono essere posti all'inizio della section al posto della nota di lettura. Pertanto, si può optare per lasciare questa sottosezione secondo razionale e consistenza.
+
+%\subsection{Overview}
+
+%\section{Current software architecture}
+%Se esistente, inserire la current software architecture, altrimenti omettere temporaneamente la sezione e riprenderla ad un eventuale CR di modifica post-release.
+
+\section{Proposed software architecture}
+
+\subsection{Overview}
+L'architettura software proposta per \textit{Human 4 Human} adotta uno stile architetturale \textbf{Three-tier}, che organizza il sistema in tre livelli distinti al fine di separare l'interfaccia utente, la logica applicativa e la gestione della persistenza dei dati:
+
+\begin{itemize}
+    \item \textbf{Interface Layer:} raccoglie i componenti di presentazione e gli oggetti \textit{Boundary} accessibili agli utenti tramite browser (desktop, tablet e smartphone), garantendo usabilità e accessibilità (DG-5) ed evitando meccanismi di \textit{dark pattern} quali scorrimento infinito o riproduzione automatica (DG-1).
+    \item \textbf{Application Logic Layer:} incapsula gli oggetti \textit{Control} ed \textit{Entity} responsabili dell'elaborazione delle richieste, dell'applicazione delle regole di dominio, della validazione dei dati e dei controlli di sicurezza (DG-3). Le funzionalità del sistema sono ripartite nei seguenti sottosistemi applicativi:
+    \begin{itemize}
+        \item \textit{Account Management \textbf{REQ-F-ACC}:} gestisce registrazione, autenticazione, sessioni, recupero credenziali ed eliminazione definitiva e irreversibile del profilo e di tutti i dati associati (DG-2).
+        \item \textit{Content Management \textbf{REQ-F-CON}:} gestisce pubblicazione, modifica, eliminazione di post testuali e immagini (con verifica dei formati supportati JPG/PNG), salvataggio delle bozze e commenti.
+        \item \textit{Relationship and Feed Management \textbf{REQ-F-REL}:} gestisce le relazioni tra utenti (\textit{follow}, \textit{unfollow}, blocco), la ricerca dei profili e la composizione del feed in ordine strettamente cronologico e finito, limitato ai soli utenti seguiti.
+        \item \textit{Digital Wellbeing and Notification Management \textbf{REQ-F-BEN}:} gestisce l'impostazione del limite d'uso giornaliero, la generazione dell'avviso al suo superamento e il controllo del consenso esplicito per le notifiche push.
+        \item \textit{Administration \textbf{REQ-F-ADM}:} gestisce le operazioni riservate agli amministratori, tra cui la rimozione di contenuti e il ban di utenti non-admin.
+    \end{itemize}
+    \item \textbf{Storage Layer:} gestisce la memorizzazione, il recupero e la cancellazione permanente dei dati persistenti (profili, credenziali cifrate, post, bozze, relazioni e limiti d'uso) mediante un database interno, senza cessione di dati a servizi di terze parti (DG-2).
+\end{itemize}
+
+Il flusso delle informazioni segue un modello richiesta-risposta su canale cifrato \textbf{HTTPS} (DG-3): l'utente interagisce con l'\textit{Interface Layer}, che inoltra le richieste all'\textit{Application Logic Layer}; quest'ultimo valida l'operazione, applica le regole di dominio e interroga o aggiorna lo \textit{Storage Layer}, restituendo infine l'esito all'interfaccia. La scomposizione dettagliata dei sottosistemi e la mappatura hardware/software sono approfondite nelle sottosezioni seguenti. Tale scelta progettuale rispetta la suddetta architettura \textbf{Three-Tier} per garantire una forte coesione e un basso accoppiamento tra i moduli, permettendoci di manutenere e modificare diversi livelli in modo indipendente.
+
+\subsection{Subsystem decomposition}
+Descrizione dei sottosistemi e delle loro interazioni per comprendere modularità, problemi, relazioni, interfacce...
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/componentdiagram.jpeg}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/packagediagram.jpeg}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Hardware/software mapping}
+Descrizione della mappatura tra i componenti hardware e software del sistema.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/mappinghardwaresoftware.jpeg}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{Subsystem services}
+
+Questa sezione specifica i servizi esposti da ciascun sottosistema individuato nell'architettura \textbf{Three-tier} di \projectname. Ogni servizio rappresenta un insieme coerente di operazioni messe a disposizione degli altri sottosistemi (o dell'utente finale nel caso dell'\textit{Interface Layer}), definendone il contratto funzionale, i principali dati scambiati e la tracciabilità rispetto ai requisiti del RAD e ai \textit{Design Goals}. 
+\subsection{Interface Layer}
+Espone i servizi di presentazione e interazione verso l'utente finale tramite browser (oggetti \textit{Boundary}), fungendo da consumatore dei servizi applicativi dell'\textit{Application Logic Layer} su canale cifrato HTTPS.
+
+\begin{tabularx}{\textwidth}{@{}L{3.9cm}Y@{}}
+  \toprule
+  \hrow \hd{Servizio} & \hd{Descrizione e specifica} \\
+  \midrule
+  \textbf{Rendering accessibile e navigazione} & Presenta le viste della piattaforma (Home pubblica/personale, profili, moduli di registrazione/login, pubblicazione, impostazioni di benessere digitale e pannello amministrativo) nel rispetto dei criteri di usabilità e accessibilità WCAG 2.2 AA, escludendo \textit{dark pattern} quali scorrimento infinito, riproduzione automatica e \textit{streak}. \newline \textit{Input / Output:} richieste di navigazione utente / viste HTML/CSS responsive e stati visivi aggiornati. \newline \textit{Riferimenti:} \texttt{REQ-NF-USA-01,02,04,05,06}; DG-1, DG-5. \\
+  \textbf{Acquisizione input e feedback contestuale} & Gestisce i moduli di interazione (\textit{Boundary} quali form di registrazione, login, pubblicazione, ricerca e limite giornaliero), offuscando di default le password, garantendo parità di passaggi tra attivazione e annullamento delle azioni e mostrando messaggi di conferma o di errore senza notifiche di richiamo né tentativi automatici. \newline \textit{Input:} input dell'utente e risposte applicative 
+  \newline \textit{Output:} richieste HTTPS validate sintatticamente e feedback a schermo.
+  \newline \textit{Riferimenti:} \texttt{REQ-NF-USA-03}, \texttt{REQ-NF-SEC-01,02}, \texttt{REQ-NF-PRI-02}; DG-1, DG-3, DG-4, DG-5. \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Account Management (\texttt{REQ-F-ACC})}
+Gestisce il ciclo di vita dell'account utente, l'autenticazione, le sessioni, il recupero delle credenziali e la cancellazione definitiva dei dati personali.
+
+\begin{tabularx}{\textwidth}{@{}L{3.9cm}Y@{}}
+  \toprule
+  \hrow \hd{Servizio} & \hd{Descrizione e specifica} \\
+  \midrule
+  \textbf{Registrazione utente} & Valida formalmente i dati minimi richiesti (nome, cognome, nickname, e-mail, password conforme ai criteri di robustezza: almeno 8 caratteri, una maiuscola, un numero e un simbolo speciale), verifica l'univocità dell'indirizzo e-mail tramite lo \textit{Storage Layer}, calcola l'hash della password senza mai registrarla in chiaro nei log e crea il nuovo profilo. 
+  \newline \textit{Input:} nome, cognome, nickname, e-mail, password.
+  \newline \textit{Output:} ID utente autenticato (se tutto  è avvenuto con successo), esito  positivo creazione profilo oppure errore di formato o di e-mail già in uso. \newline \textit{Riferimenti:} \texttt{REQ-F-ACC-01}, \texttt{REQ-NF-PRI-01,02}, \texttt{REQ-NF-SEC-02,03,04}; DG-2, DG-3, DG-4. \\
+  \textbf{Autenticazione e gestione sessione} & Verifica la correttezza sintattica delle credenziali, confronta la password con l'hash memorizzato, controlla che l'account non risulti bannato da un amministratore e avvia una sessione autenticata (ordinaria oppure persistente se l'utente seleziona «Mantieni accesso»). Espone inoltre l'operazione di chiusura/invalidazione della sessione (\textit{logout}).
+  \newline \textit{Input:} e-mail, password, flag sessione persistente. 
+  \newline \textit{Output:} token di sessione autenticata oppure errore (credenziali errate, campi incompleti o account bannato). \newline \textit{Riferimenti:} \texttt{REQ-F-ACC-02,05}, \texttt{REQ-NF-SEC-02,04}; DG-3. \\
+  \textbf{Recupero e reset password} & Avvia la procedura di ripristino delle credenziali tramite l'indirizzo e-mail registrato, verifica la validità della richiesta e aggiorna la password previo controllo dei requisiti di robustezza. \newline \textit{Input:} e-mail registrata; successivamente token di reset e nuova password.
+  \newline \textit{Output:} conferma invio link e aggiornamento credenziali oppure errore di validazione. \newline \textit{Riferimenti:} \texttt{REQ-F-ACC-06}, \texttt{REQ-NF-SEC-02,03,04}; DG-3. \\
+  \textbf{Eliminazione definitiva del profilo} & Consente all'utente autenticato di revocare il proprio account con procedura chiara e simmetrica, invocando sullo \textit{Storage Layer} la cancellazione permanente, atomica e irreversibile del profilo e di tutti i dati e contenuti associati (credenziali, post, bozze, commenti, relazioni e impostazioni di benessere digitale), invalidando la sessione attiva. 
+  \newline \textit{Input:} ID utente autenticato e conferma esplicita. 
+  \newline \textit{Output:} conferma eliminazione irreversibile oppure annullamento con rollback in caso di errore. \newline \textit{Riferimenti:} \texttt{REQ-F-ACC-03,04}, \texttt{REQ-NF-USA-03}, \texttt{REQ-NF-PRI-03}; DG-2, DG-4, DG-5. \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Content Management (\texttt{REQ-F-CON})}
+Gestisce creazione, modifica, eliminazione di post e commenti, la validazione dei file multimediali e il salvataggio delle bozze.
+
+\begin{tabularx}{\textwidth}{@{}L{3.9cm}Y@{}}
+  \toprule
+  \hrow \hd{Servizio} & \hd{Descrizione e specifica} \\
+  \midrule
+  \textbf{Pubblicazione post} & Consente a un utente autenticato di pubblicare un post testuale e/o un'immagine. Prima del salvataggio verifica che eventuali file allegati appartengano esclusivamente ai formati supportati (JPG/PNG), bloccando e scartando i file non conformi. \newline \textit{Input:} ID utente autenticato, testo e/o immagine.
+  \newline \textit{Output:} ID del post pubblicato e conferma oppure errore di formato file non supportato. \newline \textit{Riferimenti:} \texttt{REQ-F-CON-01}, \texttt{REQ-NF-USA-07}; DG-4. \\
+  \textbf{Modifica post} & Permette all'autore di aggiornare il testo e/o l'immagine di un proprio post già pubblicato, previa verifica di titolarità (controllo autorizzazione) e rivalidazione di eventuali nuovi file allegati (JPG/PNG). 
+  \newline \textit{Input:} ID utente autenticato, ID post, contenuto aggiornato.
+  \newline \textit{Output:} post aggiornato oppure errore di autorizzazione o formato non valido. \newline \textit{Riferimenti:} \texttt{REQ-F-CON-02}, \texttt{REQ-NF-USA-07}, \texttt{REQ-NF-PRI-03}; DG-2, DG-4. \\
+  \textbf{Eliminazione post} & Consente all'autore di rimuovere definitivamente un proprio post (e i relativi commenti collegati) dallo \textit{Storage Layer}, verificando che il richiedente coincida con il proprietario del contenuto. \newline \textit{Input:} ID utente autenticato, ID post.
+  \newline \textit{Output:} conferma eliminazione oppure errore di autorizzazione/operazione fallita. \newline \textit{Riferimenti:} \texttt{REQ-F-CON-03}, \texttt{REQ-NF-PRI-03}; DG-2, DG-4. \\
+  \textbf{Gestione bozze} & Salva contenuti non ancora pubblicati come bozza privata associata all'utente (non visibile nel feed né nel profilo), consente di recuperare automaticamente la bozza all'apertura del modulo di pubblicazione e ne permette l'eliminazione o la promozione a post pubblicato. 
+  \newline \textit{Input:} ID utente autenticato, contenuto parziale (testo e/o immagine) 
+  \newline \textit{Output:} conferma salvataggio, bozza recuperata o conferma scarto. \newline \textit{Riferimenti:} \texttt{REQ-F-CON-04}, \texttt{REQ-NF-USA-07}; DG-4, DG-5. \\
+  \textbf{Gestione commenti} & Consente a un utente autenticato di aggiungere commenti ai post visibili ed eliminare i propri commenti, nel rispetto dei vincoli di blocco tra utenti. 
+  \newline \textit{Input:} ID utente, ID post, messaggio commento (oppure ID commento in caso di rimozione).
+  \newline \textit{Output:} commento salvato e ID commento o conferma rimozione. \newline \textit{Riferimenti:} \texttt{REQ-F-CON-05}, \texttt{REQ-NF-PRI-03}; DG-4. \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Relationship and Feed Management (\texttt{REQ-F-REL})}
+Gestisce la ricerca dei profili, le relazioni orientate tra utenti (\textit{follow}, \textit{unfollow}, blocco) e la composizione del feed cronologico e finito.
+
+\begin{tabularx}{\textwidth}{@{}L{3.9cm}Y@{}}
+  \toprule
+  \hrow \hd{Servizio} & \hd{Descrizione e specifica} \\
+  \midrule
+  \textbf{Ricerca e consultazione profili} & Restituisce in tempo reale l'elenco dei profili corrispondenti a un nome utente parziale o completo e fornisce i dati pubblici di un profilo (incluse liste \textit{follower} e \textit{following}), escludendo automaticamente gli account che hanno bloccato il richiedente o che risultano eliminati/bannati. 
+  \newline \textit{Input:} ID richiedente, nome utente.
+  \newline \textit{Output:} lista profili corrispondenti oppure messaggio a schermo di profilo non esistente. \newline \textit{Riferimenti:} \texttt{REQ-F-REL-01,04}, \texttt{REQ-NF-PER-01}; DG-2, DG-7. \\
+  \textbf{Creazione relazione (\textit{Follow})} & Registra una relazione orientata di seguito tra l'utente autenticato e un utente target, verificando preliminarmente l'esistenza del profilo target, l'assenza di una relazione già attiva e l'assenza di un blocco tra i due utenti, aggiornando le liste \textit{follower} e \textit{following}. 
+  \newline \textit{Input:} ID utente richiedente, ID utente target.
+  \newline \textit{Output:} conferma nuova relazione oppure errore (account eliminato, utente bloccato o errore di sistema). \newline \textit{Riferimenti:} \texttt{REQ-F-REL-01}, \texttt{REQ-F-REL-04}; DG-4. \\
+  \textbf{Rimozione relazione (\textit{Unfollow})} & Rimuove immediatamente una relazione di seguito esistente dallo \textit{Storage Layer} senza passaggi superflui, garantendo che i contenuti dell'utente target non compaiano più nel feed al caricamento successivo e annullando l'operazione senza corrompere lo stato in caso di errore. 
+  \newline \textit{Input:} ID utente richiedente, ID utente target.
+  \newline \textit{Output:} conferma rimozione oppure rollback e messaggio di errore. \newline \textit{Riferimenti:} \texttt{REQ-F-REL-02}, \texttt{REQ-NF-USA-03}; DG-4, DG-5. \\
+  \textbf{Gestione blocco utenti} & Consente di bloccare o sbloccare un altro utente. L'attivazione del blocco interrompe eventuali relazioni di seguito tra i due account, impedisce la visualizzazione reciproca di profili e contenuti ed esclude l'account bloccante dai risultati di ricerca del bloccato. 
+  \newline \textit{Input:} ID utente richiedente, ID utente target, azione (blocca/sblocca).
+  \newline \textit{Output:} conferma aggiornamento stato di blocco. \newline \textit{Riferimenti:} \texttt{REQ-F-REL-04}, \texttt{REQ-NF-PRI-03}; DG-2, DG-4. \\
+  \textbf{Composizione feed cronologico} & Costruisce e restituisce il feed dell'utente autenticato selezionando esclusivamente i post pubblicati dagli utenti attualmente seguiti, ordinati in modo strettamente cronologico e in blocchi finiti, escludendo qualsiasi contenuto di utenti non seguiti, raccomandazioni algoritmiche o scorrimento infinito. 
+  \newline \textit{Input:} ID utente autenticato.
+  \newline \textit{Output:} lista cronologica finita di post (con indicatore di fine feed). \newline \textit{Riferimenti:} \texttt{REQ-F-REL-03}, \texttt{REQ-NF-FUN-01}, \texttt{REQ-NF-USA-04}, \texttt{REQ-NF-PER-01}; DG-1, DG-7. \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Digital Wellbeing and Notification Management (\texttt{REQ-F-BEN})}
+Gestisce gli strumenti attivi di benessere digitale, il controllo del tempo di utilizzo giornaliero e il consenso esplicito per le notifiche push.
+
+\begin{tabularx}{\textwidth}{@{}L{3.9cm}Y@{}}
+  \toprule
+  \hrow \hd{Servizio} & \hd{Descrizione e specifica} \\
+  \midrule
+  \textbf{Gestione limite d'uso giornaliero} & Recupera il limite giornaliero attualmente configurato dall'utente e ne consente l'impostazione, la modifica o la rimozione completa nell'intervallo compreso tra 5 minuti e 20 ore. In caso di annullamento o errore di salvataggio preserva invariato il limite precedente. Il limite di default è nessun limite.
+  \newline \textit{Input:} ID utente autenticato, durata in minuti (o richiesta di rimozione) 
+  \newline \textit{Output:} conferma aggiornamento/rimozione oppure errore con mantenimento dello stato precedente. \newline \textit{Riferimenti:} \texttt{REQ-F-BEN-01}, \texttt{REQ-NF-USA-03}; DG-1, DG-4, DG-5. \\
+  \textbf{Monitoraggio utilizzo e avviso superamento} & Tiene traccia della durata di utilizzo giornaliero dell'utente autenticato, confronta il tempo trascorso con il limite configurato e genera una notifica di avviso 5 minuti prima del raggiungimento della soglia. Al superamento mostra una schermata che avvisa che il limite impostato è stato raggiunto, con un pulsante che permette all'utente di posticipare la ricomparsa della schermata di 10 minuti.  \newline \textit{Input:} ID utente autenticato, tempo di sessione accumulato. 
+  \newline \textit{Output:} stato utilizzo corrente ed eventuale schermata al superamento limite. \newline \textit{Riferimenti:} \texttt{REQ-F-BEN-02}, \texttt{REQ-NF-USA-06}; DG-1. \\
+  %\textbf{Gestione consenso e invio notifiche push} & Registra e consente di revocare con parità di passaggi il %consenso esplicito dell'utente alla ricezione di notifiche push. Ogni richiesta di invio notifica push viene %filtrata da questo servizio e bloccata in assenza di autorizzazione esplicita attiva. \newline \textit{Input / %Output:} ID utente, preferenza di consenso esplicito; oppure richiesta di notifica da recapitare / conferma stato %consenso ed esito invio (inviata o bloccata per mancato consenso). \newline \textit{Riferimenti:} \texttt{REQ-F-BEN-%03}, \texttt{REQ-NF-USA-03}, \texttt{REQ-NF-PRI-01,02}; DG-1, DG-2, DG-5. \\
+
+  %-- questa parte la lascio in decisione, vorrei lasciarla ma non so quanto senso abbia fare un sistema che filtri le notifiche e le blocchi in caso di mancata autorizzazione. In caso di mancanza di quest'ultima eviterei a prescindere di inviare le notifiche
+  \bottomrule
+\end{tabularx}
+
+\subsection{Administration (\texttt{REQ-F-ADM})}
+Espone i servizi riservati agli utenti con ruolo di amministratore per la moderazione dei contenuti e la gestione delle violazioni della piattaforma, protetti da verifica dei privilegi.
+
+\begin{tabularx}{\textwidth}{@{}L{3.9cm}Y@{}}
+  \toprule
+  \hrow \hd{Servizio} & \hd{Descrizione e specifica} \\
+  \midrule
+  \textbf{Gestione e verifica ruolo Admin} & Consente di attribuire e verificare il ruolo di «utente admin» su un profilo registrato, preservandone al contempo tutte le funzionalità ordinarie di utente autenticato e bloccando qualsiasi invocazione amministrativa priva di autorizzazione.
+  \newline \textit{Input:} ID utente richiedente, ID utente target.
+  \newline \textit{Output:} esito verifica privilegi o conferma assegnazione ruolo admin, oppure errore di accesso negato. \newline \textit{Riferimenti:} \texttt{REQ-F-ADM-01}, \texttt{REQ-NF-PRI-03}; DG-3. \\
+  \textbf{Rimozione contenuti di moderazione} & Permette a un amministratore autenticato di eliminare post (e relativi commenti) pubblicati da qualsiasi utente autenticato in caso di violazione di norme, regole o policy della piattaforma. 
+  \newline \textit{Input:} ID admin autenticato, ID contenuto da rimuovere.
+  \newline \textit{Output:} conferma eliminazione oppure errore di autorizzazione/contenuto inesistente. \newline \textit{Riferimenti:} \texttt{REQ-F-ADM-02}, \texttt{REQ-NF-PRI-03}; DG-3, DG-4. \\
+  \textbf{Ban di utenti non-admin} & Permette a un amministratore di bannare qualsiasi utente privo di ruolo admin, aggiornandone lo stato sullo \textit{Storage Layer}, invalidando eventuali sessioni attive e impedendo futuri accessi in fase di login. L'operazione è vietata se l'utente target è a sua volta un amministratore. 
+\newline \textit{Input:} ID admin autenticato, ID utente target.
+\newline \textit{Output:} conferma ban e revoca sessioni oppure errore (target admin o autorizzazione mancante). \newline \textit{Riferimenti:} \texttt{REQ-F-ADM-03}, \texttt{REQ-F-ACC-02}, \texttt{REQ-NF-PRI-03}; DG-3, DG-4. \\
+  \bottomrule
+\end{tabularx}
+
+\subsection{Storage Layer}
+Incapsula l'accesso al database interno di \projectname, fornendo servizi di persistenza, interrogazione e cancellazione transazionale esclusivamente ai sottosistemi dell'\textit{Application Logic Layer}, senza alcuna cessione di dati a terze parti.
+
+\begin{tabularx}{\textwidth}{@{}L{3.9cm}Y@{}}
+  \toprule
+  \hrow \hd{Servizio} & \hd{Descrizione e specifica} \\
+  \midrule
+  \textbf{Persistenza account, credenziali e sessioni} & Memorizza, recupera e aggiorna i profili utente, gli hash delle password, i ruoli (\textit{admin}/utente), lo stato di ban, i token di reset e le sessioni (ordinarie o persistenti), garantendo il vincolo di univocità sull'indirizzo e-mail e la riservatezza dei dati. 
+  \newline \textit{Input:} record utente/credenziali/sessione o chiavi di ricerca.
+  \newline \textit{Output:} record persistiti o esito operazione. \newline \textit{Riferimenti:} \texttt{REQ-F-ACC-01,02,05,06}, \texttt{REQ-F-ADM-01,03}, \texttt{REQ-NF-PRI-01,03}, \texttt{REQ-NF-SEC-04}; DG-2, DG-3. \\
+  \textbf{Persistenza contenuti, media e bozze} & Archivia, aggiorna, recupera ed elimina post testuali, immagini validate (JPG/PNG), bozze private e commenti, associandoli al rispettivo autore. 
+  \newline \textit{Input:} entità post/bozza/commento/media o identificativi. 
+  \newline \textit{Output:} oggetti recuperati o conferma scrittura/rimozione. \newline \textit{Riferimenti:} \texttt{REQ-F-CON-01..05}, \texttt{REQ-F-ADM-02}, \texttt{REQ-NF-USA-07}; DG-2, DG-4. \\
+  \textbf{Persistenza relazioni e interrogazione feed} & Gestisce la memorizzazione e la rimozione delle relazioni orientate di seguito e di blocco ed esegue query ottimizzate per la ricerca dei profili e per il recupero cronologico e paginato dei post dei soli utenti seguiti entro i tempi di risposta stabiliti. 
+  \newline \textit{Input:} coppie di ID utente, filtri di ricerca o parametri di paginazione.
+  \newline \textit{Output:} stato relazioni, elenco profili o insieme finito di post ordinati cronologicamente. \newline \textit{Riferimenti:} \texttt{REQ-F-REL-01..04}, \texttt{REQ-NF-FUN-01}, \texttt{REQ-NF-PER-01}; DG-1, DG-4, DG-7. \\
+  \textbf{Persistenza benessere digitale e consensi} & Memorizza, aggiorna e rimuove il limite d'uso giornaliero di ciascun utente, il conteggio del tempo di utilizzo giornaliero e lo stato del consenso esplicito alle notifiche push. 
+  \newline \textit{Input:} ID utente e parametri di limite/utilizzo/consenso.
+  \newline \textit{Output:} configurazione salvata o confermata. \newline \textit{Riferimenti:} \texttt{REQ-F-BEN-01,02,03}, \texttt{REQ-NF-PRI-01,03}; DG-1, DG-2, DG-4. \\
+  \textbf{Cancellazione permanente e integrità transazionale} & Garantisce l'esecuzione atomica delle operazioni di scrittura e della cancellazione irreversibile a cascata di tutti i dati di un profilo (credenziali, post, bozze, commenti, relazioni, blocchi, limiti d'uso e consensi), applicando automaticamente il \textit{rollback} in caso di errore o interruzione. 
+  \newline \textit{Input:} transazione di scrittura o richiesta di cancellazione completa per ID utente 
+  \newline \textit{Output:} commit confermato oppure rollback completo con segnalazione d'errore. \newline \textit{Riferimenti:} \texttt{REQ-F-ACC-03,04}, \texttt{REQ-NF-PRI-03}; DG-2, DG-4. \\
+  \bottomrule
+\end{tabularx}
+
+\section{Glossary}
+
+Il presente glossario definisce, in ordine di prima apparizione nel documento, i termini tecnici all'interno del presente \textit{System Design Document}.
+
+\begin{longtable}{@{}L{4.0cm}L{11.9cm}@{}}
+  \toprule
+  \hrow \hd{Termine} & \hd{Definizione} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \hrow \hd{Termine} & \hd{Definizione} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{Sottosistema} & Modulo software dotato di responsabilità ben definite e interfacce esplicite, risultante dalla scomposizione architetturale del sistema. \\
+  \textbf{Interfaccia} & Nel documento assume due accezioni correlate: (1)~\textit{interfaccia utente}, ossia i componenti grafici dell'\textit{Interface Layer} con cui interagisce l'utente via browser; (2)~\textit{interfaccia di sottosistema}, ossia l'insieme dei servizi esposti da un sottosistema verso gli altri moduli. \\
+  \textbf{Design Goal} & Attributo di qualità prioritario del sistema, derivato dai requisiti o dal dominio e classificato secondo i criteri di Bruegge e Dutoit, usato per guidare le decisioni architetturali. \\
+  \textbf{Feed} & Flusso di contenuti mostrato all'utente autenticato; in \projectname{} è composto esclusivamente dai post degli utenti seguiti, in ordine strettamente cronologico e in blocchi finiti. \\
+  \textbf{Hash} & Valore prodotto da una funzione crittografica unidirezionale applicata alla password prima del salvataggio nel database, in modo da verificarla al login senza mai memorizzarla in chiaro. \\
+  \textbf{Latenza} & Intervallo di tempo che intercorre tra l'invio di una richiesta al sistema e la ricezione della relativa risposta. \\
+  \textbf{Dark pattern} & Scelta di progettazione dell'interfaccia che induce l'utente a comportamenti non consapevoli o compulsivi (es.\ scorrimento infinito, riproduzione automatica, \textit{streak} o procedure di annullamento asimmetriche). \\
+  \textbf{Three-tier architecture} & Stile architetturale che suddivide il sistema in tre livelli distinti --- \textit{Interface Layer}, \textit{Application Logic Layer} e \textit{Storage Layer} --- per separare presentazione, logica applicativa e persistenza dei dati. \\
+  \textbf{Persistenza} & Capacità del sistema di conservare in modo durevole i dati nel database dello \textit{Storage Layer} oltre la durata della singola sessione o esecuzione. \\
+  \textbf{Boundary} & Oggetto dell'\textit{Interface Layer} che gestisce il confine tra utente e sistema (es.\ moduli di registrazione, login, pubblicazione, ricerca e limite giornaliero), acquisendo l'input e mostrando il feedback a schermo. \\
+  \textbf{Control} & Oggetto dell'\textit{Application Logic Layer} che coordina la logica applicativa di un'operazione, validando le richieste, applicando le regole di dominio e orchestrando \textit{Entity} e \textit{Storage Layer}. \\
+  \textbf{Entity} & Oggetto del dominio applicativo che rappresenta e incapsula i dati persistenti del sistema (es.\ profili utente, post, bozze, relazioni e limiti d'uso). \\
+  \textbf{Bozza} & Contenuto parziale salvato privatamente dall'autore nello \textit{Storage Layer} prima della pubblicazione; non è visibile nel feed né sul profilo fino alla pubblicazione effettiva. \\
+  \textbf{Notifiche push} & Messaggi recapitati al dispositivo dell'utente anche al di fuori dell'interazione attiva con la pagina; in \projectname{} sono consentite solo previo consenso esplicito dell'utente e mai come richiamo compulsivo. \\
+  \textbf{Ban} & Provvedimento amministrativo che sospende un utente non-admin, revocandone le sessioni attive e impedendogli futuri accessi alla piattaforma. \\
+  \textbf{Database} & Sistema organizzato per la memorizzazione, l'interrogazione, l'aggiornamento e la cancellazione permanente dei dati gestiti dallo \textit{Storage Layer}; in \projectname{} è interno e privo di cessione dati a terze parti. \\
+  \textbf{HTTPS} & \textit{Hypertext Transfer Protocol Secure}. Protocollo di comunicazione web su canale cifrato utilizzato per proteggere credenziali e dati scambiati tra \textit{Interface Layer} e \textit{Application Logic Layer}. \\
+  \textbf{Coesione} & Misura di quanto le responsabilità e le operazioni raggruppate all'interno dello stesso sottosistema siano strettamente correlate e orientate a un unico scopo. \\
+  \textbf{Accoppiamento} & Grado di dipendenza tra moduli o sottosistemi distinti. Un basso accoppiamento riduce l'impatto delle modifiche di un sottosistema sugli altri. \\
+  \textbf{Servizio} & Insieme coerente di operazioni con uno scopo comune che un sottosistema rende disponibile ad altri sottosistemi (o all'utente nel caso dell'\textit{Interface Layer}). \\
+  \textbf{Streak} & Meccanismo di fidelizzazione basato sul conteggio di giorni consecutivi di accesso alla piattaforma, vietato in \projectname{} per prevenire l'uso compulsivo. \\
+  \textbf{Responsive} & Proprietà delle viste HTML/CSS dell'\textit{Interface Layer} di adattare automaticamente impaginazione e usabilità a schermi di dimensioni diverse (desktop, tablet e smartphone). \\
+  \textbf{Log} & Registro cronologico degli eventi e degli errori generati dal sistema durante l'esecuzione, utilizzato per diagnostica e monitoraggio; non deve mai contenere password in chiaro. \\
+  \textbf{Flag} & Indicatore booleano (vero/falso) passato tra sottosistemi per segnalare l'attivazione di un'opzione, come la richiesta di mantenere attiva una sessione persistente al login. \\
+  \textbf{Sessione persistente} & Sessione autenticata attivata su scelta esplicita dell'utente («Mantieni accesso») che rimane valida anche dopo la chiusura del browser fino a scadenza, \textit{logout}, ban o eliminazione del profilo. \\
+  \textbf{Token di sessione} & Codice univoco generato dal sistema a seguito di un'autenticazione riuscita e gestito in modo trasparente dall'\textit{Interface Layer} per attestare l'identità dell'utente nelle richieste successive. \\
+  \textbf{Token di reset} & Codice univoco, casuale, temporaneo e monouso generato dal sistema e incorporato nel link inviato via e-mail per autorizzare la reimpostazione della password. \\
+  \textbf{Rollback} & Annullamento automatico di una transazione in caso di errore o interruzione, che ripristina lo stato coerente precedente del database evitando perdite o corruzione dei dati. \\
+  \textbf{Record} & Singola unità di dati strutturata memorizzata nel database (es.\ i dati di un account, di una sessione o di una relazione). \\
+  \textbf{Query} & Interrogazione strutturata inviata al database dallo \textit{Storage Layer} per ricercare, filtrare, ordinare o aggiornare specifici insiemi di dati. \\
+  \textbf{Paginazione} & Suddivisione dei risultati di una query (come i post del feed) in blocchi finiti e discreti, evitando lo scorrimento infinito e contenendo i tempi di risposta. \\
+  \textbf{Esecuzione atomica} & Modalità di esecuzione di un'operazione complessa per cui essa viene completata interamente oppure annullata del tutto, senza mai lasciare i dati in uno stato parziale o inconsistente. \\
+  \textbf{Transazione} & Sequenza di operazioni di lettura o scrittura sul database gestita come unità indivisibile, conclusa con un \textit{commit} in caso di successo o con un \textit{rollback} in caso di errore. \\
+  \textbf{Commit} & Conferma definitiva di una transazione sullo \textit{Storage Layer}, che rende permanenti tutte le modifiche eseguite al suo interno. \\
+\end{longtable}
+\end{document}
+\end{document}
