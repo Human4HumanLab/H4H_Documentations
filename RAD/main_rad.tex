@@ -20,8 +20,11 @@
 \usepackage{textcomp}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{graphicx}
+\usepackage{caption}
 \usepackage[hidelinks]{hyperref}
+
+\graphicspath{{images/}}
+
 \definecolor{headerblue}{RGB}{218, 227, 243}
 
 \setlength{\LTpre}{0pt}
@@ -57,8 +60,8 @@
 % ----- Necessari per ogni documento per GitHub Actions -----
 
 \newcommand{\projectname}{H4H}
-\newcommand{\docname}{main\_rad}
-\newcommand{\docversion}{1.2.1}
+\newcommand{\docname}{RAD}
+\newcommand{\docversion}{1.4.0}
 
 % -----------------------------
 
@@ -71,9 +74,9 @@
 		{\large\itshape «Il tuo tempo non è gratis»}
 	\end{center}
 	
-	\begin{figure} 
+	\begin{figure}[H] 
 		\centering
-		\label{fig:placeholder}
+		\includegraphics[width=\textwidth]{H4H_logo_noBG.png}
 	\end{figure}
 	
 	\vspace{1em}
@@ -86,7 +89,7 @@
 		Team name & Human4Human \\
 		Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
 		Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
-		Versione del documento & 1.2.1 \\
+		Versione del documento & 1.4.0 \\
 		\bottomrule
 	\end{tabularx}
 	
@@ -102,6 +105,10 @@
 		23/10/2026 & 1.1.0 & AC, AD, SDM, TG, MI, DR & Inizio del paragrafo system model e aggiunta degli scenari.\\
 		29/10/2026 & 1.2.0 & AC, AD, SDM, TG, MI, DR & Inserimento completo di BCE, use-cases e scenari.\\
 		03/11/2026 & 1.2.1 & AC, AD, SDM, TG, MI, DR & Revisione RAD post-sprint.\\
+		13/11/2026 & 1.3.0 & AC, AD, SDM, TG, MI, DR & Conclusione del RAD. \\
+	    23/11/2026 & 1.3.1 & AC, AD, SDM, TG, MI, DR & Revisione parziale del RAD con aggiunta di dettagli(requisiti, sezioni, diagrammi e sistemazione di refusi) \\
+		27/11/2026 & 1.4.0 & AC, AD, SDM, TG, MI, DR & Revisione, aggiornamento e sistemazione di ambiguità del RAD. \\
+
 		\bottomrule \\
 	\end{tabularx}
 	
@@ -141,6 +148,7 @@
 		\item Pubblicazione, modifica ed eliminazione di post testuali o immagini (REQ-F-CON).
 		\item Gestione delle relazioni tra utenti (seguire e smettere di seguire) (REQ-F-REL).
 		\item Impostazione del limite d'uso giornaliero con notifiche di avviso (REQ-F-BEN).
+		\item Gestione dei profili e dei contenuti in caso di violazioni di norme, regole o policy della piattaforma (REQ-F-ADM).
 	\end{itemize}
 	
 	\paragraph{Out-Scope}
@@ -192,18 +200,10 @@
 		\item GDPR = Regolamento Generale sulla Protezione dei Dati
 		\item WCAG = Web Content Accessibility Guidelines
 		\item SUS = System Usability Scale
+		\item SC = State Chart 
 		\item CI/CD = Continuous Integration / Continuous Delivery o Deployment
 		\item QA = Quality Assurance
 		\item RACI = Responsible , Accountable , Consulted , Informed
-		\item ACC = Requisiti riguardanti account 
-		\item CON = Requisiti riguardanti i contenuti
-		\item REL = Requisiti riguardanti le relazioni 
-		\item BEN = Requisiti riguardanti il benessere digitale
-		\item FUN = Requisiti nf riguardanti le funzionalità
-        \item USA = Requisiti nf riguardanti l'usabilità 
-		\item PER = Requisiti nf riguardanti le performance
-		\item PRI = Requisiti nf riguardanti la privacy 
-		\item SUP = Requisiti nf riguardanti la supportabilità
 	\end{itemize}
 	
 	\subsection{References}
@@ -223,8 +223,18 @@
 
 		\subsubsection*{\textbf{Standard Tecnici e Riferimenti Normativi}}
 		\begin{itemize}
-		\item bla
-		\end{itemize}
+		\item \textbf{Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio}, del 27 aprile 2016, relativo alla protezione delle persone fisiche con riguardo al trattamento dei dati personali, nonché alla libera circolazione di tali dati e che abroga la direttiva 95/46/CE (Regolamento generale sulla protezione dei dati). 
+		Gazzetta Ufficiale dell'Unione Europea (GUUE), L 119 del 4 maggio 2016, pagg. 1–88. 
+		\\URL di riferimento ufficiale: https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=it.
+		\item \textbf{ISO/IEC/IEEE 29148:2018}. Systems and software engineering — Life cycle processes — Requirements engineering. 
+		Standard sviluppato congiuntamente da ISO, IEC e IEEE Computer Society per standardizzare i processi di ingegneria dei requisiti e la redazione della documentazione di specifica durante l'intero ciclo di vita del software.
+		IEEE Standards Association, Piscataway, NJ, USA, 2018, pagg. 1–104. 
+		\\URL di riferimento ufficiale: https://sebokwiki.org/wiki/ISO/IEC/IEEE\_29148
+		\item \textbf{Modello FURPS+ (R. B. Grady, 1992)}. \textit{Practical Software Metrics for Project Management and Process Improvement}. 
+Modello di classificazione dei requisiti di qualità del software originariamente formulato da Robert B. Grady presso Hewlett-Packard ed esteso nella metodologia Rational Unified Process (RUP) per categorizzare i requisiti funzionali e non funzionali nelle aree Functionality, Usability, Reliability, Performance, Supportability e nei relativi vincoli progettuali, implementativi, di interfaccia e fisici (+).
+
+
+	\end{itemize}
 	
 	
 	\section{Current system}
@@ -250,41 +260,73 @@
 	\subsection{X}
 	\begin{itemize}
 		\item Conosciuta in passato come Twitter, è una piattaforma di micro-blogging e notizie in tempo reale che ruota su feed algoritmico e sulla sezione dei trend dinamici.
-		\item Il motere di ranking privilegia sistematicamente post a elevata reattività (risposte, citazioni, polemiche), integrando la gesture tattile del pull-to-refresh con ritorno a molla per l'aggiornamento costante dei flussi informativi.
-		\item L'algoritmo premia e diffonde contenuti controversi e polarizzanti. La percezione di una minaccia o di una violazione morale innesca una scarica neurobiolagica reattiva che spinge l'utente all'interazione immediata, alimentando un loop di ricompensa basato sulla contesa sociale.
+		\item Il sistema di ranking privilegia sistematicamente post a elevata reattività (risposte, citazioni, polemiche), integrando la gesture tattile del pull-to-refresh con ritorno a molla per l'aggiornamento costante dei flussi informativi.
+		\item L'algoritmo premia e diffonde contenuti controversi e polarizzanti. La percezione di una minaccia o di una violazione morale innesca una scarica neurobiologica reattiva che spinge l'utente all'interazione immediata, alimentando un loop di ricompensa basato sulla contesa sociale.
 		\item L'esposizione continua a flussi caotici di opinioni conflittuali e notizie allarmanti genera un ambiente che si sostiene unicamente sui contenuti negativi che spinge gli utenti all'aumento dell'ipervigilanza e al logorio emotivo.
 	\end{itemize}
 	
-	\newpage
+
 	\section{Proposed System}
 	
 	\subsection{Overview}
-	Human 4 Human è una piattaforma social, pensata per lasciare all'utente il controllo di ciò che vede e del tempo che vi dedica. Il sistema permette di registrarsi e gestire il proprio profilo, anche chiedendo l'eliminazione dell'account e dei dati associati; di pubblicare, modificare ed eliminare post testuali e immagini; e di seguire altri utenti, i cui contenuti compaiono in un feed in ordine cronologico, privo di raccomandazioni basate sull'engagement. A questo si aggiungono strumenti di benessere digitale, come notifiche push attive solo previo consenso esplicito. Restano fuori dal sistema gli algoritmi di raccomandazione, la pubblicità personalizzata e la cessione dei dati a terzi.
+	Human 4 Human è una piattaforma social, pensata per lasciare all'utente il controllo di ciò che vede e del tempo che vi dedica. Il sistema permette di registrarsi e gestire il proprio profilo, anche chiedendo l'eliminazione dell'account e dei dati associati; di pubblicare, modificare ed eliminare post testuali e immagini; e di seguire altri utenti, i cui contenuti compaiono in un ordine privo di raccomandazioni basate sull'engagement. A questo si aggiungono strumenti di benessere digitale, come notifiche push attive solo previo consenso esplicito. Restano fuori dal sistema gli algoritmi di raccomandazione, la pubblicità personalizzata e la cessione dei dati a terzi.
 	
-	
+	\newpage
 	\subsection{Functional Requirements}
 	Elenco dei requisiti funzionali, espressi secondo lo standard ISO/IEC/IEEE 29148:2018
+
+	\noindent I verbi modali seguono la convenzione RFC~2119:
+	\begin{itemize}
+	\item \textbf{deve} indica un requisito obbligatorio (priorità Alta);
+	\item \textbf{dovrebbe} indica un requisito raccomandato (priorità Media);
+	\item \textbf{può} indica un requisito opzionale (priorità Bassa);
+	\item \textbf{non deve} indica un divieto (priorità Alta).
+	\end{itemize}
+% -- INIZIO REQUISITI FUNZIONALI
+% -- INIZIO REQUISITI FUNZIONALI
+% -- INIZIO REQUISITI FUNZIONALI
+% -- INIZIO REQUISITI FUNZIONALI
+% -- INIZIO REQUISITI FUNZIONALI
+
+
 
 	\begin{tabularx}{\textwidth}{@{}L{3.4cm}YL{2.4cm}@{}}
 		\toprule
 		\hrow \hd{ID} & \hd{Requisito Funzionale} & \hd{Priorità} \\
 		\midrule
 		REQ-F-ACC-01 & Il sistema \textbf{deve} consentire la registrazione di un nuovo profilo tramite l'utilizzo di credenziali univoche. & Alta \\
-		REQ-F-ACC-02 & Il sistema \textbf{deve} consentire l'autenticazione di un profilo già registrato tramite il confronto delle credenziali a esso associate con quelle inserite. & Alta \\
-		REQ-F-ACC-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione del profilo (GDPR, Artt. 7, 12).	& Alta\\
-		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{deve} cancellare in modo permanente tutti i dati e i contenuti  a esso associati (GDPR, Art. 17). & Alta \\
-		REQ-F-CON-01 & Il sistema \textbf{deve} consentire all'utente di pubblicare post testuali o immagini. & Alta\\
-		REQ-F-CON-02 & Il sistema \textbf{deve} consentire all'utente la modifica di post testuali o immagini già pubblicati (GDPR, Artt. 4(1), 16.) & Alta\\ % -- modif
+	    REQ-F-ACC-02 & Il sistema \textbf{deve} consentire l'autenticazione di un profilo già registrato tramite il confronto delle credenziali inserite. & Alta \\
+		REQ-F-ACC-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione del profilo (GDPR, Artt. 7, 12). & Alta\\
+		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{deve} cancellare in modo permanente tutti i dati e i contenuti a esso associati (GDPR, Art. 17). & Alta \\
+		REQ-F-ACC-05 & Il sistema \textbf{può} consentire all'utente di mantenere la sessione attiva. & Bassa \\
+		REQ-F-ACC-06 & Il sistema \textbf{dovrebbe} consentire all'utente di avviare il ripristino della password via e-mail. & Media \\
+        REQ-F-ADM-01 & Il sistema \textbf{deve} poter definire un utente "utente admin". & Alta\\
+        REQ-F-ADM-02 & Il sistema \textbf{deve} permettere all'admin di eliminare i post degli utenti autenticati. & Alta\\
+        REQ-F-ADM-03 & Il sistema \textbf{deve} permettere ad un admin di bannare qualunque utente non-admin. & Alta\\
+		REQ-F-CON-01 & Il sistema \textbf{deve} consentire all'utente di pubblicare post contenenti testo e/o immagini. & Alta\\
+		REQ-F-CON-02 & Il sistema \textbf{deve} consentire all'utente la modifica di post testuali o immagini già pubblicati (GDPR, Artt. 4(1), 16). & Alta\\
 		REQ-F-CON-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione dei post testuali o delle immagini già pubblicati (GDPR, Art. 17). & Alta\\
-		REQ-F-REL-01 & Il sistema \textbf{deve} consentire all'utente di seguire altri utenti. &Alta\\
+        REQ-F-CON-04 & Il sistema \textbf{dovrebbe} salvare i contenuti non pubblicati come bozza. & Media\\
+		REQ-F-CON-05 & Il sistema \textbf{dovrebbe} consentire all'utente di lasciare commenti ai post. & Media \\
+		REQ-F-REL-01 & Il sistema \textbf{deve} consentire all'utente di seguire altri utenti. & Alta\\
 		REQ-F-REL-02 & Il sistema \textbf{deve} consentire all'utente di smettere di seguire altri utenti. &Alta\\	
 		REQ-F-REL-03 & Il sistema \textbf{deve} consentire all'utente di visualizzare nel proprio feed i contenuti degli utenti seguiti. & Alta\\
+		REQ-F-REL-04 & Il sistema \textbf{dovrebbe} consentire all'utente di bloccare gli altri utenti. & Media \\
 		REQ-F-BEN-01 & Il sistema \textbf{deve} consentire all'utente di impostare un limite massimo per l'uso giornaliero. & Alta\\
 		REQ-F-BEN-02 & Al superamento del limite massimo impostato, il sistema \textbf{deve} avvisare l'utente con una notifica. & Alta\\
 		REQ-F-BEN-03 & Solo sotto esplicita autorizzazione dell'utente il sistema \textbf{deve} consentire l'invio di notifiche push (GDPR, Artt. 4(11), 7). & Alta\\
 		\bottomrule
 	\end{tabularx}
 	
+
+
+% -- INIZIO REQUISITI NON FUNZIONALI
+% -- INIZIO REQUISITI NON FUNZIONALI
+% -- INIZIO REQUISITI NON FUNZIONALI
+% -- INIZIO REQUISITI NON FUNZIONALI
+% -- INIZIO REQUISITI NON FUNZIONALI
+
+
 	\newpage 
 	\subsection{NonFunctional Requirements}
 	I requisiti non funzionali sono stati suddivisi secondo lo standard FURPS+:
@@ -295,93 +337,106 @@
 		\toprule
 		\hrow \hd{ID} & \hd{Requisito Non Funzionale} & \hd{Priorità} \\
 		\midrule
-		REQ-NF-FUN-01 & Il feed \textbf{deve} mostrare solo contenuti di utenti seguiti; nei test di accettazione previsti non \textbf{deve} comparire alcun contenuto di utenti non seguiti. & Alta \\
+		REQ-NF-FUN-01 & Il feed \textbf{deve} mostrare solo contenuti di utenti seguiti; nei test di accettazione previsti \textbf{non deve} comparire alcun contenuto di utenti non seguiti. & Alta \\
 		REQ-NF-USA-01 & Il sistema \textbf{deve} garantire un'esperienza d'uso tale da conseguire un punteggio SUS $\ge 68$ su un campione di almeno 10 partecipanti rappresentativi degli utenti finali. & Alta \\
 		REQ-NF-USA-02 & L'interfaccia utente \textbf{deve} rispettare i criteri di accessibilità conformi allo standard \textbf{WCAG 2.2 Livello AA}. & Alta \\
-		REQ-NF-USA-03 & Le azioni di annullamento \textbf{devono} richiedere un numero di passaggi non superiore a quello delle azioni corrispondenti di accettazione o iscrizione (DSA, Art. 25). & Media \\
-		REQ-NF-USA-04 & Il sistema \textbf{non deve} utilizzare pattern che portano al consumo incontrollato di contenuti come lo scorrimento infinito. & Media \\ 
-		REQ-NF-USA-05 & Il sistema \textbf{non deve} utilizzare la riproduzione automatica dei contenuti. & Media \\
-        REQ-NF-USA-06 & Il sistema \textbf{non deve} incentivare attivamente serie di giorni consecutivi (\textit{streak}). & Media \\
-		REQ-NF-PER-01 & Il sistema \textbf{deve} assicurare un tempo di risposta e caricamento inferiore a 2 secondi al 95° percentile, misurato in un ambiente e con un carico di test definiti. & Media \\ 
-		REQ-NF-PRI-01 & Il sistema \textbf{deve} trattare solo i dati personali necessari al proprio funzionamento (GDPR, Art.5(1)(c)). & Media \\
-        REQ-NF-PRI-02 & Il sistema \textbf{deve} garantire la trasparenza del trattamento dei dati personali in sede di inserimento da parte dell'utente (GDPR, Art.~13). & Media \\
-        REQ-NF-PRI-03 & Il sistema \textbf{deve} garantire la riservatezza dei dati personali, in modo che nessun dato risulti accessibile a soggetti non autorizzati (GDPR, Art.~32). & Media \\
-		REQ-NF-SUP-01 & Tutti i requisiti obbligatori \textbf{devono} essere collegati a test di accettazione & Alta \\
+		REQ-NF-USA-03 & Le azioni di annullamento \textbf{dovrebbero} richiedere un numero di passaggi non superiore a quello delle azioni corrispondenti di accettazione o iscrizione (DSA, Art. 25). & Media \\
+		REQ-NF-USA-04 & Il sistema \textbf{non deve} utilizzare pattern che portano al consumo incontrollato di contenuti come lo scorrimento infinito. & Alta \\ 
+		REQ-NF-USA-05 & Il sistema \textbf{non deve} utilizzare la riproduzione automatica dei contenuti. & Alta \\
+        REQ-NF-USA-06 & Il sistema \textbf{non deve} incentivare attivamente serie di giorni consecutivi (\textit{streak}). & Alta \\
+        REQ-NF-USA-07 & Il sistema \textbf{dovrebbe} bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG). & Media \\
+		REQ-NF-PER-01 & Il sistema \textbf{dovrebbe} assicurare un tempo di risposta e caricamento inferiore a 2 secondi al 95° percentile, misurato in un ambiente e con un carico di test definiti. & Media \\ 
+		REQ-NF-PRI-01 & Il sistema \textbf{dovrebbe} trattare solo i dati personali necessari al proprio funzionamento (GDPR, Art.5(1)(c)). & Media \\
+        REQ-NF-PRI-02 & Il sistema \textbf{dovrebbe} garantire la trasparenza del trattamento dei dati personali in sede di inserimento da parte dell'utente (GDPR, Art.~13(1)-(2)). & Media \\
+        REQ-NF-PRI-03 & Il sistema \textbf{dovrebbe} garantire la riservatezza dei dati personali, in modo che nessun dato risulti accessibile a soggetti non autorizzati (GDPR, Art.~32(1)(a)-(b)). & Media \\
+		REQ-NF-SUP-01 & Tutti i requisiti con priorità alta \textbf{devono} essere collegati a test di accettazione. & Alta \\
 		REQ-NF-SUP-02 & La pipeline CI \textbf{deve} risultare verde su tutti i merge accettati. & Alta \\
-		REQ-NF-CON-01 &  Il sistema \textbf{deve} bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG). & Media \\  %-- IN RIFERIMENTO A [SR-CON-01] 
+		REQ-NF-SEC-01 & L'interfaccia utente \textbf{dovrebbe} offuscare la password di default. & Media \\
+		REQ-NF-SEC-02 & La trasmissione delle credenziali \textbf{deve} avvenire tramite canale cifrato (HTTPS). & Alta \\
+		REQ-NF-SEC-03 & La password \textbf{deve} rispettare i seguenti criteri di sicurezza: lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. & Alta \\
+		REQ-NF-SEC-04 & La password \textbf{non deve} mai comparire in chiaro nei log di sistema. & Alta \\
 		\bottomrule
 	\end{tabularx}
-	
+
+% -- INIZIO SYSTEM MODELS
+% -- INIZIO SYSTEM MODELS
+% -- INIZIO SYSTEM MODELS
+% -- INIZIO SYSTEM MODELS
+% -- INIZIO SYSTEM MODELS
+
 	\newpage
 	\section{System Models}	
 	
+%-- INIZIO SCENARI
+%-- INIZIO SCENARI
+%-- INIZIO SCENARI
+%-- INIZIO SCENARI
+%-- INIZIO SCENARI
+
 	\subsection{Scenarios}
 	\subsubsection{SC-ACC-01.1: Indirizzo e-mail già presente}
 	Luca, 34 anni, geometra, in pausa pranzo decide di iscriversi alla piattaforma dal tablet dello studio. Dalla
 	pagina principale seleziona il pulsante «Registrati» e il Sistema gli mostra il modulo di registrazione. Luca
 	inserisce nome e cognome, digita la propria e-mail e una password che rispetta i requisiti richiesti, poi preme
-	«Conferma registrazione». Il Sistema verifica la correttezza formale dei dati e interroga il Database per accertare l’univocità dell’indirizzo e-mail, rilevando che è già associato a un profilo registrato. Il Sistema interrompe
+	«Crea Account». Il Sistema verifica la correttezza formale dei dati e interroga il Database per accertare l’univocità dell’indirizzo e-mail, rilevando che è già associato a un profilo registrato. Il Sistema interrompe
 	quindi il salvataggio, evidenzia il campo e-mail e mostra il messaggio «Credenziali già in uso». Luca si accorge
 	di aver già creato un profilo in passato, decide di non proseguire e preme il pulsante «Annulla». Il Sistema
 	scarta i dati inseriti e lo riporta alla pagina principale.
-
 	\subsubsection{SC-ACC-01.2: Dati non conformi con correzione}
 	Giulia, 41 anni, infermiera, a fine turno vuole creare il proprio profilo e apre la pagina principale dallo smartphone. Seleziona l’opzione «Registrati», compila il modulo con nome, cognome ed e-mail e sceglie come
-	password «giulia2024», poi preme «Conferma registrazione». Il Sistema esegue la validazione formale e rileva
+	password «giulia2024», poi preme «Crea Account». Il Sistema esegue la validazione formale e rileva
 	che la password non rispetta i criteri minimi di robustezza, perché priva di lettera maiuscola e di simbolo speciale. Il Sistema evidenzia il campo password con un messaggio contestuale, mantiene gli altri dati già inseriti
-	e le chiede di correggere l’errore. Giulia modifica la password in «Giulia!2024» e preme di nuovo «Conferma
-	registrazione». Il Sistema ripete la validazione, che questa volta ha esito positivo, verifica l’univocità dell’e-mail
+	e le chiede di correggere l’errore. Giulia modifica la password in «Giulia!2024» e preme di nuovo «Crea Account». Il Sistema ripete la validazione, che questa volta ha esito positivo, verifica l’univocità dell’e-mail
 	e memorizza il nuovo profilo. Infine mostra a Giulia il messaggio di avvenuta registrazione.
+
 	\subsubsection{SC-ACC-02.1: Login con esito positivo}
-	Marta, 22 anni, studentessa di Economia, rientra a casa in tarda serata e desidera controllare la piattaforma
+	Marta, 22 anni, studentessa di Economia, registrata a H4H, rientra a casa in tarda serata e desidera controllare la piattaforma
 	dal suo computer portatile. Apre la schermata di accesso e inserisce le proprie credenziali all’interno dei
 	campi appositi, digitando la propria e-mail e la password. Subito dopo, seleziona il pulsante "Accedi". Il
-	Sistema esegue un controllo preliminare sulla sintassi dei campi obbligatori e interroga il Database per validare
-	i dati inseriti. Con esito positivo, il Sistema autentica univocamente l’utente, avvia la sessione e la reindirizza
+	Sistema esegue un controllo preliminare sulla sintassi dei campi obbligatori e verifica la correttezza dei dati inseriti. Con esito positivo, il Sistema autentica univocamente l’utente, avvia la sessione e la reindirizza
 	automaticamente alla pagina Home, permettendole di visualizzare i contenuti della piattaforma
-	\subsubsection{SC-ACC-02.1: Login con esito negativo per credenziali errate}
-	Achille, 25 anni, neolaureato, prova ad accedere alla piattaforma dal proprio smartphone per verificare una
+	\subsubsection{SC-ACC-02.2: Login con esito negativo per credenziali errate}
+	Achille, 25 anni, neolaureato, registrato a H4H, prova ad accedere alla piattaforma dal proprio smartphone per verificare una
 	comunicazione importante. Frettolosamente, digita la sua e-mail ma commette un errore di battitura nella
-	password all’interno della schermata di accesso, dopodiché seleziona il pulsante "Accedi". Il Sistema verifica
-	i dati confrontandoli con il Database, rileva l’incongruenza tra le credenziali inserite e quelle registrate, blocca
+	password all’interno della schermata di accesso, dopodiché seleziona il pulsante "Accedi". Il Sistema verifica i dati confrontandoli con quelli registrati nell'account, rileva l’incongruenza tra le credenziali inserite e quelle registrate, blocca
 	la creazione della sessione e mostra un messaggio d’errore a schermo. Achille resta così sulla pagina di login
 	in attesa di correggere i dati inseriti o avviare la procedura di recupero.
+
 	\newpage
+
 	\subsubsection{SC-CON-01.1: Pubblicazione immagine con didascalia}
 	Alberto, 24 anni, studente, decide di pubblicare una foto del paesaggio visto dalla finestra della sua
-	stanza. Dalla pagina principale seleziona il pulsante «Pubblica» e il Sistema lo reindirizza alla pagina
+	stanza. Dalla pagina principale seleziona il pulsante «Pubblica» e viene reindirizzato al form
 	di pubblicazione. Alberto inserisce la fotografia e una didascalia in cui scrive "My View", poi preme
-	«Invio». Il Sistema reindirizza Alberto alla pagina principale dove vedrà come primo post la fotografia
-	che ha appena pubblicato.
+	«Invio» nel form di pubblicazione. Alberto viene riportato alla pagina principale dove vedrà un messaggio di conferma della pubblicazione.
 	\subsubsection{SC-CON-01.2:  Salvataggio bozza e pubblicazione successiva}
 	Giovanna, 47 anni, casalinga, vuole scrivere un post testuale per condividere il suo nuovo vaso di
 	fiori. Tuttavia non ricorda il nome scientifico di quei fiori, quindi preme il pulsante «Indietro» per
-	andare a cercarlo su internet. Il sistema mostra un messaggio che chiede a Giovanna se vuole
+	andare a cercarlo su internet. Le viene mostrato un messaggio che chiede le chiede se vuole
 	salvare come bozza il testo scritto fino a quel punto, mostrando i pulsanti «Salva come bozza» e
-	«Elimina». Giovanna sceglie la prima opzione e quindi il sistema salva il messaggio incompleto e
-	la fa ritornare alla pagina principale. Dopo essere uscita dall’applicazione, aver cercato il nome del
-	fiore ed essere rientrata nella pagina principale, Giovanna preme di nuovo il pulsante «Pubblica». Il
-	sistema mostra un messaggio con scritto «Bozza recuperata» e mostra la pagina di pubblicazione
+	«Elimina». Giovanna sceglie la prima opzione, viene salvato il messaggio incompleto e
+	viene fatta ritornare alla pagina principale. Dopo essere uscita dall’applicazione, aver cercato il nome del
+	fiore ed essere rientrata nella pagina principale, Giovanna preme di nuovo il pulsante «Pubblica». Viene mostrato un messaggio con scritto «Bozza recuperata» e viene mostrato il form di pubblicazione
 	con il post lasciato incompleto precedentemente. A questo punto Giovanna può completare il testo e
-	pubblicarlo
+	pubblicarlo.
+
 	\subsubsection{SC-REL-01.1: Segui tramite ricerca del profilo}
 	Marco (utente autenticato) si collega al social network dal proprio laptop tramite browser per
 	cercare il profilo di una collega, Elena. Marco scrive il nome utente "elena\_eco" nella barra di ricerca. 
 	Durante la digitazione, il sistema aggiorna l’elenco in tempo reale mostrando tra i risultati il profilo di Elena. Marco clicca sul suo
 	nome, accedendo alla pagina profilo, e preme il pulsante "Segui".
-	Il sistema elabora la richiesta, aggiorna l'interfaccia trasformando il pulsante "Segui" in "Segui già", incrementa di 1 il contatore dei follower di Elena e di 1 quello dei following di Marco. Contestualmente,
-	l’algoritmo del feed di Marco si adatta per includere i futuri post di Elena.
-
+	Il sistema elabora la richiesta, aggiorna l'interfaccia trasformando il pulsante "Segui" in "Segui già". Contestualmente,
+	il feed di Marco si adatta per includere i futuri post di Elena.
 	\subsubsection{SC-REL-01.2: Segui diretto a partire da un post nel feed}
 	Luca (utente autenticato) sta scorrendo la propria pagina principale sul browser e nota
 	un post interessante pubblicato da un utente che non segue ancora.
 	Luca clicca sul nome utente del creatore del post per aprirne il profilo. Una volta
 	caricata la pagina, clicca direttamente sul pulsante "Segui".
 	Il sistema registra immediatamente la nuova relazione: il pulsante mostra "Segui già", i
-	post futuri dell’utente compaiono nel feed di Luca e i rispettivi contatori di follower e following si incrementano di 1.
+	post futuri dell’utente compaiono nel feed di Luca.
+
 	\subsubsection{SC-REL-02.1: Flusso di Eventi Principale (Scenario Positivo)}
-	Giuseppe utente autenticato accede al profilo di Marianna che sta attualmente seguendo (soddisfacendo la
-condizione di ingresso definita in REQ-F-REL-01). Per interrompere la relazione, Giuseppe seleziona l’opzione
+	Giuseppe utente autenticato accede al profilo di Marianna che sta attualmente seguendo. Per interrompere la relazione, Giuseppe seleziona l’opzione
 "Segui già" (o "Unfollow") presente in corrispondenza del profilo. Il sistema registra immediatamente l’azione
 e rimuove la relazione di "following" dal database. Successivamente, il sistema aggiorna l’interfaccia utente
 mutando il pulsante nella dicitura "Segui" e garantisce che i contenuti dell’utente target non compaiano più nel
@@ -393,6 +448,7 @@ durante la fase di registrazione ed eliminazione della relazione dal database (p
 di rete o un malfunzionamento del database. Il sistema annulla l’operazione senza modificare lo stato nel
 database, mostra un messaggio a schermo con la dicitura "Impossibile completare l’operazione. Riprova" e
 ripristina visivamente il tasto allo stato "Segui già", mantenendo inalterata la relazione di "following".
+
 	\subsubsection{SC-BEN-01.1: Primo limite d’uso}
 	Concetta, 21 anni, studentessa di Giurisprudenza, apre Human 4 Human una sera dopo cena per rispondere a un messaggio di un’amica.
 Quando guarda l’orologio si accorge di essere sull’applicazione da quasi un’ora, senza aver fatto nulla di preciso. Decide che non vuole più perdere il controllo del proprio tempo: dalle impostazioni di benessere digitale
@@ -400,30 +456,39 @@ apre la sezione "Limite giornaliero" e vede che nessun limite è ancora attivo.
 Concetta seleziona un limite massimo di 45 minuti, poi conferma. Il sistema mostra un messaggio che riporta
 il limite appena impostato.
 Concetta chiude le impostazioni con la sensazione di aver messo un confine deciso da lei.
+\subsubsection{SC-BEN-01.2: Annullamento}
+Marco, 22 anni, studente di Economia, apre la sezione "Limite giornaliero" per aumentare il tempo da 1 a 2 ore. Mentre sta per confermare la scelta, si rende conto che in realtà 1 ora è più adatta per i suoi obiettivi di benessere digitale. Marco esce subito dalla schermata. Il sistema scarta la modifica e il limite resta invariato a 1 ora.
 
-\subsubsection{SC-BEN-01.2: Modifica di un limite esistente}
-Gennaro, 24 anni, studente di Ingegneria, ha impostato da qualche settimana un limite di 30 minuti al
-giorno.
-In questi giorni sta organizzando con alcuni colleghi un gruppo di studio per la sessione d’esami e usa l’applicazione più del solito per restare in contatto con loro. Apre la sezione "Limite giornaliero": il sistema gli mostra
-il limite attuale di 30 minuti. Gennaro sceglie 60 minuti e conferma. Il sistema lo avvisa che il nuovo limite è
-stato salvato e lo mostra come limite attivo.
-Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
-
-
+\subsubsection{SC-BEN-01.3: Rimozione del limite}
+Scrivendo una tesi in Sociologia, Sara ha bisogno di consultare spesso l'applicazione. Sara entra nella sezione "Limite giornaliero" e sceglie l'opzione per rimuovere del tutto il limite. Conferma la scelta: il sistema elimina la restrizione e mostra un messaggio di conferma. Sara può ora usare la piattaforma senza interruzioni.
+\subsubsection{SC-BEN-01.4: Errore di salvataggio}
+Luca apre la sezione "Limite giornaliero" e tenta di impostare un nuovo limite di 45 minuti. A causa di un'improvvisa interruzione della connessione, il salvataggio fallisce. Il sistema intercetta l'errore e mantiene il limite precedente, e mostra a Luca un avviso di errore. Luca decide di riprovare l'operazione non appena la connessione torna stabile.
 
 
 
 %--		USECASEs
 %--		USECASEs
 %--		USECASEs
+%--		USECASEs
+%--		USECASEs
+%-- Requisiti diventati use case: req-f-acc-01, req-f-acc-02, req-f-con-01, req-f-rel-01, req-f-rel-02, req-f-ben-01.
+
+
+
 \newpage
+
+    \subsection{Use Case Diagram}
+    \begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{use_case_diagram.png}
+		\caption*{Use Case Diagram}
+	\end{figure}
 	
-	\subsection{Use Case Models}
+	\subsection{Use Cases}
 
 \subsection*{Legenda}
  \begin{itemize}
-	\item Utente non registrato: utente che si approccia al sito potenzialmente per la prima volta, e che non ha mai salvato le proprie credenziali su di esso.
-	\item Utente registrato: utente che ha salvato già le proprie credenziali sul sito.
+	\item Guest: utente che si approccia al sito potenzialmente per la prima volta, o che ha già salvato le credenziali su di esso ma non ha ancora fatto accesso.
 	\item Utente autenticato: utente che oltre ad aver inserito e salvato la prima volta le proprie credenziali, ha anche effettuato l'accesso tramite login.
  \end{itemize}
 \subsubsection{Caso d'uso UC-ACC-01: Registrare un nuovo profilo}
@@ -435,7 +500,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Registrare un nuovo profilo} \\
 		\hline
-		Versione & 1.2.0 & Autore & MI \\
+		Versione & 1.4.0 & Autore & MI \\
 		\hline
 	\end{tabularx}
 
@@ -443,17 +508,17 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{4.5cm}|X|}
 		\hline
-		Descrizione & Permette a un utente non ancora registrato di creare e attivare una nuova utenza nel sistema, attraverso l'inserimento di dati anagrafici e di credenziali di accesso costituite da un indirizzo e-mail univoco e da una password. \\
+		Descrizione & Permette a un Guest di creare e attivare una nuova utenza nel sistema, attraverso l'inserimento di nome, cognome e nickname e di credenziali di accesso costituite da un indirizzo e-mail univoco e da una password. \\
 		\hline
-		Attore Principale & Utente non registrato \\
+		Attore Principale & Guest \\
 		\hline
 		Attori secondari & N/A \\
 		\hline
 		Entry Condition & L'utente si trova sulla pagina principale del sistema e non è autenticato con alcuna sessione attiva. \\
 		\hline
-		Exit condition (On success) & Il profilo utente è stato correttamente memorizzato nel database del sistema con un indirizzo e-mail univoco; l'utenza risulta attiva e l'utente può autenticarsi presso il sistema. \\
+		Exit condition (On success) & Il profilo utente è stato correttamente memorizzato nel sistema con un indirizzo e-mail univoco; l'utenza risulta attiva e l'utente può autenticarsi presso il sistema. \\
 		\hline
-		Exit condition (On failure) & Nessuna utenza viene registrata nel database; i dati immessi vengono scartati e lo stato del sistema rimane invariato. \\
+		Exit condition (On failure) & Nessuna utenza viene registrata nel sistema; i dati immessi vengono scartati e lo stato del sistema rimane invariato. \\
 		\hline
 		Rilevanza/User Priority & Alta \\
 		\hline
@@ -473,42 +538,43 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		\multicolumn{3}{|>{\columncolor{gray!25}\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{Flusso di Eventi Principale / Scenario N.1} \\
 		\hline
-		1 & Utente non registrato: & Seleziona l'opzione \enquote{Registrati} dalla pagina principale del sistema. \\
+		1 & Guest: & Seleziona l'opzione \enquote{Registrati} dalla pagina principale del sistema. \\
 		\hline
-		2 & Sistema: & Presenta il modulo di registrazione, che richiede i dati anagrafici (nome e cognome) e le credenziali di accesso (e-mail e password), e rende disponibile il pulsante \enquote{Annulla}. \\
+		2 & Sistema: & Presenta il modulo di registrazione, composto dai campi nome, cognome, nickname, e-mail e password, e rende disponibile il pulsante \enquote{Annulla}. \\
 		\hline
-		3 & Utente non registrato: & Compila i campi richiesti e preme il pulsante \enquote{Conferma registrazione}. \\
+		3 & Guest: & Compila i campi richiesti e preme il pulsante \enquote{Crea Account}. \\
 		\hline
-		4 & Sistema: & Verifica la correttezza formale dei dati inseriti e interroga il database per accertare che l'indirizzo e-mail fornito non sia già associato a un profilo esistente. \\
+		4 & Sistema: & Verifica la correttezza dei dati inseriti per accertare che l'indirizzo e-mail fornito non sia già associato a un profilo esistente. \\
 		\hline
-		5 & Sistema: & Memorizza il nuovo profilo utente nel database e mostra a video il messaggio di avvenuta registrazione. \\
+		5 & Sistema: & Memorizza il nuovo profilo utente e mostra a schermo il messaggio di avvenuta registrazione. \\
 		\hline
 		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: Credenziali già presenti (mancata univocità)} \\
+		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: E-mail già in uso (mancata univocità)} \\
 		\hline
-		4.1 & Sistema: & Rileva, al passo 4, che l'indirizzo e-mail specificato è già associato a un profilo registrato. \\
+		4a.1 & Sistema: & Rileva, al passo 4, che l'indirizzo e-mail specificato è già associato a un profilo registrato. \\
 		\hline
-		4.2 & Sistema: & Interrompe la procedura di salvataggio, evidenzia il campo e-mail e mostra il messaggio \enquote{Credenziali già in uso}. \\
+		4a.2 & Sistema: & Interrompe la procedura di salvataggio, evidenzia il campo e-mail e mostra il messaggio \enquote{Credenziali già in uso}. \\
 		\hline
-		4.3 & Utente non registrato: & Decide di non proseguire e preme il pulsante \enquote{Annulla}. \\
+		4a.3 & Guest: & Decide di non proseguire e preme il pulsante \enquote{Annulla}. \\
 		\hline
-		4.4 & Sistema: & Scarta i dati inseriti e riporta l'utente alla pagina principale. \\
+		4a.4 & Sistema: & Scarta i dati inseriti e riporta l'utente alla pagina principale. \\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi di ERRORE: Formato dei dati o password non conformi} \\
 		\hline
-		4.1 & Sistema: & Rileva, al passo 4, che il formato dell'e-mail non è valido oppure che la password non rispetta i criteri minimi di robustezza definiti nei Special Requirements. \\
+		4b.1 & Sistema: & Rileva, al passo 4, che il formato dell'e-mail non è valido oppure che la password non rispetta i criteri minimi di robustezza definiti nei Special Requirements. \\
 		\hline
-		4.2 & Sistema: & Evidenzia i campi errati con appositi messaggi contestuali, mantiene i restanti dati già inseriti e richiede la correzione. \\
+		4b.2 & Sistema: & Evidenzia i campi errati con appositi messaggi contestuali, mantiene i restanti dati già inseriti e richiede la correzione. \\
 		\hline
-		4.3 & Utente non registrato: & Corregge i dati non conformi e preme nuovamente \enquote{Conferma registrazione}. \\
+		4b.3 & Guest: & Corregge i dati non conformi e preme nuovamente \enquote{Crea Account}. \\
 		\hline
-		4.4 & Sistema: & Il caso d'uso riprende dal passo 4 del Flusso Principale, rieseguendo la validazione. \\
+		4b.4 & Sistema: & Il caso d'uso riprende dal passo 4 del Flusso Principale, rieseguendo la validazione. \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & \textbf{Passo 5:} La memorizzazione della password deve avvenire mediante un algoritmo di sicurezza elevato; la password in chiaro non deve mai essere salvata in persistenza né transitare non cifrata. \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[Sicurezza]} Il sistema deve cifrare il canale di trasmissione dei dati di registrazione e delle credenziali. \\
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & \textbf{[Validazione]} Il modulo di validazione deve richiedere una password di lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[Sicurezza]} La password deve essere trasmessa tramite canale cifrato (HTTPS) e
+non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-04 \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & \textbf{[Sicurezza]} La password deve rispettare i seguenti criteri di sicurezza, lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale (REQ-NF-SEC-03).\\
 		\hline
 	\end{tabularx}
 
@@ -523,7 +589,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Login Utente per Accesso} \\
 		\hline
-		Versione & 1.2.0 & Autore & AD \\
+		Versione & 1.4.0 & Autore & AD \\
 		\hline
 	\end{tabularx}
 
@@ -531,13 +597,13 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{4.5cm}|X|}
 		\hline
-		Descrizione & Viene effettuato l'accesso in piattaforma da parte di Utente già Registrato per poter essere autenticato univocamente tramite il controllo delle proprie credenziali nel Database. \\
+		Descrizione & Viene effettuato l'accesso in piattaforma da parte di un utente Guest per poter essere autenticato univocamente tramite il controllo delle proprie credenziali. \\
 		\hline
-		Attore Principale & Utente Registrato \\
+		Attore Principale & Guest \\
 		\hline
 		Attori secondari & N/A \\
 		\hline
-		Entry Condition & L'Utente si trova sulla schermata di login, e possiede un account attivo realizzato durante la registrazione \\  %-- (REQ-F-ACC-01)
+		Entry Condition & L'Utente si trova sulla schermata di login, e possiede un account realizzato durante la registrazione \\  %-- (REQ-F-ACC-01)
 		\hline
 		Exit condition (On success) & L'Utente accede correttamente alla piattaforma e viene reindirizzato alla Home. \\
 		\hline
@@ -563,58 +629,59 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		\multicolumn{3}{|>{\columncolor{gray!25}\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{Flusso di Eventi Principale / Scenario N.1} \\
 		\hline
-		1 & Utente Registrato: & L'Utente inserisce e-mail e password nei campi appositamente richiesti. \\
+		1 & Guest: & L'Utente inserisce e-mail e password nei campi appositamente richiesti e opzionalmente seleziona l'opzione "Mantieni accesso". \\
 		\hline
-		2 & Utente Registrato: & L'utente clicca il pulsante presente "Accedi". \\
+		2 & Guest: & L'utente clicca il pulsante presente "Accedi". \\
 		\hline
 		3 & Sistema: & Il Sistema verifica che le credenziali dei campi obbligatori siano sintatticamente e strutturalmente corrette nelle regole degli standard prefissati. \\
 		\hline
-		4 & Sistema: & Il Sistema controlla che le credenziali siano corrette e presenti nel DataBase. \\
+		4 & Sistema: & Il Sistema controlla che le credenziali siano corrette e presenti. \\
 		\hline
-		5 & Sistema: & Il Sistema autentica l'utente, avvia la sessione e reindirizza l'utente alla schermata Home.\\
+		5 & Sistema: & Il Sistema autentica l'utente, avvia la sessione (configurando una sessione persistente se l'opzione "Mantieni accesso" è attiva) e reindirizza l'utente alla schermata Home.\\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi Alternativo: Password Dimenticata} \\
 		\hline
-		1.1 & Utente Registrato: & L'Utente seleziona la voce "Password dimenticata". \\
+		1a.1 & Guest: & L'Utente seleziona la voce "Password dimenticata". \\
 		\hline
-		1.2 & Sistema: & Il Sistema reindirizza l'Utente nella pagina di recupero password, inviando una e-mail per il reset.\\
+		1a.2 & Sistema: & Il Sistema reindirizza l'Utente nella pagina di recupero password, inviando una e-mail per il reset.\\
 		\hline
-		1.3 & Utente Registrato: & L'Utente accede tramite il link fornito dal sistema per resettare la password.\\
+		1a.3 & Guest: & L'Utente accede tramite il link fornito dal sistema per resettare la password.\\
 		\hline
-		1.4 & Sistema: & Il Sistema memorizza le nuove credenziali.\\
-		\hline
-		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi Alternativo: Mantieni Accesso} \\
-		\hline
-		2.1 & Sistema: & Il Sistema propone all'Utente la possibilità di mantenere l'accesso sul dispositivo per accessi futuri. \\
-		\hline
-		2.2 & Utente Registrato: & L'Utente conferma la preferenza "Mantieni accesso". \\
-		\hline
-		2.3 & Sistema: & Il Sistema memorizza la preferenza dell'Utente e consente l'accesso automatico nelle sessioni future senza chiedere nuovamente le credenziali.\\
+		1a.4 & Sistema: & Il Sistema memorizza le nuove credenziali.\\
 		\hline
 		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: Credenziali Errate} \\
+		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: Campi vuoti/incompleti} \\
 		\hline
-		4.1 & Sistema: & Il Sistema rileva l'inserimento errato delle credenziali dopo aver verificato le credenziali all'interno del Database. \\
+		3a.1 & Sistema: & Il Sistema comunica all'Utente tramite una schermata "Campi credenziali incompleti e/o vuoti".  \\
 		\hline
-		4.2 & Sistema: & Il Sistema blocca l'accesso in sessione e fornisce a Schermo l'informazione appena elaborata riguardo un'incongruenza delle credenziali per l'Utente. \\
+		3a.2 & Sistema: & Il Sistema si occupa di impedire l'accesso dal momento che non sono stati rispettati i formati delle credenziali.  \\
 		\hline
-		4.3 & Utente Registrato: & L'Utente è fermo alla schermata di accesso in attesa di inserire nuovamente credenziali. \\
+		3a.3 & Sistema: & Il Sistema può fornire esempi di formati da rispettare e blocca l'utente dal poter accedere.  \\
 		\hline
 		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi di ERRORE: Campi vuoti/incompleti} \\
+		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi di ERRORE: Credenziali Errate} \\
 		\hline
-		3.1 & Sistema: & Il Sistema comunica all'Utente tramite una schermata "Campi credenziali incompleti e/o vuoti".  \\
+		4a.1 & Sistema: & Il Sistema rileva l'inserimento errato delle credenziali dopo aver verificato le credenziali presenti. \\
 		\hline
-		3.2 & Sistema: & Il Sistema si occupa di impedire l'accesso dal momento che non sono stati rispettati i formati delle credenziali.  \\
+		4a.2 & Sistema: & Il Sistema blocca l'accesso in sessione e fornisce a Schermo l'informazione appena elaborata riguardo un'incongruenza delle credenziali per l'Utente. \\
 		\hline
-		3.3 & Sistema: & Il Sistema può fornire esempi di formati da rispettare e blocca l'utente dal poter accedere.  \\
+		4a.3 & Guest: & L'Utente è fermo alla schermata di accesso in attesa di inserire nuovamente credenziali. \\
 		\hline
+		\rowcolor{gray!20}
+		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{III Scenario/Flusso di eventi di ERRORE: Account Bannato} \\
+		\hline
+		4b.1 & Sistema: & Il Sistema, dopo aver verificato la correttezza delle credenziali, rileva che l'account dell'Utente è stato bannato da un Admin. \\
+		\hline
+		4b.2 & Sistema: & Il Sistema blocca l'accesso senza avviare alcuna sessione e mostra a schermo un messaggio che informa l'Utente che il suo account è stato bannato. \\
+		\hline
+		4b.3 & Guest: & L'Utente rimane sulla schermata di accesso e non può entrare nella piattaforma. \\
+		\hline
+		
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & La password deve essere offuscata di default, risultando visibile solo premendo l'icona a forma di occhio. \\ 
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & La password deve essere trasmessa tramite canale cifrato (HTTPS) e non deve mai comparire in chiaro nei log di sistema. \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & La password deve essere offuscata di default, risultando visibile solo premendo l'icona a forma di occhio. REQ-NF-SEC-01\\ 
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{} & La password deve essere trasmessa tramite canale cifrato (HTTPS) e non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-04\\
 		\hline
 	\end{tabularx}
 	\endgroup
@@ -626,11 +693,11 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 	\noindent
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{3.5cm}|X|>{\bfseries\cellcolor{gray!15}}p{1.5cm}|p{2.5cm}|}
 		\hline
-		Identificativo & UC-CON-01 & Data & 25/10/2026 \\
+		Identificativo & UC-CON-01 & Data & 09/11/2026 \\
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Pubblicazione post} \\
 		\hline
-		Versione & 1.2.0 & Autore & DR \\
+		Versione & 1.4.0 & Autore & DR \\
 		\hline
 	\end{tabularx}
 	
@@ -640,17 +707,17 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 	\noindent
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{4.5cm}|X|}
 		\hline
-		Descrizione & L'utente può pubblicare contenuti che saranno visibili a tutti gli altri utenti che lo seguono. Questi contenuti possono essere un post testuale o un immagine con didascalia. \\
+		Descrizione & L'utente può pubblicare contenuti che saranno visibili a tutti gli altri utenti che lo seguono. Questi contenuti possono essere un post testuale o immagini con testo allegato. \\
 		\hline
-		Attore Principale & Utente registrato \\
+		Attore Principale & Utente autenticato \\
 		\hline
 		Attori secondari & N/A \\
 		\hline
-		Entry condition & L'utente registrato ha effettuato l'autenticazione \\ %-- (REQ-F-ACC-02) 
+		Entry condition & L'utente si trova nella homepage. \\ 
 		\hline
 		Exit condition (On success) & Il contenuto pubblicato sarà visibile sulla pagina profilo dell'utente. \\
 		\hline
-		Exit condition (On failure) & L'utente rimane autenticato ma il contenuto non è pubblicato. \\
+		Exit condition (On failure) & Il contenuto non è pubblicato. \\
 		\hline
 		Rilevanza/User Priority & Alta \\
 		\hline
@@ -670,42 +737,35 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		\multicolumn{3}{|>{\columncolor{gray!25}\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{Flusso di Eventi Principale / Scenario N.1} \\
 		\hline
-		1 & Utente registrato: & L'utente autenticato clicca sul bottone "Pubblica" \\
+		1 & Utente autenticato: & L'utente autenticato clicca sul bottone "Pubblica" \\
 		\hline
-		2 & Sistema: & Reindirizza l'utente sulla pagina di pubblicazione \\
+		2 & Sistema: & Reindirizza l'utente sul form di pubblicazione \\
 		\hline
-		3 & Utente registrato: & Inserisce il contenuto da pubblicare e preme "Invio"  \\
+		3 & Utente autenticato: & Inserisce il contenuto da pubblicare e preme "Invio"  \\
 		\hline
 		4 & Sistema: & Pubblica il contenuto e reindirizza l'utente alla pagina principale \\
 		\hline
         \rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi Alternativo: L'utente salva una bozza} \\
 		\hline
-		3.1 & Utente registrato: & L'utente inserisce il contenuto da pubblicare e cerca di tornare alla pagina principale \\
+		3a.1 & Utente autenticato: & L'utente inserisce il contenuto da pubblicare e cerca di tornare alla pagina principale \\
 		\hline
-		3.2 & Sistema: & Manda un avviso che chiede all'utente se intende salvare il contenuto inserito per pubblicarlo successivamente e presenta due bottoni: "Salva come Bozza" o "Elimina" \\
+		3a.2 & Sistema: & Manda un avviso che chiede all'utente se intende salvare il contenuto inserito per pubblicarlo successivamente e presenta due bottoni: "Salva come Bozza" o "Elimina" \\
 		\hline
-    	3.3 & Utente registrato: & Sceglie l'opzione "Salva come Bozza" \\
+    	3a.3 & Utente autenticato: & Sceglie l'opzione "Salva come Bozza" \\
 		\hline
-		3.4 & Sistema: & Salva il contenuto caricato in precedenza e reindirizza l'utente alla pagina principale \\
-		\hline
-		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: L'utente non è autenticato} \\
-		\hline
-		1.1 & Utente registrato: & L'utente non autenticato clicca sul bottone "Pubblica" \\
-		\hline
-		1.2 & Sistema: & Manda un avviso di errore che comunica all'utente di non essere autentificato e lo reindirizza alla pagina di login \\
+		3a.4 & Sistema: & Salva il contenuto caricato in precedenza e reindirizza l'utente alla pagina principale \\
 		\hline
 		\rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi di ERRORE: L'utente carica un file sbagliato} \\
+		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: L'utente carica un file sbagliato} \\
 		\hline
-		3.1 & Utente registrato: & Carica un file diverso da quelli autorizzati e clicca il pulsante "Invio"  \\
+		3b.1 & Utente autenticato: & Carica un file diverso da quelli autorizzati e clicca il pulsante "Invio"  \\
 		\hline
-		3.2 & Sistema: & Manda un avviso di errore comunicando all'utente di aver caricato un file di tipo sbagliato, cancella il file e fa ritornare l'utente alla pagina di pubblicazione \\
+		3b.2 & Sistema: & Manda un avviso di errore comunicando all'utente di aver caricato un file di tipo sbagliato, cancella il file e fa ritornare l'utente al form di pubblicazione \\
         \hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[SR-CON-01]} Il sistema deve bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG) \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & \textbf{[REQ-NF-USA-07]} Il sistema blocca la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG) \\
 		\hline
 	\end{tabularx}
 
@@ -720,7 +780,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Azione di segui da parte di utente autenticato} \\
 		\hline
-		Versione & 1.2.0 & Autore & AC \\
+		Versione & 1.4.0 & Autore & AC \\
 		\hline
 	\end{tabularx}
 	
@@ -736,11 +796,11 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		Attori secondari & N/A \\
 		\hline
-		Entry Condition & L'utente si trova sul profilo da seguire. \\
+		Entry Condition & L'utente inizia la ricerca di un altro utente. \\
 		\hline
-		Exit condition (On success) & Il bottone atto al segui di un profilo cambierà da "Segui" a "Segui già". L'utente A che ha seguito l'utente B avrà il counter dei suoi following aumentato di 1. L'utente B avrà il numero dei suoi follower aumentato di 1.  \\
+		Exit condition (On success) & Il bottone atto al segui di un profilo cambierà da "Segui" a "Segui già". L'utente A che ha seguito l'utente B, avrà l'utente B nei suoi following. L'utente B avrà l'utente A nei suoi follower.  \\
 		\hline
-		Exit condition (On failure) & All'utente che intende seguire un profilo apparirà una notifica toast contenente il tipo di errore verificatosi. Il counter dei follower dell'utente B e il counter dei following dell'utente A non si aggiorneranno. Il bottone che permette l'azione non cambierà. \\
+		Exit condition (On failure) & All'utente che intende seguire un profilo apparirà una notifica contenente il tipo di errore verificatosi. La lista dei follower dell'utente B e la lista dei following dell'utente A non si aggiorneranno. Il bottone che permette l'azione non cambierà. \\
 		\hline
 		Rilevanza/User Priority & Alta \\
 		\hline
@@ -770,21 +830,21 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		5 & Utente autenticato: & Clicca sul bottone del segui. \\
 		\hline
-		6 & Sistema: & Adatta il feed dell'utente che segue per permettere di vedere i post dell'utente seguito. Aggiorna i counter dei follower del seguito (aggiungendo alla lista chi segue) e dei following di chi segue (aggiungendo alla lista il seguito).\\
+		6 & Sistema: & Adatta la home dell'utente che segue per permettere di vedere i post dell'utente seguito. Aggiorna le liste dei follower del seguito (aggiungendo alla lista chi segue) e dei following di chi segue (aggiungendo alla lista il seguito).\\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi Alternativo: Nome utente inesistente} \\
 		\hline
-		1.1 & Utente autenticato: & Inserisce un nome utente che non corrisponde a nessun account esistente. \\
+		1a.1 & Utente autenticato: & Inserisce un nome utente che non corrisponde a nessun account esistente. \\
 		\hline
-		1.2 & Sistema: & Al posto della lista, mostra a schermo l'avviso che non esiste alcun account con tale nome utente.\\
+		1a.2 & Sistema: & Al posto della lista, mostra a schermo l'avviso che non esiste alcun account con tale nome utente.\\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi Alternativo: Visita dell'account senza passare dalla ricerca} \\
 		\hline
-		3.1 & Utente autenticato: & Arriva alla pagina dell'utente tramite un link diretto oppure cliccando sul nome dell'utente da seguire dalla  pagina del feed. \\
+		3a.1 & Utente autenticato: & Arriva alla pagina dell'utente tramite un link diretto oppure cliccando sul nome dell'utente da seguire dalla  pagina della home. \\
 		\hline
-		3.2 & Sistema: & Mostra a schermo direttamente il profilo dell'utente di cui si vuole visitare l'account. \\
+		3a.2 & Sistema: & Mostra a schermo direttamente il profilo dell'utente di cui si vuole visitare l'account. \\
 		\hline
 	\end{tabularx}
 	
@@ -797,30 +857,30 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: Account eliminato mentre si schiaccia il segui} \\
 		\hline
-		5.1 & Utente autenticato: & Schiaccia il segui su un profilo ma il possessore dell'account ha appena eliminato quest'ultimo. \\
+		5a.1 & Utente autenticato: & Schiaccia il segui su un profilo ma il possessore dell'account ha appena eliminato quest'ultimo. \\
 		\hline
-		5.2 & Sistema: & Rileva l'avvenuta eliminazione dell'account, l'azione di segui e avvisa l'utente tramite una notifica toast che l'account non è più disponibile.\\
+		5a.2 & Sistema: & Rileva l'avvenuta eliminazione dell'account, l'azione di segui e avvisa l'utente tramite una notifica che l'account non è più disponibile.\\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{II Scenario/Flusso di eventi di ERRORE: Account blocca mentre un altro schiaccia il segui} \\
 		\hline
-		5.1 & Utente autenticato: & Schiaccia il segui su un profilo ma il possessore dell'account ha appena bloccato chi desidera seguirlo \\
+		5b.1 & Utente autenticato: & Schiaccia il segui su un profilo ma il possessore dell'account ha appena bloccato chi desidera seguirlo \\
 		\hline
-		5.2 & Sistema: & Rileva il blocco, rifiuta l'operazione di segui e mostra all'utente una notifica toast. Una volta che l'utente abbandona la pagina profilo, questa non sarà più visibile a meno di uno sblocco.\\
+		5b.2 & Sistema: & Rileva il blocco, rifiuta l'operazione di segui e mostra all'utente una notifica. Una volta che l'utente abbandona la pagina profilo, questa non sarà più visibile a meno di uno sblocco.\\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{III Scenario/Flusso di eventi di ERRORE: Utente bloccato durante la ricerca di un profilo} \\
 		\hline
-		3.1 & Utente autenticato: & Trova l'utente d'interesse e clicca il suo nome.\\
+		3b.1 & Utente autenticato: & Trova l'utente d'interesse e clicca il suo nome.\\
 		\hline
-		3.2 & Sistema: & Rileva il blocco e se l'utente prova ad accedere alla pagina profilo mostra una notifica toast dell'account non disponibile. Non appena l'utente abbandona la sezione di ricerca l'account non sarà più visibile a meno di uno sblocco \\
+		3b.2 & Sistema: & Rileva il blocco e se l'utente prova ad accedere alla pagina profilo mostra una notifica dell'account non disponibile. Non appena l'utente abbandona la sezione di ricerca l'account non sarà più visibile a meno di uno sblocco \\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{IV Scenario/Flusso di eventi di ERRORE: Utente precedentemente bloccato dall'account da seguire} \\
 		\hline
-		1.1 & Utente autenticato: & Ricerca l'account per accedere al profilo dal quale è stato  precedentemente bloccato.\\
+		1b.1 & Utente autenticato: & Ricerca l'account per accedere al profilo dal quale è stato  precedentemente bloccato.\\
 		\hline
-		1.2 & Sistema: & Rileva il blocco e non mostra l'account nella lista. \\
+		1b.2 & Sistema: & Rileva il blocco e non mostra l'account nella lista. \\
 		\hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & N/A \\
 		\hline
@@ -839,7 +899,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Smettere di seguire un utente (Unfollow)} \\
 		\hline
-		Versione & 1.2.0 & Autore & TG \\
+		Versione & 1.4.0 & Autore & TG \\
 		\hline
 	\end{tabularx}
 	
@@ -855,7 +915,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		Attori secondari & N/A \\
 		\hline
-		Entry Condition & L'utente segue attualmente l'utente target\\ %-- (funzionalità implementata in REQ-F-REL-01 )
+		Entry Condition & L'utente segue attualmente l'utente target\\
 		\hline
 		Exit condition (On success) & La relazione di "following" viene interrotta. L'utente target viene rimosso dalla lista dei seguiti e il tasto torna su "Segui"\\
 		\hline
@@ -909,7 +969,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Impostazione del limite d’uso giornaliero} \\
 		\hline
-		Versione & 1.2.0 & Autore & SDM \\
+		Versione & 1.4.0 & Autore & SDM \\
 		\hline
 	\end{tabularx}
 	
@@ -979,7 +1039,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		4.2 & Utente: & Seleziona nuovamente il limite desiderato (ritorno al passo 3) oppure annulla (3a.1). \\
 		\hline
-		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & Il comportamento del sistema allo scadere del limite sarà poi dettato da REQ-F-BEN-02 e REQ-F-BEN-03. \\
+		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Note} & In base a REQ-F-BEN-02 e REQ-F-BEN-03, allo scadere del limite, l'utente riceverà una notifica; in particolare, previo consenso, una notifica push. \newline Il limite giornaliero andrà da un minimo di 5 minuti a un massimo di 20 ore, con passi di incremento e decremento di 5 minuti.\\
 		\hline
 		\multicolumn{2}{|>{\bfseries\cellcolor{gray!15}}l|}{Special Requirements} & N/A \\
 		\hline
@@ -987,12 +1047,51 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 
 
 
-%--		INIZIO BCE
-%--		INIZIO BCE
-%--		INIZIO BCE
+
 \newpage
 
+% -- INIZIO OBJECT MODEL
+% -- INIZIO OBJECT MODEL
+% -- INIZIO OBJECT MODEL
+% -- INIZIO OBJECT MODEL
+% -- INIZIO OBJECT MODEL
+
 	\subsection{Object Model}
+
+% -- INIZIO CLASS DIAGRAM
+% -- INIZIO CLASS DIAGRAM
+% -- INIZIO CLASS DIAGRAM
+% -- INIZIO CLASS DIAGRAM
+% -- INIZIO CLASS DIAGRAM
+
+	\section*{Class Diagram}
+	\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{class_diagram.png}
+	\end{figure}
+
+% -- INIZIO DIAGRAMMA DEGLI ATTORI
+% -- INIZIO DIAGRAMMA DEGLI ATTORI
+% -- INIZIO DIAGRAMMA DEGLI ATTORI
+% -- INIZIO DIAGRAMMA DEGLI ATTORI
+% -- INIZIO DIAGRAMMA DEGLI ATTORI
+	\section*{Actors Diagram}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{actor_diagram.jpeg}
+	\end{figure}Il seguente diagramma descrive come gli attori che interagiscono con il nostro sistema sono stati definiti.
+
+
+
+%--		INIZIO BCE
+%--		INIZIO BCE
+%--		INIZIO BCE
+%--		INIZIO BCE
+%--		INIZIO BCE
+
+
+
+	\newpage
 \subsubsection{BCE UC-ACC-01}
 \begin{table}[htbp]
 	\centering
@@ -1001,16 +1100,11 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\toprule
 		\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 		\midrule
-		\textbf{UtenteNonRegistrato} & Entity & Utente ancora non registrato. \\
+		\textbf{Utente} & Entity & Utente aggiunto al sistema a seguito della registrazione. \\
 		\hline
 		\textbf{FormRegistrazione} & Boundary & Interfaccia grafica responsabile della presentazione del modulo di registrazione e dell'acquisizione dei dati inseriti dall'utente \\
 		\hline
-		\textbf{RegistrazioneCotroller} & Control & Oggetto di controllo che si occupa di validare i dati inseriti dall'utente nell'apposito form. Interroga il Database per verificare l'univocità dei dati e coordina la creazione del profilo \\
-		\hline
-		\textbf{ProfiloUtente} & Entity & Rappresentazione della scheda del profilo contenente i propri dati anagrafici, insieme alle credenziali \\
-		\hline
-		\textbf{Database} & Entity & Base di dati del sistema che memorizza in modo permanente i dati personali e le credenziali di ogni utente registrato con successo \\
-		\bottomrule
+\textbf{RegistrazioneController} & Control & Oggetto di controllo che si occupa di validare i dati inseriti dall'utente nell'apposito form. Verifica inoltre se l'email inserita è già registrata o meno\\		\bottomrule
 	\end{tabularx}
 \end{table}
 
@@ -1028,9 +1122,7 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 		\hline
 		\textbf{LoginController} & Control & Oggetto di controllo che si occupa di validare le credenziali inserite dall'utente e di autenticarlo nel sistema. \\
 		\hline
-		\textbf{UtenteRegistrato} & Entity & Rappresentazione della scheda del profilo contenente i propri dati anagrafici, insieme alle credenziali. \\
-		\hline
-		\textbf{Database} & Entity & Base di dati del sistema che memorizza in modo permanente i dati personali e le credenziali, garantendo la persistenza e rispondendo alle richieste di lettura del controller. \\
+		\textbf{Utente} & Entity & Rappresentazione dell'utente registrato, comprensiva dei dati del profilo, delle credenziali di accesso e dello stato dell'account. \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -1046,66 +1138,43 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 			\toprule
 			\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 			\midrule
-			\textbf{UtenteRegistrato} & Entity & Utente registrato e autenticato nel sistema che intende pubblicare un contenuto. \\
+			\textbf{Utente} & Entity & Utente autenticato nel sistema che intende pubblicare un contenuto. \\
 			\hline
-			\textbf{HomePage} & Boundary & Interfaccia grafica che presenta la schermata principale del sito. Da qui l'utente può accedere alla pagina di pubblicazione. \\
+			\textbf{BottonePubblica} & Boundary & Interfaccia grafica presentata nella schermata principale del sito. Da qui l'utente può accedere al form di pubblicazione. \\
 			\hline
-			\textbf{Sistema} & Control &  Componente che gestisce le operazioni di reindirizzamento tra una pagina e l'altra, e salvataggio e pubblicazione dei contenuti: riceve la richiesta dall'interfaccia, carica la pagina richiesta, aggiorna lo stato visivo del pulsante, conferma il contenuto caricato, comunica con il database per salvare i post e si occupa della creazione dei messaggi di errore.\\
+			\textbf{PubblicazioneController} & Control &  Componente che gestisce le operazioni di reindirizzamento, salvataggio e pubblicazione dei contenuti: riceve la richiesta dall'interfaccia, carica la pagina richiesta, aggiorna lo stato visivo del pulsante, conferma il contenuto caricato, salva i post e si occupa della creazione dei messaggi di errore. Comunica strettamente con l'interfaccia di pubblicazione e definisce se il contenuto caricato è accettabile.\\
 			\hline
-			\textbf{PaginaDiPubblicazione} & Boundary & Interfaccia dedicata completamente alla pubblicazione di contenuti. Attraverso questa pagina l'utente inserisce il file o testo che intende pubblicare. \\
+			\textbf{FormPubblicazione} & Boundary & Interfaccia dedicata completamente alla pubblicazione di contenuti. Attraverso questo form l'utente inserisce il file o testo che intende pubblicare. \\
 			\hline
-            \textbf{ValidatoreFormato} & Control & Oggetto dedicato alla conferma di validità del contenuto caricato dall'utente. Comunica strettamente con l'interfaccia di pubblicazione e definisce se il contenuto caricato è accettabile.\\
-			\hline
-			\textbf{Database} & Entity & Base di dati del sistema che memorizza i contenuti pubblicati da ogni utente. \\
+			\textbf{Post} & Entity & Elemento che viene creato in caso di successo del procedimento. \\
 			\bottomrule
 		\end{tabularx}
 	\end{table}
 
 \newpage
-\subsubsection{BCE UC-REL-01}
-\begin{table}[htbp]
+	\subsubsection{BCE UC-REL-01}
+	\begin{table}[htbp]
 		\centering
-		\renewcommand{\arraystretch}{1.5}
-		% Estende la tabella di 1.5 cm a sinistra e 1.5 cm a destra (3 cm in più in totale)
-		%--\begin{adjustwidth}{-1.5cm}{-1.5cm}
-			\centering
-			\begin{tabularx}{\linewidth}{l | l | X}
-				\toprule
-				\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
-				\midrule
-				\textbf{UtenteAutenticato} & Entity & Utente che ha effettuato la registrazione e ha fatto accesso al suo account. \\
-				\hline
-
-				%-- sezione ricerca nome utente
-				\textbf{BarraDiRicerca} & Boundary & Componente grafico di input per la ricerca degli utenti. \\
-				\hline
-				\textbf{InputRicercaControl} & Control & Controllo interno che tramite operazioni asincrone fa comparire i risultati in tempo reale degli account trovati in base all'input immesso (o eventualmente segnala che non esiste alcun account).\\
-				\hline
-				\textbf{ListaUtenti} & Boundary & Lista che appare a schermo sulla quale l'utente può cliccare e selezionare un account.\\
-				\hline
-				
-				
-				%-- sezione reindirizzamento pagina
-				\textbf{NomeProfiloUtente} & Boundary & L'utente che intende seguire un account, può cliccare sul nome (dal feed) dell'account che vuole seguire per essere reindirizzato alla pagina del profilo.\\
-				\hline
-				
-				%-- sezione del segui
-				\textbf{TastoSegui} & Boundary & Tasto che permette all'utente di seguire un altro account.\\
-				\hline
-				\textbf{TastoFollower} & Boundary & Appare come un numero che rappresenta il quantitativo di persone che seguono quell'account. \\
-				\hline
-				\textbf{ListaFollower} & Boundary & Lista dei follower che il sistema mostra a schermo quando si clicca sul numero di follower di un utente. \\
-				\hline
-				\textbf{TastoFollowing} & Boundary & Appare come un numero che rappresenta il quantitativo di persone che segue quell'account. \\
-				\hline
-				\textbf{ListaFollowing} & Boundary & Lista dei following che il sistema mostra a schermo quando si clicca sul numero dei following di un utente. \\
-				\hline
-				\textbf{SeguiGiaControl} & Control & Controllo che verica se due utenti sono già collegati dalla relazione "following".	\\
-				\hline			%-- sezione degli errori
-				\textbf{NotificaDiErroreToast} & Boundary & Notifica di un eventuale errore che il sistema mostra a schermo.\\
-				\bottomrule
-			\end{tabularx}
-		%--\end{adjustwidth}
+		\renewcommand{\arraystretch}{1.6}
+		\noindent\begin{tabularx}{\textwidth}{l | l | X}
+			\toprule
+			\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
+			\midrule
+			\textbf{BarraDiRicerca} & Boundary & Componente grafico in cui l'utente digita il nome utente cercato; mostra l'elenco dei profili corrispondenti, aggiornato a ogni carattere inserito, oppure l'avviso che nessun account corrisponde alla ricerca. \\
+			\hline
+			\textbf{SchedaProfiloUtente} & Boundary & Interfaccia grafica che presenta il profilo dell'utente target, raggiungibile dai risultati della ricerca o dal nome dell'autore di un post. Contiene il pulsante dinamico (\enquote{Segui} / \enquote{Segui già}) e mostra le notifiche di errore. \\
+			\hline
+			\textbf{NomeProfiloUtente} & Boundary & L'utente che intende seguire un account, può cliccare sul nome (dalla Home) dell'account che vuole seguire per essere reindirizzato alla scheda del profilo.\\
+			\hline
+			\textbf{RicercaController} & Control & Oggetto di controllo che riceve il testo digitato, recupera i profili corrispondenti ed esclude dai risultati gli account da cui l'utente è stato bloccato. \\
+			\hline
+			\textbf{GestioneRelazioniController} & Control & Oggetto di controllo che coordina l'operazione di segui: verifica che l'account target esista ancora e che non abbia bloccato l'utente, crea la relazione e aggiorna lo stato del pulsante; in caso contrario rifiuta l'operazione e segnala l'errore. \\
+			\hline
+			\textbf{Utente} & Entity & Rappresentazione degli utenti coinvolti: chi effettua la ricerca e il segui, e l'utente target. \\
+			\hline
+			\textbf{RelazioneUtente} & Entity & Legame orientato tra due utenti: indica se un utente ne segue un altro oppure lo ha bloccato. \\
+			\bottomrule
+		\end{tabularx}
 	\end{table}
 \newpage
 \subsubsection{BCE UC-REL-02}
@@ -1116,15 +1185,13 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
 			\toprule
 			\rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
 			\midrule
-			\textbf{UtenteAutenticato} & Entity & Utente registrato e autenticato nel sistema che intende interrompere la relazione di "following" con un altro utente. \\
+			\textbf{Utente} & Entity & Utente registrato e autenticato nel sistema che intende interrompere la relazione di "following" con un altro utente. \\
 			\hline
 			\textbf{SchedaProfiloUtente} & Boundary & Interfaccia grafica che presenta il profilo dell'utente target e gestisce l'interazione con il pulsante dinamico ("Segui già" / "Segui"), oltre a mostrare eventuali messaggi di errore. \\
 			\hline
 			\textbf{GestioneRelazioniController} & Control & Oggetto di controllo che coordina l'operazione di unfollow: riceve la richiesta dall'interfaccia, richiede la rimozione della relazione al Database, aggiorna lo stato visivo del pulsante e gestisce eventuali eccezioni di rete o di sistema. \\
 			\hline
 			\textbf{RelazioneSeguito} & Entity & Rappresentazione concettuale del legame di "following" esistente tra l'utente autenticato e l'utente target. \\
-			\hline
-			\textbf{Database} & Entity & Base di dati del sistema che memorizza in modo permanente le relazioni tra gli utenti ed effettua l'eliminazione del record di "following". \\
 			\bottomrule
 		\end{tabularx}
 	\end{table}
@@ -1148,36 +1215,332 @@ Finita la sessione, Gennaro potrà riportare il limite al valore precedente.
         \bottomrule
     \end{tabularx}
 \end{table}
+\newpage
+
+
+
+% -- INIZIO DYNAMIC MODEL
+% -- INIZIO DYNAMIC MODEL
+% -- INIZIO DYNAMIC MODEL
+% -- INIZIO DYNAMIC MODEL
+% -- INIZIO DYNAMIC MODEL
+
 
 \newpage
 	\subsection{Dynamic Model}
-	
+
+% -- INIZIO SEQUENCE DIAGRAM
+% -- INIZIO SEQUENCE DIAGRAM
+% -- INIZIO SEQUENCE DIAGRAM
+% -- INIZIO SEQUENCE DIAGRAM
+% -- INIZIO SEQUENCE DIAGRAM
+
+	\subsubsection{Sequence Diagram}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{SD-ACC-01.png}
+		\caption*{Sequence diagram di UC-ACC-01: Registrare un nuovo profilo}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{SD-CON-01.jpeg}
+		\caption*{Sequence diagram di UC-CON-01: Pubblicare un post}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{SD-BEN-01.jpeg}
+		\caption*{Sequence diagram di UC-BEN-01: Impostazione del limite d'uso giornaliero}
+	\end{figure}
 
 
 
-	\iffalse
-	\section{System models}
-	
-	\subsection{Scenarios}
-	Scenari che rappresentano ciò che succederebbe, con buona creatività, per reificare mentalmente delle particolari funzionalità o situazioni in cui si possono trovare gli utenti, interfacciandosi con il sistema. Qui si richiede cura e precisione, dettaglio e realismo.
-	
-	\subsection{Use Case Models}
-	Casi d'uso. Non troppo complessi, non troppi. Devono essere esplicativi e ben articolati.
-	
-	\subsection{Object Model}
-	Class Diagram rappresentativo, iniziale basato su esperienza ed eventuale suddivisione iniziale dei moduli o dei concetti.
-	
-	\subsection{Dynamic Model}
-	Modelli dinamici. Anche qui pochi ma buoni.
-	
+% -- INIZIO SC E AD
+% -- INIZIO SC E AD
+% -- INIZIO SC E AD
+% -- INIZIO SC E AD
+% -- INIZIO SC E AD
+
+
+\newpage
+	\subsection{State Charts and Activity Diagram}
+		\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{SC{UC-CON-01;UC-ACC-01}.jpg}
+		\caption*{SC-UC-ACC-01; SC-UC-CON-01}
+		\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{activity_diagram.png}
+	\end{figure}
+
+% -- INIZIO USER INTERFACE (NAV PATH)
+% -- INIZIO USER INTERFACE (NAV PATH)
+% -- INIZIO USER INTERFACE (NAV PATH)
+% -- INIZIO USER INTERFACE (NAV PATH)
+% -- INIZIO USER INTERFACE (NAV PATH)
+\newpage
 	\subsection{User Interface}
-	Eventuali Mock-ups che vengono utilizzati per rappresentare ciò che ci aspettiamo.
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{diagramma_navigazionale.jpeg}
+		\caption*{Diagramma navigazionale}
+	\end{figure}
+
+
+
+% -- INIZIO MOCK-UPS
+% -- INIZIO MOCK-UPS
+% -- INIZIO MOCK-UPS
+% -- INIZIO MOCK-UPS
+% -- INIZIO MOCK-UPS
+
+\newpage 
+	\subsection{Mock-ups}
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{HomePubblica01.jpeg}
+		\caption*{Mock-up della pagina home}
+	\end{figure}
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{Registrazione02.jpeg}
+		\caption*{Mock-up della pagina di registrazione}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{Login03.jpeg}
+		\caption*{Mock-up della pagina di login}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{RecuperoPassword04.jpeg}
+		\caption*{Mock-up della pagina di recupero password}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{EmailRecuperoInviata05.jpeg}
+		\caption*{Mock-up della pagina di email inviata per il recupero password}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{HomePersonale06.jpeg}
+		\caption*{Mock-up della pagina home personale}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{IlMioProfilo07.jpeg}
+		\caption*{Mock-up della pagina del profilo personale}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{ProfiloAltrui08.jpeg}
+		\caption*{Mock-up della pagina del profilo altrui}
+	\end{figure}
+
 	
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{Follower&Seguiti09.jpeg}
+		\caption*{Mock-up della pagina che mostrano i Follower e i Seguiti}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{Pubblicazione10.jpeg}
+		\caption*{Mock-up della pagina di pubblicazione contenuti}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{PostPubblicato11.jpeg}
+		\caption*{Mock-up della pagina del post pubblicato}
+	\end{figure}	
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{Impostazioni12.jpeg}
+		\caption*{Mock-up della pagina delle impostazioni}
+	\end{figure}	
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{PannelloAdmin13.jpeg}
+		\caption*{Mock-up del pannello Admin}
+	\end{figure}		
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{FineSessione14.jpeg}
+		\caption*{Mock-up della pagina del recap della sessione di utilizzo}
+	\end{figure}	
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{ConnessioniDiLuca15.jpeg}
+		\caption*{Mock-up della pagina dei seguiti del profilo altrui}
+	\end{figure}	
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{SessioneConclusa16.jpeg}
+		\caption*{Mock-up della pagina allo scadere della sessione}
+	\end{figure}	
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{NuovaPassword19.jpeg}
+		\caption*{Mock-up della pagina del cambio password}
+	\end{figure}
+
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{PasswordAggiornata20.jpeg}
+		\caption*{Mock-up della pagina dopo il cambio password}
+	\end{figure}
+
+	\begin{figure}[H] 
+		\centering
+		\includegraphics[width=\textwidth]{Gestione-contenuti-e-utenti-21.jpeg}
+		\caption*{Mock-up della pagina di gestione contenuti e utenti}
+	\end{figure}
+
+	% ===========================
+	% GLOSSARY
+	% ===========================
+	\newpage
 	\section{Glossary}
-	Termini importanti che sono stati utilizzati, come se fosse un mini-dizionario. Esempio? Ricordando la presentazione informale del progetto, si parlava di eye-candy, inserirlo qui e non nella sezione precedente.
-	\fi
-	
-	
+	\setlength{\LTpre}{0.6em}
+	Il presente glossario associa un significato esplicito ai termini che, nel contesto di \projectname{}, possono risultare ambigui o assumere un'accezione diversa da quella comune. Le definizioni qui riportate prevalgono su qualsiasi interpretazione informale dei medesimi termini nel resto del documento.
+
+	\subsection{Categorie dei requisiti}
+
+	Ogni requisito è identificato da un codice nella forma \textbf{REQ-\textit{T}-\textit{CAT}-\textit{nn}}, dove:
+	\begin{itemize}
+		\item \textbf{REQ} indica che l'elemento è un requisito;
+		\item \textbf{\textit{T}} ne indica il tipo: \textbf{F} per i requisiti funzionali, \textbf{NF} per quelli non funzionali;
+		\item \textbf{\textit{CAT}} è la sigla della categoria, descritta nella tabella seguente;
+		\item \textbf{\textit{nn}} è un numero progressivo a due cifre, univoco all'interno della categoria.
+	\end{itemize}
+
+	Scenari e casi d'uso riprendono la stessa sigla di categoria del requisito a cui si riferiscono: un caso d'uso è identificato come \textbf{UC-\textit{CAT}-\textit{nn}} e i relativi scenari come \textbf{SC-\textit{CAT}-\textit{nn}.\textit{k}}, dove \textit{k} distingue i diversi scenari dello stesso caso d'uso.
+
+	\begin{xltabular}{\textwidth}{@{}L{3.2cm}L{2.9cm}Y@{}}
+		\toprule
+		\hrow \hd{Codice} & \hd{Categoria} & \hd{Ambito} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\hrow \hd{Codice} & \hd{Categoria} & \hd{Ambito} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endlastfoot
+		\multicolumn{3}{@{}l}{\textit{Requisiti funzionali}} \\
+		\midrule
+		REQ-F-ACC-\textit{nn} & Account & Ciclo di vita del profilo utente: registrazione con credenziali univoche, autenticazione (inclusi sessione persistente e recupero della password), eliminazione del profilo e cancellazione permanente di tutti i dati e contenuti associati. \\
+		REQ-F-ADM-\textit{nn} & Amministrazione & Funzionalità riservate agli utenti con ruolo di admin: attribuzione del ruolo, eliminazione di post di qualsiasi utente e ban di utenti non-admin. Non comprende le azioni che un utente ordinario compie sui propri contenuti (CON) o sulle proprie relazioni (REL). \\
+		REQ-F-CON-\textit{nn} & Contenuti & Pubblicazione, modifica ed eliminazione dei post da parte del loro autore e salvataggio dei contenuti non ancora pubblicati come bozza. \\
+		REQ-F-REL-\textit{nn} & Relazioni & Gestione dei legami tra utenti (seguire e smettere di seguire) e visualizzazione, nel feed, dei contenuti degli utenti seguiti. \\
+		REQ-F-BEN-\textit{nn} & Benessere digitale & Strumenti che l'utente utilizza attivamente per controllare il proprio uso della piattaforma: impostazione del limite d'uso giornaliero, avviso al suo superamento e consenso esplicito alle notifiche push. Si distinguono dai requisiti REQ-NF-USA che vietano i dark pattern: i primi descrivono funzionalità offerte all'utente, i secondi comportamenti che il sistema non deve adottare. \\
+	\end{xltabular}
+		\begin{xltabular}{\textwidth}{@{}L{3.2cm}L{2.9cm}Y@{}}
+		\toprule
+		\hrow \hd{Codice} & \hd{Categoria} & \hd{Ambito} \\
+		\midrule
+		\multicolumn{3}{@{}l}{\textit{Requisiti non funzionali (modello FURPS+)}} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\hrow \hd{Codice} & \hd{Categoria} & \hd{Ambito} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endlastfoot
+		REQ-NF-FUN-\textit{nn} & Functionality & Vincoli trasversali sul comportamento funzionale del sistema. A differenza dei requisiti funzionali non introducono una nuova capacità, ma stabiliscono come una capacità esistente deve comportarsi (ad esempio, quali contenuti possono comparire nel feed). \\
+		REQ-NF-USA-\textit{nn} & Usability & Facilità d'uso misurata (punteggio SUS), accessibilità (WCAG 2.2 Livello AA), simmetria tra azioni di iscrizione e di annullamento, prevenzione degli errori dell'utente e assenza di dark pattern quali scorrimento infinito, riproduzione automatica e \textit{streak}. \\
+		REQ-NF-PER-\textit{nn} & Performance & Tempi di risposta e di caricamento del sistema, misurati in un ambiente e con un carico di test definiti. \\
+		REQ-NF-PRI-\textit{nn} & Privacy & Trattamento dei dati personali conforme al GDPR: minimizzazione dei dati raccolti, trasparenza verso l'utente al momento dell'inserimento e riservatezza dei dati. Riguarda \emph{quali} dati personali vengono trattati, \emph{perché} e \emph{chi} può accedervi (si veda la sezione successiva). \\
+		REQ-NF-SEC-\textit{nn} & Security & Misure tecniche che proteggono il sistema da accessi e usi non autorizzati, con particolare riferimento a credenziali e comunicazioni: offuscamento della password nell'interfaccia, trasmissione su canale cifrato, assenza di password in chiaro nei log. Riguarda \emph{come} il sistema si difende (si veda la sezione successiva). \\
+		REQ-NF-SUP-\textit{nn} & Supportability & Manutenibilità e verificabilità del sistema e del processo di sviluppo: tracciabilità tra requisiti e test di accettazione ed esito positivo della pipeline di integrazione continua. \\
+	\end{xltabular}
+
+	\subsection{Privacy e Security}
+
+	Le categorie REQ-NF-PRI e REQ-NF-SEC riguardano entrambe la protezione, ma rispondono a domande diverse e vengono verificate in modo diverso. Per questo motivo, pur rientrando nel modello FURPS+ (che tradizionalmente include la sicurezza nella \textit{Functionality}), sono state separate in due categorie distinte.
+
+	\begin{itemize}
+		\item \textbf{Privacy (PRI)} riguarda i \emph{dati personali} dell'utente, visto come interessato del trattamento ai sensi del GDPR: stabilisce quali dati il sistema può raccogliere, per quale finalità, con quale trasparenza e chi è autorizzato ad accedervi. I requisiti PRI derivano da obblighi normativi e si verificano confrontando il comportamento del sistema con tali obblighi (ad esempio, verificando che ogni dato raccolto sia necessario a una funzione del sistema).
+		\item \textbf{Security (SEC)} riguarda la \emph{resistenza del sistema} ad accessi e usi non autorizzati: definisce le misure tecniche che proteggono credenziali, sessioni e comunicazioni. Si applica anche a informazioni che non sono dati personali e resterebbe necessaria anche in assenza di obblighi normativi. I requisiti SEC si verificano con test tecnici (ad esempio, controllando che il canale sia cifrato o che i log non contengano password in chiaro).
+	\end{itemize}
+
+	Le due categorie sono collegate ma non sovrapponibili. Un obiettivo di privacy può richiedere misure di sicurezza: la riservatezza dei dati personali (REQ-NF-PRI-03) si realizza anche grazie alla cifratura del canale (REQ-NF-SEC-02). Tuttavia ciascuna può essere violata indipendentemente dall'altra:
+	\begin{itemize}
+		\item un sistema che raccoglie dati superflui ma li protegge in modo impeccabile è \emph{sicuro} ma viola la privacy (REQ-NF-PRI-01);
+		\item un sistema che raccoglie solo i dati strettamente necessari ma registra le password in chiaro nei log rispetta la minimizzazione ma viola la sicurezza (REQ-NF-SEC-02).
+	\end{itemize}
+	Mantenere distinte le due categorie permette quindi di attribuire senza ambiguità ogni difetto rilevato in fase di test al tipo di requisito che viola.
+
+	\subsection{Termini}
+
+	\begin{xltabular}{\textwidth}{@{}L{3.8cm}Y@{}}
+		\toprule
+		\hrow \hd{Termine} & \hd{Definizione} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\hrow \hd{Termine} & \hd{Definizione} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endlastfoot
+		Account / Profilo & Insieme dei dati personali, delle credenziali, dei contenuti e delle relazioni associati a un utente registrato. Nel documento i due termini sono sinonimi. \\
+		Admin & Utente registrato a cui è attribuito il ruolo di amministratore, che gli consente di eliminare post di qualsiasi utente e di bannare utenti non-admin (REQ-F-ADM). Un admin resta a tutti gli effetti un utente e conserva tutte le funzionalità ordinarie. \\
+		Attention economy & Modello di business delle piattaforme social tradizionali, in cui il valore economico deriva dal tempo e dall'attenzione che l'utente dedica alla piattaforma. È il paradigma a cui \projectname{} si contrappone. \\
+		Benessere digitale & Condizione in cui l'uso della piattaforma resta una scelta consapevole e sotto il controllo dell'utente. È l'obiettivo principale del sistema, perseguito sia con funzionalità dedicate (REQ-F-BEN) sia con il divieto di dark pattern (REQ-NF-USA-04, -05, -06). \\
+		Bozza & Contenuto composto ma non ancora pubblicato, salvato per poter essere completato e pubblicato in seguito (REQ-F-CON-04). Una bozza non è un post: non compare nel feed né nel profilo. \\
+		Credenziali & Coppia formata dall'indirizzo e-mail, univoco nel sistema, e dalla password, utilizzata per autenticarsi. \\
+		Dark pattern & Scelta di design dell'interfaccia che induce l'utente a comportamenti che non adotterebbe in modo consapevole, ad esempio scorrimento infinito, riproduzione automatica, \textit{streak} o procedure di annullamento più complesse di quelle di iscrizione. \\
+		Dati personali & Qualsiasi informazione riguardante una persona fisica identificata o identificabile (GDPR, Art.~4(1)). Nel sistema comprendono i dati del profilo (nome, cognome, nickname e biografia), le credenziali, i contenuti pubblicati o salvati in bozza, le relazioni con gli altri utenti e i dati sul tempo di utilizzo della piattaforma. \\
+		Eliminazione del profilo & Cancellazione definitiva e irreversibile del profilo e di tutti i dati e contenuti a esso associati (REQ-F-ACC-03, REQ-F-ACC-04). Va distinta dall'eliminazione di un singolo post da parte del suo autore (REQ-F-CON-03) e dall'eliminazione di un post da parte di un admin (REQ-F-ADM-02).\\
+		Feed & Elenco, in ordine cronologico, dei post pubblicati dagli utenti seguiti (REQ-F-REL-03). Non contiene contenuti di utenti non seguiti né contenuti raccomandati o sponsorizzati (REQ-NF-FUN-01). Quando negli scenari si parla di \enquote{algoritmo del feed}, si intende esclusivamente questa regola di composizione cronologica, non un sistema di raccomandazione. \\
+		Feed algoritmico & Feed ordinato da un sistema di raccomandazione in base all'engagement previsto, che può includere contenuti di utenti non seguiti. È escluso dal sistema. \\
+		FOMO & \textit{Fear Of Missing Out}: timore di perdere informazioni o eventi, sfruttato da meccaniche come i contenuti a tempo limitato per indurre accessi frequenti. \\
+		Follower / Following & I follower di un utente sono gli utenti che lo seguono; i following di un utente sono gli utenti che egli segue. \\
+		Guest & Utente che utilizza il sistema senza essersi autenticato, e che quindi non ha a disposizione tutte le funzionalità che esso offre.\\
+		Limite d'uso giornaliero & Durata massima, espressa in minuti, entro cui l'utente sceglie di utilizzare la piattaforma in una giornata (REQ-F-BEN-01). È facoltativo, compreso tra 5 minuti e 20 ore con passi di 5 minuti, e al suo superamento il sistema avvisa l'utente con una notifica (REQ-F-BEN-02). \\
+		Post / Contenuto & Unità di contenuto pubblicata da un utente. Una volta pubblicato è visibile nel profilo dell'autore e nel feed dei suoi follower. \\
+		Relazione di seguito & Legame orientato tra due utenti, creato quando un utente ne segue un altro. Non è reciproca: se A segue B, non ne consegue che B segua A. \\
+		Riproduzione automatica & Avvio di un contenuto senza un'azione esplicita dell'utente (\textit{autoplay}). È esclusa dal sistema (REQ-NF-USA-05). \\
+		Scorrimento infinito & Caricamento continuo di nuovi contenuti man mano che l'utente scorre, senza un punto di arresto (\textit{infinite scroll}). È escluso dal sistema (REQ-NF-USA-04). \\
+		Sessione & Intervallo durante il quale un utente risulta autenticato. È \textbf{persistente} se l'utente ha selezionato l'opzione \enquote{Mantieni accesso} al login, e in tal caso sopravvive alla chiusura del browser o dell'applicazione. \\
+		\textit{Streak} & Conteggio dei giorni consecutivi di utilizzo presentato all'utente come obiettivo da mantenere. Il sistema non deve incentivarlo (REQ-NF-USA-06). \\
+	\end{xltabular}
 	
 	
 	
