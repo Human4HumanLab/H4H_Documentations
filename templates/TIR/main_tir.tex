@@ -1,0 +1,138 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+
+% ---------- Colori e stile ----------
+\definecolor{h4hblue}{HTML}{1F3864}
+\definecolor{headgray}{HTML}{D9E2F3}
+
+\titleformat{\section}{\Large\bfseries\color{h4hblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{h4hblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist[itemize]{itemsep=0.3em,topsep=0.2em,parsep=0pt}
+
+% ---------- Intestazione / piè di pagina ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Human 4 Human --- Test Incident Report}
+\fancyfoot[R]{\small Pagina \thepage}
+
+% ---------- Tabelle ----------
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\hd}[1]{\textbf{#1}}
+\newcommand{\hrow}{\rowcolor{headgray}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ----- Necessari per ogni documento per GitHub Actions -----
+
+\newcommand{\projectname}{H4H}
+\newcommand{\docname}{TIR}
+\newcommand{\docversion}{????????????}
+
+% -----------------------------
+
+\begin{document}
+
+
+% ---------- Frontespizio ----------
+
+\begin{center}
+  {\Huge\bfseries\color{h4hblue} TEST INCIDENT REPORT}\\[0.8em]
+  {\LARGE\bfseries Human 4 Human}\\[0.5em]
+  {\large\itshape «Il tuo tempo non è gratis»}
+\end{center}
+
+\begin{figure} 
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/H44_logo_noBG.png}
+    \label{fig:placeholder}
+\end{figure}
+
+\vspace{1em}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Valore} \\
+\midrule
+Team identifier & C11 \\
+Team name & Human4Human \\
+Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
+Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
+Versione del documento & ?? \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+Documento descrivente . . . . . . (Ricordare di inserire le variabili in alto (newcommand di LaTeX))
+
+\subsection*{Controllo delle versioni}
+
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2cm}L{3.8cm}Y@{}}
+\toprule
+\hrow \hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione} \\
+\midrule
+?? & ?? & ??? & Versione iniziale \\
+\bottomrule
+\end{tabularx}
+
+
+\newpage
+
+% ===========================
+% INDICE
+% ===========================
+%\frontmatter
+%\tableofcontents
+
+%\mainmatter
+
+% ===========================
+% CAPITOLI
+% ===========================
+
+\section{Test Incident Report -- Human 4 Human}
+
+\textbf{Nota di lettura:} Inserire qui le fonti utilizzate per il template, linee guida etc. 
+Si può cambiare la lingua anche in italiano, completamente.
+Template attuale basato sull'IEEE 829-1998
+
+\section{Introduction}
+Spiegare lo scopo del documento, il contesto, eventuali riferimenti bibliografici, e altre informazioni generali.
+Specificare l'ambiente se diverso dal Test Plan
+
+\section{Incidents}
+Ogni incidente deve essere definito da un identificativo, riferendosi ai documenti di test e descrizione.
+
+Quindi ogni incidente avrà la sua subsection e nella subsection bisogna inserire i dettagli di identificazione e operazionali (come siamo arrivati a questo incidente?)
+
+Potrebbero essere utili come subsubsection dettagli come:
+input, expected result, actual result, anomalies, date, procedure step, attempts to repeat, tester, observer
+
+e impatto:
+severity, priority
+
+\end{document}
