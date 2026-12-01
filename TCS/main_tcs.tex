@@ -1,0 +1,436 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{longtable}
+
+\graphicspath{{images/}}
+\hbadness=10000
+
+% ---------- Colori e stile ----------
+\definecolor{h4hblue}{HTML}{1F3864}
+\definecolor{headgray}{HTML}{D9E2F3}
+
+\titleformat{\section}{\Large\bfseries\color{h4hblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{h4hblue}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{h4hblue}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+\titlespacing*{\subsubsection}{0pt}{1.0em}{0.3em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist[itemize]{itemsep=0.3em,topsep=0.2em,parsep=0pt}
+\setlist[enumerate]{itemsep=0.2em,topsep=0.1em,parsep=0pt,leftmargin=1.4em}
+
+% ---------- Intestazione / piè di pagina ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Human 4 Human --- Test Case Specification}
+\fancyfoot[R]{\small Pagina \thepage}
+
+% ---------- Tabelle ----------
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\hd}[1]{\textbf{#1}}
+\newcommand{\hrow}{\rowcolor{headgray}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ----- Necessari per ogni documento per GitHub Actions -----
+
+\newcommand{\projectname}{H4H}
+\newcommand{\docname}{TCS}
+\newcommand{\docversion}{1.0.0}
+
+% -----------------------------
+
+\begin{document}
+\sloppy
+
+% ---------- Frontespizio ----------
+
+\begin{center}
+  {\Huge\bfseries\color{h4hblue} TEST CASE SPECIFICATION}\\[0.8em]
+  {\LARGE\bfseries Human 4 Human}\\[0.5em]
+  {\large\itshape «Il tuo tempo non è gratis»}
+\end{center}
+
+\begin{figure}[H] 
+    \centering
+    \includegraphics[width=0.5\linewidth]{H44_logo_noBG.png}
+    \label{fig:logo}
+\end{figure}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Valore} \\
+\midrule
+Team identifier & C11 \\
+Team name & Human4Human \\
+Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
+Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
+Versione del documento & \docversion{} \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+Documento descrivente le specifiche dettagliate dei casi di test (\projectname{} -- \docname{}) per la verifica funzionale e non funzionale dei casi d'uso della piattaforma \textit{Human 4 Human}, redatto mediante la metodologia \textit{Category Partition} e conforme allo standard IEEE~829.
+
+\subsection*{Controllo delle versioni}
+
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2cm}L{3.8cm}Y@{}}
+\toprule
+\hrow \hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione} \\
+\midrule
+02/12/2026 & 1.0.0 & TG & Versione iniziale della Test Case Specification per il caso d'uso \texttt{UC-ACC-02} (Login utente per accesso). \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+% ===========================
+% INDICE
+% ===========================
+\tableofcontents
+\newpage
+
+% ===========================
+% CAPITOLI
+% ===========================
+
+\section{Test Case Specification -- Human 4 Human}
+
+\subsection{Scopo e Metodologia}
+Il presente documento formalizza la \textit{Test Case Specification} (TCS) per il sistema software \textit{Human 4 Human} (\projectname{}). In conformità con i vincoli di progetto e con il piano di verifica incrociata del team C11, l'attività di specifica è focalizzata sui casi d'uso definiti nel \textit{Requirements Analysis Document} (RAD) e progettati nel \textit{System Design Document} (SDD) e nel \textit{Design Pattern Document} (DPD).
+
+La derivazione dei casi di test adotta un approccio \textit{black-box} (test funzionale basato sulle specifiche) strutturato secondo il \textbf{Category Partition Method} (Ostrand e Balcer, 1988):
+\begin{enumerate}
+    \item \textbf{Identificazione delle unità testabili (\textit{Test Items}):} individuazione dei componenti del caso d'uso, delle dipendenze tra casi di test, dei requisiti ambientali e delle procedure operative.
+    \item \textbf{Analisi Category Partition:} scomposizione degli input e delle condizioni di stato del sistema in \textit{parametri} e \textit{oggetti dell'ambiente}, suddivisi in \textit{categorie} e \textit{scelte} (\textit{choices}) annotate con vincoli di combinazione (\texttt{[error]}, \texttt{[single]}, \texttt{[property]}, \texttt{[if]}).
+    \item \textbf{Generazione dei Test Frame e Oracoli:} costruzione delle combinazioni valide e significative delle scelte, associando a ciascuna l'oracolo atteso (\textit{Oracle}).
+    \item \textbf{Specifica dei Test Case:} formalizzazione operativa di ogni caso di test con identificativo univoco, pre-condizioni, flusso di esecuzione, frame di riferimento e oracolo verificabile.
+\end{enumerate}
+
+\subsection{Riferimenti Normativi e Documentali}
+\begin{itemize}
+    \item \textbf{IEEE Std 829-2008:} \textit{IEEE Standard for Software and System Test Documentation} (struttura della \textit{Test Case Specification}).
+    \item \textbf{T.~J.~Ostrand e M.~J.~Balcer:} \textit{The Category-Partition Method for Specifying and Generating Functional Tests}, Communications of the ACM, vol.~31, n.~6, pp.~676--686, 1988.
+    \item \textbf{B.~Bruegge e A.~H.~Dutoit:} \textit{Object-Oriented Software Engineering Using UML, Patterns, and Java}, 3\textsuperscript{a} ed., Pearson, 2009 (Capitolo~11 -- \textit{Testing}).
+    \item \textbf{Documentazione di progetto H4H:} Requirements Analysis Document (RAD, v1.4.0), System Design Document (SDD), Design Pattern Document (DPD, v1.1.0) e Test Plan (TP, v1.0.0).
+\end{itemize}
+
+\subsection{Tracciabilità dei Requisiti (UC-ACC-02)}
+I casi di test definiti nella Sezione~2 verificano la soddisfazione dei seguenti requisiti funzionali e non funzionali tracciati sul caso d'uso \texttt{UC-ACC-02}:
+\begin{itemize}
+    \item \textbf{REQ-F-ACC-02 (Alta):} Autenticazione di un profilo già registrato tramite confronto delle credenziali inserite.
+    \item \textbf{REQ-F-ACC-05 (Bassa):} Possibilità per l'utente di mantenere la sessione attiva (\textit{Mantieni accesso}).
+    \item \textbf{REQ-F-ACC-06 (Media):} Avvio della procedura di ripristino della password via e-mail (\textit{Password dimenticata}).
+    \item \textbf{REQ-F-ADM-03 (Alta):} Impedimento dell'accesso agli utenti precedentemente bannati da un amministratore.
+    \item \textbf{REQ-NF-SEC-01 (Media):} Offuscamento della password di default nell'interfaccia utente.
+    \item \textbf{REQ-NF-SEC-02 (Alta):} Trasmissione delle credenziali tramite canale cifrato (HTTPS).
+    \item \textbf{REQ-NF-SEC-04 (Alta):} Assenza della password in chiaro nei log di sistema.
+    \item \textbf{REQ-NF-SUP-01 (Alta):} Collegamento di tutti i requisiti a priorità alta ai relativi test di accettazione.
+\end{itemize}
+
+\newpage
+
+% =========================================================
+% CASO D'USO: UC-ACC-02
+% =========================================================
+\section{UC-ACC-02: Login utente per accesso}
+
+Il caso d'uso \texttt{UC-ACC-02} consente a un utente \textit{Guest} in possesso di un account registrato di autenticarsi nella piattaforma \textit{Human 4 Human} mediante indirizzo e-mail e password, avviando una sessione standard oppure persistente, oppure di avviare il flusso alternativo di recupero credenziali.
+
+% ---------------------------------------------------------
+% 2.1 TEST ITEMS
+% ---------------------------------------------------------
+\subsection{Test Items}
+
+\paragraph{Componenti del sistema sottoposti a test (\textit{Test Items})}
+In coerenza con il modello BCE del RAD (Sezione~5.4.2) e con la progettazione di dettaglio del DPD (Sezione~2.5), i componenti coinvolti nell'esecuzione di \texttt{UC-ACC-02} sono:
+\begin{itemize}
+    \item \textbf{\texttt{FormDiLogin} (\textit{Boundary}):} interfaccia grafica della schermata di accesso che presenta i campi di input per e-mail e password (offuscata di default con icona di visualizzazione), la casella opzionale \textit{«Mantieni accesso»}, il collegamento \textit{«Password dimenticata»}, il pulsante \textit{«Accedi»} e i messaggi contestuali di errore.
+    \item \textbf{\texttt{LoginController} (\textit{Control}):} controllore applicativo che esegue la validazione sintattica dei campi obbligatori, verifica la corrispondenza delle credenziali rispetto ai dati persistiti, controlla lo stato di blocco dell'account e coordina l'avvio della sessione o il reindirizzamento al recupero password.
+    \item \textbf{\texttt{GestoreSessione} (\textit{Singleton Control}):} componente centralizzato (DPD, Sezione~2.5) responsabile dell'inizializzazione e del mantenimento univoco dello stato della sessione corrente dell'utente autenticato (\texttt{utenteCorrente}, persistenza della sessione).
+    \item \textbf{\texttt{Utente} e \texttt{ImpostazioniUtente} (\textit{Entity}):} entità di dominio contenenti l'identificativo del profilo e le informazioni di accesso e stato dell'account (\texttt{email}, \texttt{password}, \texttt{ruolo}, flag booleano \texttt{bannato}).
+\end{itemize}
+
+\paragraph{Dipendenze tra casi di test (\textit{Intercase Dependencies})}
+\begin{itemize}
+    \item \textbf{Dipendenza da \texttt{UC-ACC-01} (\textit{Registrazione profilo}):} l'esecuzione dei test di autenticazione richiede l'esistenza pregressa di almeno un profilo utente valido e attivo nel database.
+    \item \textbf{Dipendenza da \texttt{UC-ADM-03} (\textit{Ban utente non-admin}):} il caso di test relativo al blocco dell'accesso per account sospeso presuppone che un profilo registrato sia stato contrassegnato con stato \texttt{bannato = true}.
+    \item \textbf{Collegamento con \texttt{UC-ACC-06} (\textit{Ripristino password}):} il flusso alternativo attivato dalla selezione di \textit{«Password dimenticata»} delega il completamento del reset credenziali a \texttt{UC-ACC-06}.
+\end{itemize}
+
+\paragraph{Requisiti ambientali (\textit{Environmental Needs})}
+\begin{itemize}
+    \item \textbf{Ambiente client e rete:} browser web aggiornato (es. Chrome/Firefox/Edge) con supporto ai cookie/storage di sessione e comunicazione attiva su protocollo cifrato \textbf{HTTPS} (\texttt{REQ-NF-SEC-02}).
+    \item \textbf{Stato del database:} prima dell'esecuzione della suite di test, il database deve essere inizializzato in uno stato pulito e deterministico contenente esattamente due fixture di test:
+    \begin{enumerate}
+        \item Account attivo: \texttt{marta.rossi@example.com} / \texttt{Marta!2026} (\texttt{bannato = false}).
+        \item Account bannato: \texttt{achille.bianchi@example.com} / \texttt{Achille!2026} (\texttt{bannato = true}).
+    \end{enumerate}
+    \item \textbf{Strumenti di ispezione:} accesso agli strumenti di sviluppo del browser (\textit{DevTools} -- scheda \textit{Network} e \textit{Application/Cookies}) e ai file di log applicativi del server per la verifica dei requisiti di sicurezza (\texttt{REQ-NF-SEC-02}, \texttt{REQ-NF-SEC-04}).
+\end{itemize}
+
+\paragraph{Requisiti procedurali speciali (\textit{Special Procedural Requirements})}
+\begin{itemize}
+    \item Ogni caso di test deve iniziare con l'utente in stato \textit{Guest} (nessuna sessione attiva in \texttt{GestoreSessione} e cookie/storage del browser azzerati) e posizionato sulla pagina di Login.
+    \item Per il test sulla persistenza della sessione (\texttt{TC-ACC-02-02}), è richiesta la chiusura completa e la successiva riapertura del browser prima di verificare il mantenimento dello stato autenticato.
+    \item Al termine dell'esecuzione dei test negativi e positivi, è obbligatorio ispezionare i log applicativi generati durante la sessione di test per accertare l'assenza di password in chiaro (\texttt{REQ-NF-SEC-04}).
+\end{itemize}
+
+% ---------------------------------------------------------
+% 2.2 CATEGORY PARTITION ANALYSIS
+% ---------------------------------------------------------
+\subsection{Category Partition Analysis}
+
+Dall'analisi delle specifiche di \texttt{UC-ACC-02} (flusso principale, flusso alternativo e flussi di errore del RAD, Sezione~5.3.2), sono stati individuati i parametri di input dell'interfaccia e le condizioni ambientali rilevanti, suddivisi nelle seguenti categorie e scelte:
+
+\begin{itemize}
+    \item \textbf{Parametro 1: Indirizzo E-mail (Input in \texttt{FormDiLogin})}
+    \begin{itemize}
+        \item \texttt{E1}: Campo vuoto (\texttt{""}) (\texttt{[error]})
+        \item \texttt{E2}: Formato sintatticamente non valido (es. \texttt{"martarossi.it"}) (\texttt{[error]})
+        \item \texttt{E3}: Formato valido, ma e-mail non registrata nel sistema (\texttt{[property EmailInesistente]})
+        \item \texttt{E4}: Formato valido ed e-mail associata a un profilo registrato (\texttt{[property EmailValida]})
+    \end{itemize}
+
+    \item \textbf{Parametro 2: Password (Input in \texttt{FormDiLogin})}
+    \begin{itemize}
+        \item \texttt{P1}: Campo vuoto (\texttt{""}) (\texttt{[error]})
+        \item \texttt{P2}: Password non corrispondente a quella registrata per l'e-mail (\texttt{[if EmailValida] [error]})
+        \item \texttt{P3}: Password corretta corrispondente all'account registrato (\texttt{[property PasswordCorretta]})
+    \end{itemize}
+
+    \item \textbf{Parametro 3: Opzione \textit{«Mantieni accesso»} (Controllo in \texttt{FormDiLogin})}
+    \begin{itemize}
+        \item \texttt{M1}: Non selezionata (sessione standard) (\texttt{[if EmailValida and PasswordCorretta]})
+        \item \texttt{M2}: Selezionata (sessione persistente) (\texttt{[if EmailValida and PasswordCorretta]})
+    \end{itemize}
+
+    \item \textbf{Parametro 4: Azione utente alternativa}
+    \begin{itemize}
+        \item \texttt{A1}: Selezione del collegamento \textit{«Password dimenticata»} (\texttt{[single]})
+    \end{itemize}
+
+    \item \textbf{Oggetto dell'Ambiente 1: Stato dell'account nel Database (\texttt{ImpostazioniUtente.bannato})}
+    \begin{itemize}
+        \item \texttt{S1}: Account attivo (\texttt{bannato = false}) (\texttt{[if EmailValida and PasswordCorretta]})
+        \item \texttt{S2}: Account bannato da un amministratore (\texttt{bannato = true}) (\texttt{[if EmailValida and PasswordCorretta] [error]})
+    \end{itemize}
+
+    \item \textbf{Oggetto dell'Ambiente 2: Sicurezza UI, Trasporto e Logging}
+    \begin{itemize}
+        \item \texttt{SEC1}: Mascheramento campo password di default, invio su canale HTTPS e assenza password in chiaro nei log (\texttt{[single]})
+    \end{itemize}
+\end{itemize}
+
+\textbf{Nota sui vincoli di riduzione:} le scelte marcate con \texttt{[error]} e \texttt{[single]} generano direttamente un singolo \textit{Test Frame} dedicato senza moltiplicarsi con le altre variabili (evitando combinazioni ridondanti quali e-mail vuota con account bannato o e-mail inesistente con password errata).
+
+% ---------------------------------------------------------
+% 2.3 TEST FRAMES AND ORACLE
+% ---------------------------------------------------------
+\subsection{Test Frames and Oracle}
+
+Applicando i vincoli della Category Partition Analysis, si ottengono \textbf{8 Test Frame} univoci, ciascuno associato al rispettivo oracolo atteso:
+
+\begin{longtable}{@{}L{1.6cm}L{5.2cm}L{8.4cm}@{}}
+\toprule
+\hrow \hd{Frame ID} & \hd{Combinazione di Scelte} & \hd{Oracolo Atteso (\textit{Oracle})} \\
+\midrule
+\endfirsthead
+\toprule
+\hrow \hd{Frame ID} & \hd{Combinazione di Scelte} & \hd{Oracolo Atteso (\textit{Oracle})} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{TF-01} & \texttt{E4} (E-mail valida) + \texttt{P3} (Password corretta) + \texttt{M1} (Mantieni accesso OFF) + \texttt{S1} (Account attivo) & L'utente viene autenticato; \texttt{GestoreSessione} crea una sessione standard non persistente; reindirizzamento automatico alla schermata \texttt{Home}. \\
+\midrule
+\textbf{TF-02} & \texttt{E4} (E-mail valida) + \texttt{P3} (Password corretta) + \texttt{M2} (Mantieni accesso ON) + \texttt{S1} (Account attivo) & L'utente viene autenticato e reindirizzato alla \texttt{Home}; \texttt{GestoreSessione} configura una sessione persistente che sopravvive alla chiusura e riapertura del browser. \\
+\midrule
+\textbf{TF-03} & \texttt{E1} (E-mail vuota) \textit{oppure} \texttt{P1} (Password vuota) & Il sistema blocca l'invio/accesso senza interrogare il DB, mostra il messaggio \textit{«Campi credenziali incompleti e/o vuoti»} e mantiene l'utente sulla schermata di Login. \\
+\midrule
+\textbf{TF-04} & \texttt{E2} (E-mail con formato sintatticamente non valido) + \texttt{P3} & Il controllo sintattico in \texttt{LoginController} fallisce, segnala l'errore di formato sul campo e-mail e impedisce l'avvio della sessione. \\
+\midrule
+\textbf{TF-05} & \texttt{E3} (E-mail valida ma inesistente nel DB) + \texttt{P3} & Il sistema rileva l'assenza dell'account, blocca la creazione della sessione, mostra un messaggio di incongruenza delle credenziali e resta sulla pagina di Login. \\
+\midrule
+\textbf{TF-06} & \texttt{E4} (E-mail valida) + \texttt{P2} (Password errata) & Il confronto delle credenziali fallisce; il sistema blocca l'accesso, mostra l'avviso di incongruenza delle credenziali e lascia l'utente nella pagina di Login. \\
+\midrule
+\textbf{TF-07} & \texttt{E4} (E-mail valida) + \texttt{P3} (Password corretta) + \texttt{S2} (Account bannato) & Dopo la verifica delle credenziali, il sistema rileva \texttt{bannato = true}, impedisce l'avvio della sessione, mostra un messaggio che informa del ban e blocca l'utente sulla schermata di Login. \\
+\midrule
+\textbf{TF-08} & \texttt{A1} (Click su \textit{«Password dimenticata»}) + \texttt{SEC1} (Controlli UI/HTTPS/Log) & Il click reindirizza alla pagina di recupero password (\texttt{UC-ACC-06}); nella schermata di Login la password è offuscata di default, trasmessa solo via HTTPS e mai scritta in chiaro nei log. \\
+\end{longtable}
+
+% ---------------------------------------------------------
+% 2.4 TEST CASES
+% ---------------------------------------------------------
+\subsection{Test Cases}
+
+Di seguito sono riportate le specifiche esecutive di ciascun caso di test derivato dai Test Frame della Sezione~2.3.
+
+% --- TC-ACC-02-01 ---
+\subsubsection{TC-ACC-02-01: Login con esito positivo e sessione standard}
+\begin{tabular}{@{}>{\bfseries}L{4.0cm}L{11.6cm}@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Dettaglio} \\
+\midrule
+Identificativo & \texttt{TC-ACC-02-01} \\
+Test Frame & \texttt{TF-01} \\
+Requisiti verificati & \texttt{REQ-F-ACC-02}, \texttt{REQ-NF-SUP-01} \\
+Pre-condizioni & L'utente si trova in stato \textit{Guest} sulla schermata \texttt{FormDiLogin}. Nel database esiste l'account attivo \texttt{marta.rossi@example.com} con password \texttt{Marta!2026} (\texttt{bannato = false}). \\
+Flusso di eventi & 
+1. Inserire \texttt{marta.rossi@example.com} nel campo \textit{E-mail}.\newline
+2. Inserire \texttt{Marta!2026} nel campo \textit{Password}.\newline
+3. Lasciare deselezionata la casella \textit{«Mantieni accesso»}.\newline
+4. Premere il pulsante \textit{«Accedi»}. \\
+Oracolo & Il sistema valida sintatticamente i campi, verifica le credenziali sul database, inizializza la sessione standard in \texttt{GestoreSessione} e reindirizza automaticamente l'utente alla pagina \texttt{Home} autenticandolo come \textit{Utente autenticato}. \\
+\bottomrule
+\end{tabular}
+
+% --- TC-ACC-02-02 ---
+\subsubsection{TC-ACC-02-02: Login positivo con opzione \textit{«Mantieni accesso»}}
+\begin{tabular}{@{}>{\bfseries}L{4.0cm}L{11.6cm}@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Dettaglio} \\
+\midrule
+Identificativo & \texttt{TC-ACC-02-02} \\
+Test Frame & \texttt{TF-02} \\
+Requisiti verificati & \texttt{REQ-F-ACC-02}, \texttt{REQ-F-ACC-05} \\
+Pre-condizioni & L'utente si trova in stato \textit{Guest} sulla schermata \texttt{FormDiLogin}. Nel database esiste l'account attivo \texttt{marta.rossi@example.com} / \texttt{Marta!2026}. \\
+Flusso di eventi & 
+1. Inserire \texttt{marta.rossi@example.com} nel campo \textit{E-mail} e \texttt{Marta!2026} nel campo \textit{Password}.\newline
+2. Selezionare l'opzione \textit{«Mantieni accesso»}.\newline
+3. Premere il pulsante \textit{«Accedi»} e verificare l'ingresso nella \texttt{Home}.\newline
+4. Chiudere completamente la finestra del browser e riaprirla navigando verso l'URL della piattaforma H4H. \\
+Oracolo & Al passo 3 viene avviata una sessione persistente. Al passo 4, alla riapertura del browser, l'utente risulta ancora autenticato (accesso diretto all'area riservata/\texttt{Home} senza dover reinserire le credenziali). \\
+\bottomrule
+\end{tabular}
+
+% --- TC-ACC-02-03 ---
+\subsubsection{TC-ACC-02-03: Tentativo di login con campi vuoti o incompleti}
+\begin{tabular}{@{}>{\bfseries}L{4.0cm}L{11.6cm}@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Dettaglio} \\
+\midrule
+Identificativo & \texttt{TC-ACC-02-03} \\
+Test Frame & \texttt{TF-03} \\
+Requisiti verificati & \texttt{REQ-F-ACC-02} (Scenario di errore I -- Campi vuoti/incompleti) \\
+Pre-condizioni & L'utente si trova in stato \textit{Guest} sulla schermata \texttt{FormDiLogin}. \\
+Flusso di eventi & 
+1. Lasciare vuoti sia il campo \textit{E-mail} sia il campo \textit{Password} e premere \textit{«Accedi»}.\newline
+2. Ripetere l'operazione inserendo solo \texttt{marta.rossi@example.com} e lasciando vuoto il campo \textit{Password}, quindi premere \textit{«Accedi»}. \\
+Oracolo & In entrambi i tentativi il sistema impedisce l'accesso, non avvia alcuna sessione in \texttt{GestoreSessione}, mostra a schermo l'avviso \textit{«Campi credenziali incompleti e/o vuoti»} (con indicazione dei formati attesi) e mantiene l'utente sulla schermata di Login. \\
+\bottomrule
+\end{tabular}
+
+% --- TC-ACC-02-04 ---
+\subsubsection{TC-ACC-02-04: Tentativo di login con formato e-mail sintatticamente non valido}
+\begin{tabular}{@{}>{\bfseries}L{4.0cm}L{11.6cm}@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Dettaglio} \\
+\midrule
+Identificativo & \texttt{TC-ACC-02-04} \\
+Test Frame & \texttt{TF-04} \\
+Requisiti verificati & \texttt{REQ-F-ACC-02} \\
+Pre-condizioni & L'utente si trova in stato \textit{Guest} sulla schermata \texttt{FormDiLogin}. \\
+Flusso di eventi & 
+1. Inserire nel campo \textit{E-mail} una stringa priva di sintassi e-mail valida (es. \texttt{martarossi.example.com}).\newline
+2. Inserire \texttt{Marta!2026} nel campo \textit{Password}.\newline
+3. Premere il pulsante \textit{«Accedi»}. \\
+Oracolo & \texttt{LoginController} intercetta l'errore di formato sintattico prima della verifica su database, evidenzia il campo e-mail con un messaggio di formato non valido e blocca la creazione della sessione. \\
+\bottomrule
+\end{tabular}
+
+% --- TC-ACC-02-05 ---
+\subsubsection{TC-ACC-02-05: Tentativo di login con indirizzo e-mail non registrato}
+\begin{tabular}{@{}>{\bfseries}L{4.0cm}L{11.6cm}@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Dettaglio} \\
+\midrule
+Identificativo & \texttt{TC-ACC-02-05} \\
+Test Frame & \texttt{TF-05} \\
+Requisiti verificati & \texttt{REQ-F-ACC-02} (Scenario di errore II -- Credenziali errate) \\
+Pre-condizioni & L'utente si trova in stato \textit{Guest} sulla schermata \texttt{FormDiLogin}. L'indirizzo \texttt{utente.inesistente@example.com} non è presente nel database. \\
+Flusso di eventi & 
+1. Inserire \texttt{utente.inesistente@example.com} nel campo \textit{E-mail}.\newline
+2. Inserire \texttt{Password!2026} nel campo \textit{Password}.\newline
+3. Premere il pulsante \textit{«Accedi»}. \\
+Oracolo & Il sistema rileva che le credenziali non corrispondono ad alcun account registrato, blocca l'accesso senza avviare sessioni, mostra un messaggio di errore relativo all'incongruenza delle credenziali e rimane sulla pagina di Login. \\
+\bottomrule
+\end{tabular}
+
+% --- TC-ACC-02-06 ---
+\subsubsection{TC-ACC-02-06: Tentativo di login con password errata}
+\begin{tabular}{@{}>{\bfseries}L{4.0cm}L{11.6cm}@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Dettaglio} \\
+\midrule
+Identificativo & \texttt{TC-ACC-02-06} \\
+Test Frame & \texttt{TF-06} \\
+Requisiti verificati & \texttt{REQ-F-ACC-02} (Scenario di errore II -- Credenziali errate) \\
+Pre-condizioni & L'utente si trova in stato \textit{Guest} sulla schermata \texttt{FormDiLogin}. L'account \texttt{marta.rossi@example.com} è registrato con password \texttt{Marta!2026}. \\
+Flusso di eventi & 
+1. Inserire \texttt{marta.rossi@example.com} nel campo \textit{E-mail}.\newline
+2. Inserire una password errata (es. \texttt{MartaSbagliata!99}) nel campo \textit{Password}.\newline
+3. Premere il pulsante \textit{«Accedi»}. \\
+Oracolo & Il sistema rileva la mancata corrispondenza della password, impedisce la creazione della sessione, mostra a schermo il messaggio di incongruenza delle credenziali e lascia l'utente nella pagina di Login in attesa di un nuovo tentativo o del recupero password. \\
+\bottomrule
+\end{tabular}
+
+% --- TC-ACC-02-07 ---
+\subsubsection{TC-ACC-02-07: Tentativo di login con account bannato da un Admin}
+\begin{tabular}{@{}>{\bfseries}L{4.0cm}L{11.6cm}@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Dettaglio} \\
+\midrule
+Identificativo & \texttt{TC-ACC-02-07} \\
+Test Frame & \texttt{TF-07} \\
+Requisiti verificati & \texttt{REQ-F-ACC-02} (Scenario di errore III -- Account bannato), \texttt{REQ-F-ADM-03} \\
+Pre-condizioni & L'utente si trova in stato \textit{Guest} sulla schermata \texttt{FormDiLogin}. Nel database esiste l'account \texttt{achille.bianchi@example.com} con password \texttt{Achille!2026} e stato \texttt{bannato = true}. \\
+Flusso di eventi & 
+1. Inserire \texttt{achille.bianchi@example.com} nel campo \textit{E-mail}.\newline
+2. Inserire \texttt{Achille!2026} nel campo \textit{Password}.\newline
+3. Premere il pulsante \textit{«Accedi»}. \\
+Oracolo & Il sistema verifica la correttezza delle credenziali, rileva che l'account risulta bannato, blocca l'accesso senza avviare alcuna sessione in \texttt{GestoreSessione}, mostra un messaggio esplicito che informa l'utente che il suo account è stato bannato e lo mantiene nella schermata di accesso. \\
+\bottomrule
+\end{tabular}
+
+% --- TC-ACC-02-08 ---
+\subsubsection{TC-ACC-02-08: Flusso alternativo \textit{«Password dimenticata»} e verifica requisiti di sicurezza}
+\begin{tabular}{@{}>{\bfseries}L{4.0cm}L{11.6cm}@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Dettaglio} \\
+\midrule
+Identificativo & \texttt{TC-ACC-02-08} \\
+Test Frame & \texttt{TF-08} \\
+Requisiti verificati & \texttt{REQ-F-ACC-06}, \texttt{REQ-NF-SEC-01}, \texttt{REQ-NF-SEC-02}, \texttt{REQ-NF-SEC-04} \\
+Pre-condizioni & L'utente si trova in stato \textit{Guest} sulla schermata \texttt{FormDiLogin}; DevTools del browser e log applicativi del server accessibili per ispezione. \\
+Flusso di eventi & 
+1. Digitare \texttt{Marta!2026} nel campo \textit{Password} senza attivare l'icona di visualizzazione, quindi cliccare sull'icona a forma di occhio per verificarne il comportamento.\newline
+2. Inviare la richiesta di login osservando il traffico nella scheda \textit{Network} e ispezionare i file di log del server.\newline
+3. Tornare su \texttt{FormDiLogin} e selezionare la voce \textit{«Password dimenticata»}. \\
+Oracolo & Al passo 1 la password risulta offuscata di default (pallini/asterischi) e diventa leggibile solo alla pressione dell'icona occhio (\texttt{REQ-NF-SEC-01}). Al passo 2 la trasmissione avviene su protocollo \textbf{HTTPS} (\texttt{REQ-NF-SEC-02}) e nei log del server non compare mai la stringa \texttt{Marta!2026} in chiaro (\texttt{REQ-NF-SEC-04}). Al passo 3 il sistema reindirizza correttamente alla pagina di recupero password (\texttt{UC-ACC-06}). \\
+\bottomrule
+\end{tabular}
+
+\end{document}
