@@ -152,6 +152,143 @@ I casi di test definiti nella Sezione~2 verificano la soddisfazione dei seguenti
 
 \newpage
 
+\section{UC-ACC-01: Registrare un nuovo profilo}
+
+% ---------------------------------------------------------------------
+\subsection{Test Items}
+% ---------------------------------------------------------------------
+
+La presente specifica descrive TC-ACC-01, il caso di test che il Test Plan associa a UC-ACC-01 "Registrare un nuovo profilo" (REQ-F-ACC-01). Il test è di tipo \textit{black-box}, a livello di sistema: l'oracolo si basa esclusivamente sull'output dell'interfaccia e sullo stato persistente. Il test coinvolge anche i requisiti REQ-NF-SEC-01, REQ-NF-SEC-02, REQ-NF-SEC-03 e REQ-NF-SEC-04.
+
+\textbf{Test items.} I componenti coinvolti, con i nomi del component diagram dell'SDD, sono:
+\begin{itemize}
+  \item \textbf{\texttt{Accesso}} (Interface Layer): pagina che presenta il modulo di registrazione (nome, cognome, nickname, e-mail, password offuscata di default) con i pulsanti "Crea Account" e "Annulla", e che mostra i messaggi di esito.
+  \item \textbf{\texttt{GestoreUtenti}} (Application Logic Layer): valida i dati, verifica l'univocità dell'e-mail, crea il profilo (\texttt{Utente} e \texttt{ImpostazioniUtente}) salvando la password come hash e avvia la sessione dell'utente appena registrato.
+  \item \textbf{\texttt{UtenteRepository}} (Storage Layer): persistenza dei profili su MySQL e vincolo di univocità dell'e-mail.
+\end{itemize}
+
+\textbf{Intercase dependencies.} TC-ACC-01 non dipende da altri casi di test. Nel Test Plan è eseguito nella Fase 2 insieme a TC-ACC-02, prima dei casi di test dei sottosistemi che dipendono da \textit{Account}.
+
+\textbf{Environmental needs.}
+\begingroup\sloppy
+\begin{itemize}
+  \item Applicazione Spring Boot con interfaccia Thymeleaf, eseguita in locale o in \textit{staging} ed esposta solo tramite HTTPS; browser aggiornato (Chrome o Firefox) con DevTools, per verificare che la richiesta viaggi su HTTPS.
+  \item Database MySQL di test, riportato prima dell'esecuzione a uno stato noto che contiene un solo profilo di riferimento: nome \texttt{Mario}, cognome \texttt{Rossi}, nickname \texttt{mrossi}, e-mail \texttt{mario.rossi@example.com}, \texttt{ruolo} = \texttt{UTENTE}, \texttt{bannato} = \texttt{false}.
+  \item Accesso in lettura al database e ai log applicativi, per verificare l'oracolo.
+\end{itemize}
+\endgroup
+
+\textbf{Special procedural requirements.}
+\begin{itemize}
+  \item Il database deve essere ripristinato allo stato iniziale descritto sopra prima di ogni esecuzione.
+  \item Il test comincia dalla pagina principale, senza alcuna sessione autenticata attiva (entry condition del caso d'uso).
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Category Partition Analysis}
+% ---------------------------------------------------------------------
+
+\textbf{Parametri:} nome, cognome, nickname, e-mail, password.\\
+\textbf{Oggetti dell'ambiente:} database degli utenti (presenza dell'e-mail fra i profili già registrati).
+
+Nome, cognome e nickname sono soggetti allo stesso unico vincolo, l'obbligatorietà, e a uno stesso comportamento in caso di errore. Per questo sono trattati come un'unica classe di equivalenza nella categoria "Campi obbligatori". Le scelte marcate con \texttt{[error]} non vengono combinate con le altre e producono un solo test frame ciascuna; \texttt{[property]} e \texttt{[if]} escludono le combinazioni prive di significato.
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}L{3.3cm}Y L{1.3cm}L{2.7cm}@{}}
+\toprule
+\hrow \hd{Parametro} & \hd{Categoria} & \hd{Scelta} & \hd{Codice} & \hd{Vincolo} \\
+\midrule
+Nome, cognome, nickname, e-mail, password & Campi obbligatori & Almeno un campo vuoto & CO1 & \texttt{[error]} \\
+ & & Tutti valorizzati & CO2 & \\
+\midrule
+E-mail & Formato & Non valido & FE1 & \texttt{[error]} \\
+       &         & Valido & FE2 & \texttt{[property EMAIL\_OK]} \\
+\midrule
+Database utenti (ambiente) & Presenza dell'e-mail & Già registrata & UE1 & \texttt{[if EMAIL\_OK]} \texttt{[error]} \\
+       &         & Non registrata & UE2 & \texttt{[if EMAIL\_OK]} \\
+\midrule
+Password & Lunghezza & Minore di 8 caratteri & LP1 & \texttt{[error]} \\
+         &           & Esattamente 8 caratteri (limite) & LP2 & \\
+         &           & Maggiore di 8 caratteri & LP3 & \\
+\cmidrule{2-5}
+         & Lettera maiuscola & Assente & MP1 & \texttt{[error]} \\
+         &                   & Presente & MP2 & \\
+\cmidrule{2-5}
+         & Carattere numerico & Assente & NP1 & \texttt{[error]} \\
+         &                    & Presente & NP2 & \\
+\cmidrule{2-5}
+         & Simbolo speciale & Assente & SP1 & \texttt{[error]} \\
+         &                  & Presente & SP2 & \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Fonte dei vincoli.} L'obbligatorietà dei cinque campi deriva dal servizio "Registrazione utente" dell'SDD; i criteri sulla password derivano da REQ-NF-SEC-03. L'univocità è richiesta solo per l'e-mail, per cui non è prevista una categoria di univocità del nickname. Il vincolo \texttt{[if EMAIL\_OK]} riflette l'ordine dei controlli descritto nel RAD (SD-ACC-01): l'esistenza dell'e-mail viene verificata solo se il formato dei dati è conforme.
+
+% ---------------------------------------------------------------------
+\subsection{Test Frames and Oracle}
+% ---------------------------------------------------------------------
+
+L'applicazione dei vincoli produce 9 test frame: 2 con esito positivo (valore limite e valore interno della lunghezza della password) e 7 di errore, uno per ciascuna scelta marcata \texttt{[error]}.
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\hyphenchar\font=-1}p{2.6cm}L{5.0cm}Y@{}}
+\toprule
+\hrow \hd{Test frame} & \hd{Combinazione di scelte} & \hd{Oracolo} \\
+\midrule
+TF-ACC-01-01 & CO2, FE2, UE2, LP2, MP2, NP2, SP2 \newline \textit{Tutti i dati validi; password di esattamente 8 caratteri.} & Messaggio di avvenuta registrazione; utente autenticato; nuovo profilo attivo nel database con password salvata come hash; password assente in chiaro nei log. \\
+TF-ACC-01-02 & CO2, FE2, UE2, LP3, MP2, NP2, SP2 \newline \textit{Tutti i dati validi; password di più di 8 caratteri.} & Come TF-ACC-01-01. \\
+TF-ACC-01-03 & \textbf{CO1} \newline \textit{Almeno un campo obbligatorio vuoto; restanti campi con valori validi.} & Campo vuoto evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database. \\
+TF-ACC-01-04 & CO2, \textbf{FE1}, LP3, MP2, NP2, SP2 \newline \textit{E-mail con formato non valido.} & Campo e-mail evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database. \\
+TF-ACC-01-05 & CO2, FE2, \textbf{UE1}, LP3, MP2, NP2, SP2 \newline \textit{E-mail già associata a un profilo registrato.} & Campo e-mail evidenziato con il messaggio "Credenziali già in uso"; nessun nuovo profilo nel database. \\
+TF-ACC-01-06 & CO2, FE2, UE2, \textbf{LP1}, MP2, NP2, SP2 \newline \textit{Password di meno di 8 caratteri.} & Campo password evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database. \\
+TF-ACC-01-07 & CO2, FE2, UE2, LP3, \textbf{MP1}, NP2, SP2 \newline \textit{Password senza lettera maiuscola.} & Come TF-ACC-01-06. \\
+TF-ACC-01-08 & CO2, FE2, UE2, LP3, MP2, \textbf{NP1}, SP2 \newline \textit{Password senza carattere numerico.} & Come TF-ACC-01-06. \\
+TF-ACC-01-09 & CO2, FE2, UE2, LP3, MP2, NP2, \textbf{SP1} \newline \textit{Password senza simbolo speciale.} & Come TF-ACC-01-06. \\
+\bottomrule
+\end{tabularx}
+
+% ---------------------------------------------------------------------
+\subsection{Test Cases}
+% ---------------------------------------------------------------------
+
+A ogni test frame corrisponde un test case. Pre-condizioni, flusso di eventi e dati di riferimento sono comuni a tutti i test case e vengono riportati una sola volta; la tabella successiva indica, per ciascun test case, solo i valori di input che differiscono dai dati di riferimento e l'oracolo.
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{3.3cm}Y@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Valore} \\
+\midrule
+Caso d'uso / requisiti & UC-ACC-01; REQ-F-ACC-01, REQ-NF-SEC-01, REQ-NF-SEC-02, REQ-NF-SEC-03, REQ-NF-SEC-04 \\
+Pre-condizioni comuni & Il Guest si trova sulla pagina principale senza alcuna sessione autenticata attiva. Il database è nello stato iniziale descritto in 2.1: contiene solo il profilo \texttt{mrossi} con e-mail \texttt{mario.rossi@example.com} e nessun profilo con e-mail \texttt{luca.bianchi@example.com}. \\
+Dati di riferimento & nome \texttt{Luca}; cognome \texttt{Bianchi}; nickname \texttt{lucab}; e-mail \texttt{luca.bianchi@example.com}; password \texttt{Sicura2026!}. \\
+Flusso di eventi comune &
+  1. Il Guest seleziona "Registrati" dalla pagina principale. \newline
+  2. Il sistema presenta il modulo di registrazione. \newline
+  3. Il Guest inserisce i dati di riferimento, modificati come indicato nella colonna "Input" del test case, e preme "Crea Account". \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+\begingroup\sloppy
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\hyphenchar\font=-1}p{2.5cm}>{\raggedright\arraybackslash\hyphenchar\font=-1}p{2.5cm}L{4.7cm}Y@{}}
+\toprule
+\hrow \hd{Test case} & \hd{Frame} & \hd{Input} & \hd{Oracolo} \\
+\midrule
+TC-ACC-01-01 & TF-ACC-01-01 & password \texttt{Passw0r!} (8 caratteri) & Messaggio di avvenuta registrazione; l'utente risulta autenticato senza dover effettuare il login; nel database esiste un nuovo profilo (\texttt{Luca}, \texttt{Bianchi}, \texttt{lucab}, \texttt{luca.bianchi@example.com}) con \texttt{ruolo} = \texttt{UTENTE}, \texttt{bannato} = \texttt{false} e password salvata come hash; durante l'inserimento il campo password era offuscato e la richiesta è stata trasmessa su HTTPS; \texttt{Passw0r!} non compare nei log; il profilo \texttt{mrossi} è invariato. \\
+TC-ACC-01-02 & TF-ACC-01-02 & nessuna variazione (password \texttt{Sicura2026!}, 11 caratteri) & Come TC-ACC-01-01, con riferimento alla password \texttt{Sicura2026!}. \\
+TC-ACC-01-03 & TF-ACC-01-03 & nickname vuoto & Campo nickname evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database. \\
+TC-ACC-01-04 & TF-ACC-01-04 & e-mail \texttt{luca.bianchiexample.com} & Campo e-mail evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database. \\
+TC-ACC-01-05 & TF-ACC-01-05 & e-mail \texttt{mario.rossi@example.com} & Campo e-mail evidenziato con il messaggio "Credenziali già in uso"; nessun nuovo profilo nel database; il profilo \texttt{mrossi} è invariato. \\
+TC-ACC-01-06 & TF-ACC-01-06 & password \texttt{Pass1!} (6 caratteri) & Campo password evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database; \texttt{Pass1!} non compare nei log. \\
+TC-ACC-01-07 & TF-ACC-01-07 & password \texttt{sicura2026!} & Come TC-ACC-01-06, con riferimento alla password \texttt{sicura2026!}. \\
+TC-ACC-01-08 & TF-ACC-01-08 & password \texttt{SicuraPass!} & Come TC-ACC-01-06, con riferimento alla password \texttt{SicuraPass!}. \\
+TC-ACC-01-09 & TF-ACC-01-09 & password \texttt{Sicura2026} & Come TC-ACC-01-06, con riferimento alla password \texttt{Sicura2026}. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
 % =========================================================
 % CASO D'USO: UC-ACC-02
 % =========================================================
