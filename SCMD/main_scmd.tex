@@ -1,0 +1,141 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[italian]{babel}
+\usepackage[a4paper,hmargin=2.3cm,vmargin=1.95cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+
+\graphicspath{{images/}{../RAD/images/}{../SDD/images/}}
+
+% ---------- Colori e stile ----------
+\definecolor{h4hblue}{HTML}{1F3864}
+\definecolor{headgray}{HTML}{D9E2F3}
+
+\titleformat{\section}{\large\bfseries\color{h4hblue}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{h4hblue}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.75em}{0.25em}
+\titlespacing*{\subsection}{0pt}{0.55em}{0.2em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\setlist[itemize]{itemsep=0.15em,topsep=0.15em,parsep=0pt}
+
+% ---------- Intestazione / piè di pagina ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Human 4 Human --- Software Configuration Management Document}
+\fancyfoot[R]{\small Pagina \thepage}
+
+% ---------- Tabelle ----------
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\hd}[1]{\textbf{#1}}
+\newcommand{\hrow}{\rowcolor{headgray}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ----- Necessari per ogni documento per GitHub Actions -----
+
+\newcommand{\projectname}{H4H}
+\newcommand{\docname}{SCMD}
+\newcommand{\docversion}{1.0.0}
+
+% -----------------------------
+
+\begin{document}
+
+% ---------- Frontespizio ----------
+\begin{center}
+  {\Huge\bfseries\color{h4hblue} SOFTWARE CONFIGURATION\\[0.15em] MANAGEMENT DOCUMENT\par}
+  \vspace{0.7em}
+  {\LARGE\bfseries Human 4 Human\par}
+  \vspace{0.35em}
+  {\large\itshape «Il tuo tempo non è gratis»\par}
+\end{center}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{H4H_logo_noBG.png}
+\end{figure}
+
+\vspace{0.4em}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
+\toprule
+\hrow \hd{Campo} & \hd{Valore} \\
+\midrule
+Team identifier & C11 \\
+Team name & Human4Human \\
+Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
+Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
+Versione del documento & \docversion{} \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+Il presente documento definisce le convenzioni e le pratiche di gestione della configurazione adottate dal team \textbf{Human4Human} (C11) per il versionamento, la tracciabilità e l'aggiornamento controllato della documentazione ufficiale del sistema software \projectname{}.
+
+\subsection*{Controllo delle versioni}
+
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2cm}L{3.8cm}Y@{}}
+\toprule
+\hrow \hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione} \\
+\midrule
+02/12/2026 & 1.0.0 & AC, AD, SDM, TG, MI, DR & Versione iniziale dello SCMD relativa alle politiche di versionamento documentale. \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+% ===========================
+% CAPITOLI
+% ===========================
+
+\section{Riferimento metodologico -- \projectname{}}
+
+Per le pratiche di gestione della configurazione e lo schema di versionamento è stata usata come fonte primaria la trattazione del Capitolo~13 (\textit{Configuration Management}) di B.~Bruegge e A.~H.~Dutoit, \textit{Object-Oriented Software Engineering: Using UML, Patterns, and Java}, 3rd ed., Prentice Hall, 2010 (ISBN: 978-0-13-606125-0).
+
+\section{Schema di versionamento documentale (\texttt{X.Y.Z})}
+
+Secondo i \textit{Version Identification Schemes} (Bruegge e Dutoit, Cap.~13, Sez.~13.3.6), ogni documento ufficiale (\textit{Configuration Item} documentale) utilizza uno schema gerarchico a tre cifre \textbf{\texttt{X.Y.Z}}, applicato uniformemente a RAD, SDD e documenti successivi di \projectname{}.
+
+\begingroup
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.9cm}L{3.0cm}Y@{}}
+\toprule
+\hrow \hd{Cifra} & \hd{Tipo di modifica} & \hd{Criterio di incremento ed esempi nei documenti di \projectname{}} \\
+\midrule
+\textbf{\texttt{X}} & \textbf{Cambiamento importante} (\textit{Major}) & Variazione rilevante del documento: consolidamento di una nuova \textit{baseline} o aggiunta massiva di contenuti (sezioni intere, diagrammi, tabelle). L'incremento di \texttt{X} azzera \texttt{Y} e \texttt{Z}. \textit{Es.: emissione iniziale di RAD (\texttt{1.0.0}, 21/10/2026) e SDD (\texttt{1.0.0}, 17/11/2026).} \\
+\textbf{\texttt{Y}} & \textbf{Modifica parziale} (\textit{Minor}) & Modifica parziale di importanza non trascurabile, quale l'aggiunta di un paragrafo/sottosezione o interventi su più punti. L'incremento di \texttt{Y} azzera \texttt{Z}. \textit{Es.: RAD \texttt{1.1.0} (scenari), \texttt{1.2.0} (BCE e use case), \texttt{1.4.0} (ambiguità); SDD \texttt{1.1.0} (Design Goals), \texttt{1.2.0} (modifiche su più punti).} \\
+\textbf{\texttt{Z}} & \textbf{Modifica minore} (\textit{Patch}) & Interventi circoscritti che non stravolgono flusso né direzione del documento: correzioni sintattiche/semantiche, refusi, ritocchi di poche righe o parole e piccole aggiunte. \textit{Es.: RAD \texttt{1.2.1} (revisione post-sprint) e \texttt{1.3.1} (dettagli e refusi).} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\section{Gestione operativa del versionamento in \projectname{}}
+
+Dall'impostazione di RAD e SDD derivano le seguenti regole operative, coerenti con \textit{Configuration Item}, \textit{Promotion}, \textit{Status Accounting} e \textit{Change Management} (Bruegge e Dutoit, Cap.~13):
+
+\begin{itemize}
+  \item \textbf{Struttura dei \textit{Configuration Items}:} ogni documento risiede nella propria cartella (\texttt{RAD/}, \texttt{SDD/}, \texttt{SCMD/}) con il sorgente \texttt{main\_<doc>.tex} e la sottocartella \texttt{images/} (diagrammi e mockup), versionati insieme come unico aggregato.
+  \item \textbf{Tracciabilità (\textit{Status Accounting}):} a ogni nuova versione si aggiornano \texttt{\textbackslash docversion}, il campo \textit{Versione del documento} nel frontespizio e la tabella \textit{Controllo delle versioni} (\textit{Data}, \textit{Versione}, sigle \textit{Autori} tra \texttt{AC, AD, SDM, TG, MI, DR}, \textit{Descrizione}). Nel RAD è inoltre allineata la versione interna di ciascun caso d'uso.
+  \item \textbf{Automazione con GitHub Actions e CI (\texttt{REQ-NF-SUP-02}, \texttt{DG-6}):} ogni \texttt{.tex} dichiara le macro obbligatorie \texttt{\textbackslash projectname}, \texttt{\textbackslash docname} e \texttt{\textbackslash docversion} per la build automatica via \textbf{GitHub Actions}.
+  \item \textbf{Controllo delle modifiche (\textit{Change Management}):} gli incrementi \texttt{Z} e \texttt{Y} sono gestiti dal Team con revisioni collegiali (es.\ post-sprint); gli incrementi \texttt{X} o modifiche post-release su \textit{baseline} consolidate (es.\ aggiornamenti architetturali dell'SDD) richiedono una \textit{Change Request} (CR) condivisa con PM (\texttt{LC}, \texttt{GS}) e Sponsor (\texttt{FF}, \texttt{FP}).
+\end{itemize}
+
+\end{document}
