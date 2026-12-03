@@ -20,6 +20,7 @@
 \usepackage{float}
 \usepackage{caption}
 \usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
 
 \graphicspath{{images/}}
 
@@ -54,7 +55,7 @@
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{DPD}
-\newcommand{\docversion}{1.1.0}
+\newcommand{\docversion}{1.2.0}
 
 % -----------------------------
 
@@ -99,6 +100,7 @@ Documento descrivente i Design Pattern adottati nella progettazione a oggetti de
 \midrule
 24/11/2026 & 1.0.0 & AC, AD, SDM, TG, MI, DR & Versione iniziale del Design Pattern Document. \\
 26/11/2026 & 1.1.0 & AC, AD, SDM, TG, MI, DR & Revisione post-retrospettiva: aggiunta Singleton, allineamento nomenclatura con RAD e integrazione Design Goal nei razionali. \\
+02/12/2026 & 1.2.0 & TG & Allineamento gestione sessioni nel Singleton, terminologia di ban nel Proxy (\texttt{REQ-F-ADM-03}) e corrispondenza con il Component Diagram. \\
 \bottomrule
 \end{tabularx}
 
@@ -119,8 +121,20 @@ Tutte le scelte progettuali documentate nelle sezioni successive sono guidate da
 	\item \textbf{Estendibilità:} predisporre punti di estensione basati su interfacce e composizione per consentire l'introduzione futura di nuove funzionalità (es. nuovi canali di notifica o nuovi driver di archiviazione) senza alterare il codice esistente.
 \end{itemize}
 
-\paragraph{Nota di raccordo con il RAD}
+\paragraph{Nota di raccordo con il RAD e con il Component Diagram}
 Durante il passaggio dall'analisi alla progettazione di dettaglio, gli oggetti di controllo e di confine individuati nel Requirements Analysis Document (come \texttt{PubblicazioneController}, \texttt{FormPubblicazione} e \texttt{SchedaProfiloUtente}) sono stati rifiniti in controllori coesi (\texttt{PostControl}, \texttt{CommentoControl}, \texttt{BozzaControl}), mantenendo piena corrispondenza con le entità del modello di dominio (\texttt{Utente}, \texttt{Post}, \texttt{Immagine}, \texttt{Commento}, \texttt{Bozza}, \texttt{ImpostazioniUtente}, \texttt{UtilizzoGiornaliero}) e con le operazioni previste dai requisiti funzionali (inclusa la modifica dei post \texttt{modificaPost()}, tracciata su \texttt{REQ-F-CON-02}).
+
+Inoltre, i nomi adottati nella descrizione dei pattern privilegiano la leggibilità nel contesto progettuale specifico; la tabella seguente esplicita la corrispondenza con i termini del \textit{Component Diagram} e del dominio:
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.4cm}L{4.4cm}Y@{}}
+\toprule
+\hrow \hd{Nome nel Pattern / DPD} & \hd{Component Diagram / RAD} & \hd{Note di allineamento} \\
+\midrule
+\texttt{ContenutiFacade} & \texttt{GestoreContenuti} & Facciata unificata per le operazioni sui contenuti (\texttt{Post}, \texttt{Commento}, \texttt{Bozza}). \\
+Autenticazione / sessione & \texttt{Accesso} & Modulo/area di autenticazione e gestione accesso utente. \\
+Bannaggio amministrativo & \texttt{REQ-F-ADM-03} & Distinto dal blocco tra utenti (\texttt{REQ-F-REL-04}). \\
+\bottomrule
+\end{tabularx}
 
 \subsection{Definitions, acronyms, and abbreviations}
 \begin{itemize}
@@ -139,7 +153,7 @@ Durante il passaggio dall'analisi alla progettazione di dettaglio, gli oggetti d
 \begin{itemize}
 	\item B.~Bruegge e A.~H.~Dutoit, \textit{Object-Oriented Software Engineering Using UML, Patterns, and Java}, 3\textsuperscript{a} ed., Pearson, 2009.
 	\item E.~Gamma, R.~Helm, R.~Johnson, e J.~Vlissides, \textit{Design Patterns: Elements of Reusable Object-Oriented Software}, Addison-Wesley, 1994.
-	\item Requirements Analysis Document (RAD) -- Human 4 Human, v1.3.0.
+	\item Requirements Analysis Document (RAD) -- Human 4 Human, v1.3.0 / v1.4.0.
 \end{itemize}
 
 \newpage
@@ -158,8 +172,8 @@ Di seguito vengono descritti i cinque Design Pattern adottati nel sistema, corre
 \hrow \hd{Attributo} & \hd{Dettaglio} \\
 \midrule
 Categoria & Strutturale (\textit{Structural}) \\
-Ambito applicativo & Gestione Contenuti (\texttt{Post}, \texttt{Commento}, \texttt{Bozza}) \\
-Partecipanti & \texttt{ContenutiFacade} (Facade); \texttt{PostControl}, \texttt{CommentoControl}, \texttt{BozzaControl} (Controllori interni); \texttt{FormPubblicazione}, \texttt{Home}, \texttt{SchedaProfiloUtente}, \texttt{PannelloAdmin} (Client) \\
+Ambito applicativo & Gestione Contenuti (\texttt{GestoreContenuti}; \texttt{Post}, \texttt{Commento}, \texttt{Bozza}) \\
+Partecipanti & \texttt{ContenutiFacade} (Facade, corrispondente a \texttt{GestoreContenuti}); \texttt{PostControl}, \texttt{CommentoControl}, \texttt{BozzaControl} (Controllori interni); \texttt{FormPubblicazione}, \texttt{Home}, \texttt{SchedaProfiloUtente}, \texttt{PannelloAdmin} (Client) \\
 Requisiti correlati & REQ-F-CON-01, REQ-F-CON-02, REQ-F-CON-03, REQ-F-CON-04, REQ-F-CON-05, REQ-F-ADM-02 \\
 \bottomrule
 \end{tabularx}
@@ -168,7 +182,7 @@ Requisiti correlati & REQ-F-CON-01, REQ-F-CON-02, REQ-F-CON-03, REQ-F-CON-04, RE
 La gestione dei contenuti comprende operazioni eterogenee: pubblicazione (\texttt{pubblicaPost()}), modifica (\texttt{modificaPost()}), eliminazione (\texttt{eliminaPost()}), salvataggio bozze (\texttt{salvaBozza()}) e inserimento commenti (\texttt{aggiungiCommento()}). Tali responsabilità sono ripartite su più controllori (\texttt{PostControl}, \texttt{CommentoControl}, \texttt{BozzaControl}) che interagiscono con le entità del modello di dominio (\texttt{Post}, \texttt{Immagine}, \texttt{Commento}, \texttt{Bozza}) e i repository (\texttt{PostRepository}, \texttt{BozzaRepository}). Esporre direttamente tutti questi oggetti alle viste (\texttt{FormPubblicazione}, \texttt{Home}, \texttt{SchedaProfiloUtente}, \texttt{PannelloAdmin}) causerebbe un accoppiamento elevato tra presentazione e logica applicativa.
 
 \paragraph{Soluzione e Razionale (Design Goal)}
-La classe \texttt{ContenutiFacade} fornisce un'interfaccia unica di alto livello verso le viste, smistando internamente le richieste al controllore competente.
+La classe \texttt{ContenutiFacade} (nel Component Diagram: \texttt{GestoreContenuti}) fornisce un'interfaccia unica di alto livello verso le viste, smistando internamente le richieste al controllore competente.
 \begin{itemize}
 	\item \textbf{Manutenibilità:} eventuali modifiche interne alla logica di gestione di bozze, commenti o allegati restano confinate nei rispettivi controllori senza richiedere interventi sulle classi dell'interfaccia utente.
 	\item \textbf{Estendibilità:} l'aggiunta di nuove operazioni sui contenuti (es. segnalazione o archiviazione) può essere integrata aggiungendo un nuovo controllore dietro \texttt{ContenutiFacade} senza alterare l'architettura esistente.
@@ -226,25 +240,25 @@ Il pattern Bridge disaccoppia l'astrazione \texttt{PostRepository} dall'interfac
 \hrow \hd{Attributo} & \hd{Dettaglio} \\
 \midrule
 Categoria & Strutturale (\textit{Structural}) \\
-Ambito applicativo & Gestione \texttt{Utente} e Amministrazione (\texttt{Ruolo.ADMIN}) \\
+Ambito applicativo & Gestione \texttt{Utente} e Bannaggio Amministrativo (\texttt{Ruolo.ADMIN}) \\
 Partecipanti & \texttt{ServizioUtenti} (Subject); \texttt{UtentiProxy} (Proxy); \texttt{GestoreUtenti} (RealSubject); \texttt{PannelloAdmin} (Client) \\
 Requisiti correlati & REQ-F-ACC-03, REQ-F-ADM-01, REQ-F-ADM-02, REQ-F-ADM-03, REQ-NF-PRI-03 \\
 \bottomrule
 \end{tabularx}
 
 \paragraph{Problema e Contesto}
-Le azioni critiche sugli account -- blocco utente (\texttt{bloccaUtente()}), sblocco (\texttt{sbloccaUtente()}) ed eliminazione definitiva del profilo (\texttt{eliminaProfilo()}) -- devono essere eseguite esclusivamente da utenti dotati di ruolo \texttt{ADMIN} o dal legittimo titolare dell'account (\texttt{Utente}). Inserire tali verifiche direttamente in \texttt{GestoreUtenti} violerebbe la separazione delle responsabilità.
+Le azioni amministrative critiche sugli account -- in particolare il bannaggio di un utente (\texttt{bannaUtente()}, tracciato su \texttt{REQ-F-ADM-03}, distinto dal blocco tra utenti di \texttt{REQ-F-REL-04}) e le operazioni di gestione profilo/moderazione coperte dai requisiti \texttt{REQ-F-ACC-03}, \texttt{REQ-F-ADM-01}, \texttt{REQ-F-ADM-02} e \texttt{REQ-NF-PRI-03} -- devono essere eseguite esclusivamente da utenti dotati di ruolo \texttt{ADMIN} o dal soggetto autorizzato. Inserire tali verifiche direttamente in \texttt{GestoreUtenti} violerebbe la separazione delle responsabilità.
 
 \paragraph{Soluzione e Razionale (Design Goal)}
 \texttt{UtentiProxy} implementa l'interfaccia \texttt{ServizioUtenti} e intercetta le richieste provenienti da \texttt{PannelloAdmin} prima di delegarle a \texttt{GestoreUtenti} (\texttt{realSubject}).
 \begin{itemize}
-	\item \textbf{Manutenibilità:} le regole di autorizzazione e controllo dei permessi sono centralizzate in \texttt{UtentiProxy}, rendendo semplice l'aggiornamento delle policy di sicurezza senza toccare le operazioni di gestione profilo in \texttt{GestoreUtenti}.
-	\item \textbf{Estendibilità:} qualora vengano introdotti nuovi ruoli di moderazione o ulteriori controlli (es. logging di audit sulle azioni amministrative), è possibile estendere o sostituire il proxy in modo trasparente per i client.
+	\item \textbf{Manutenibilità:} le regole di autorizzazione e controllo dei permessi (incluso il controllo di ban \texttt{REQ-F-ADM-03}) sono centralizzate in \texttt{UtentiProxy}, rendendo semplice l'aggiornamento delle policy di sicurezza senza toccare \texttt{GestoreUtenti}.
+	\item \textbf{Estendibilità:} qualora vengano introdotti nuovi ruoli di moderazione o ulteriori controlli sui requisiti amministrativi, è possibile estendere o sostituire il proxy in modo trasparente per i client.
 \end{itemize}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Protection-proxy-pattern-3.jpeg}
+    \includegraphics[width=0.85\textwidth]{Protection-proxy-pattern-3.jpg}
     \caption*{Diagramma UML del pattern Protection Proxy per la gestione utenti}
 \end{figure}
 
@@ -287,27 +301,27 @@ Il pattern Strategy incapsula gli algoritmi di invio in classi distinte (\texttt
 % ---------------------------------------------------------
 % PATTERN 5: SINGLETON
 % ---------------------------------------------------------
-\subsection{Singleton Pattern -- Gestione Centralizzata della Sessione}
+\subsection{Singleton Pattern -- Gestione Centralizzata delle Sessioni}
 
 \begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
 \toprule
 \hrow \hd{Attributo} & \hd{Dettaglio} \\
 \midrule
 Categoria & Creazionale (\textit{Creational}) \\
-Ambito applicativo & Gestione Sessione Utente (\texttt{Utente}) e Accesso Risorse Condivise \\
+Ambito applicativo & Gestione Sessione Utente (\texttt{Accesso} / \texttt{Utente}) e Accesso Risorse Condivise \\
 Partecipanti & \texttt{GestoreSessione} (Singleton) \\
 Requisiti correlati & REQ-F-ACC-02, REQ-F-ACC-05, REQ-F-BEN-01, REQ-NF-SEC-02 \\
 \bottomrule
 \end{tabularx}
 
 \paragraph{Problema e Contesto}
-Più componenti del sistema (autenticazione di \texttt{Utente}, controllo dei permessi amministrativi \texttt{Ruolo.ADMIN}, tracciamento di \texttt{UtilizzoGiornaliero}) necessitano di accedere in modo coerente allo stato della sessione corrente dell'utente autenticato. La creazione di istanze multiple indipendenti causerebbe inconsistenze nello stato della sessione e nel conteggio del tempo d'uso.
+Più componenti del sistema (modulo \texttt{Accesso} / autenticazione di \texttt{Utente}, controllo dei permessi amministrativi \texttt{Ruolo.ADMIN}, tracciamento di \texttt{UtilizzoGiornaliero}) necessitano di accedere in modo coerente alle sessioni attive. Tuttavia, mantenere un singolo campo mutabile \texttt{utenteCorrente} condiviso su una singola istanza lato server tra più utenti collegati contemporaneamente genererebbe conflitti o sovrascritture tra sessioni distinte; la gestione delle sessioni deve quindi essere indicizzata per sessione/contesto utente (oppure localizzata al contesto della singola sessione client).
 
 \paragraph{Soluzione e Razionale (Design Goal)}
-La classe \texttt{GestoreSessione} applica il pattern Singleton rendendo privato il proprio costruttore e fornendo un unico punto di accesso globale tramite il metodo statico \texttt{getInstance()}, garantendo l'esistenza di una sola istanza attiva per l'intero ciclo di vita dell'esecuzione.
+La classe \texttt{GestoreSessione} applica il pattern Singleton rendendo privato il proprio costruttore e fornendo un unico punto di accesso tramite \texttt{getInstance()}, gestendo le sessioni attive in modo isolato per identificativo di sessione/contesto utente (senza sovrascrivere lo stato tra utenti concorrenti).
 \begin{itemize}
-	\item \textbf{Manutenibilità:} centralizza in un unico oggetto lo stato della sessione e le relative operazioni di inizializzazione e invalidazione, evitando duplicazioni di stato tra diversi controllori.
-	\item \textbf{Estendibilità:} consente di arricchire in modo uniforme i metadati associati alla sessione (es. token di sicurezza o timer di benessere digitale) espandendo un solo componente condiviso.
+	\item \textbf{Manutenibilità:} centralizza in un unico gestore la creazione, il recupero e l'invalidazione delle sessioni, evitando duplicazioni di logica tra diversi controllori e prevenendo la condivisione impropria di uno stesso stato utente tra sessioni diverse.
+	\item \textbf{Estendibilità:} consente di arricchire in modo uniforme i metadati associati a ciascuna sessione (es. persistenza \textit{Mantieni accesso}, token di sicurezza o timer di benessere digitale) espandendo un solo componente condiviso.
 \end{itemize}
 
 \begin{figure}[H]
