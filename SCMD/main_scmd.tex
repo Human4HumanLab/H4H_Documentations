@@ -96,7 +96,7 @@ Il presente documento definisce le convenzioni e le pratiche di gestione della c
 \toprule
 \hrow \hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione} \\
 \midrule
-02/12/2026 & 1.0.0 & AC, AD, SDM, TG, MI, DR & Versione iniziale dello SCMD relativa alle politiche di versionamento documentale. \\
+02/12/2026 & 1.1.0 & AC, AD, SDM, TG, MI, DR & Versione iniziale dello SCMD relativa alle politiche di versionamento documentale. \\
 \bottomrule
 \end{tabularx}
 
@@ -149,13 +149,17 @@ La gestione delle varianti del lavoro in corso avviene tramite \textit{branching
   \item \textbf{Template:} per ogni documento i PM (\texttt{LC}, \texttt{GS}) forniscono un \textit{template} \LaTeX{}, basato sulla struttura di Bruegge e Dutoit, nella cartella \texttt{template/} della repository.
   \item \textbf{Un branch per documento:} il team crea un branch dedicato a ciascun documento e vi lavora fino al completamento della versione prevista.
   \item \textbf{Branch e versioni:} per prassi il branch corrisponde a una versione del documento (schema \texttt{X.Y.Z}, Sezione~2): completata la versione, il branch viene integrato in \texttt{main} tramite \textit{merge}. Nella pratica uno stesso branch può contenere più versioni successive (es.\ \texttt{1.1.0}, \texttt{1.2.0}) prima del \textit{merge}; in tal caso ogni versione resta comunque tracciata nella tabella \textit{Controllo delle versioni} del documento e nei relativi \textit{commit}.
+  \item \textbf{Integrazione:} per la documentazione non sono previste \textit{pull request}: il \textit{merge} su \texttt{main} avviene dopo la revisione collegiale descritta nel \textit{Change Management} (Sezione~3).
 \end{itemize}
 
 \subsection{Repository dell'implementazione}
 
 \begin{itemize}
-  \item \textbf{Un branch per caso d'uso:} l'implementazione risiede in una repository separata, nella quale è stato creato un branch per ciascuno dei sei casi d'uso da realizzare; ogni membro lavora sul branch del caso d'uso assegnato.
-  \item \textbf{Criterio di merge:} il \textit{merge} su \texttt{main} avviene solo dopo aver completato, per i file relativi al caso d'uso, le fasi di \textit{planning}, implementazione, \textit{testing} e \textit{review}.
+  \item \textbf{Issue per caso d'uso:} per ciascuno dei sei casi d'uso da realizzare viene aperta una \textit{issue} su GitHub, che ne traccia l'avanzamento.
+  \item \textbf{Un branch per caso d'uso:} l'implementazione risiede in una repository separata, nella quale ogni caso d'uso ha un proprio branch su cui lavora il membro del team incaricato.
+  \item \textbf{Convenzione di nomenclatura:} il nome del branch coincide con l'identificativo del caso d'uso associato (es.\ \texttt{UC-CON-1}, nel formato adottato nel RAD).
+  \item \textbf{Pull request:} al passaggio dalla fase di implementazione a quella di \textit{testing} viene aperta una \textit{pull request} verso \texttt{main}.
+  \item \textbf{Criterio di merge:} il \textit{merge} su \texttt{main} avviene solo dopo aver completato, per i file relativi al caso d'uso, le fasi di \textit{testing} e \textit{review}.
   \item \textbf{Dipendenze:} poiché alcuni casi d'uso dipendono da altri, lo sviluppo è parzialmente sequenziale e l'ordine dei \textit{merge} ne tiene conto.
   \item \textbf{Documentazione nella repository:} i contenuti della documentazione \LaTeX{} sono riportati in forma sintetica come documenti \textit{Markdown} atomici, mentre ogni diagramma è mantenuto in formato \textit{PlantUML}.
 \end{itemize}
