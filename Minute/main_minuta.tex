@@ -47,41 +47,41 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
-\def\minutedate{27/11/2026}
-\def\startdate{19:40}
-\def\enddate{21:00}
-\def\luogo{Canale Discord}
-\def\presenti{AD, SDM, MI, TG, DR}
-\def\timekeeper{DR}
-\def\minutemaker{SDM}
-\def\assentigiustificati{AC}
+% ---------- Variables --------
+\def\minutedate{30/11/2026}
+\def\startdate{9:00}
+\def\enddate{11:00}
+\def\luogo{Laboratorio Hopper}
+\def\presenti{AC, AD, SDM, MI, TG, DR}
+\def\timekeeper{MI}
+\def\minutemaker{AD}
+\def\assentigiustificati{}
 \def\primaryfacilitator{LC, GS}
 \def\assentinongiustificati{}
 
 % ----- Necessari per ogni documento per GitHub Actions -----
-
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{Minute}
-\newcommand{\docversion}{27112026}
+\newcommand{\docversion}{30112026}
 % -----------------------------
 
 \begin{document}
-
+	
 	% ---------- Frontespizio ----------
-
+	
 	\begin{center}
 		{\Huge\bfseries\color{h4hblue} MINUTA}\\[0.8em]
 		{\LARGE\bfseries Human 4 Human}\\[0.5em]
 		{\large\itshape "Il tuo tempo non è gratis"}
 	\end{center}
 
-	\begin{figure}[H]
+    \begin{figure}[H] 
 		\centering
 		\includegraphics[width=0.45\linewidth]{images/H44_logo_noBG.png}
 	\end{figure}
-
-	\vspace{1em}
-
+	
+	\vspace{2em}
+	
 	\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
 		\toprule
 		\hrow \hd{Campo} & \hd{Valore} \\
@@ -93,108 +93,95 @@
 		Data & \minutedate \\
 		Inizio & \startdate \\
 		Fine & \enddate \\
-		Luogo & \luogo\\
+		Luogo & \luogo \\
 		Primary Facilitator & \primaryfacilitator \\
 		Presenti & \presenti \\
-		Timekeeper & \timekeeper\\
-		Minute Maker & \minutemaker\\
+		Timekeeper & \timekeeper \\
+		Minute Maker & \minutemaker \\
 		Assenti Giustificati & \assentigiustificati \\
 		Assenti Non Giustificati & \assentinongiustificati \\
 		\bottomrule
 	\end{tabularx}
-
+	
 	\newpage
-
+	
 	\section{Glossario}
-
+	
 	\begin{tabularx}{\textwidth}{@{}L{4.2cm}Y@{}}
 		\toprule
 		\hrow \hd{Sigla} & \hd{Significato} \\
 		\midrule
 		PM & Project Manager \\
+		TL & Team Leader \\
+		RACI & Responsible, Accountable, Consulted, Informed \\
 		RAD & Requirements Analysis Document \\
-		TP & Test Plan \\
-		TCS & Test Case Specification \\
-		DPD & Design Pattern Document \\
-		IEEE 829 & Standard IEEE per la documentazione del software testing \\
+		SDD & System Design Document \\
+		ODD & Object Design Document \\
+		MVP & Minimum Viable Product \\
+		REQ-NF & Requisito Non Funzionale \\
+		CI / CD & Continuous Integration / Continuous Delivery \\
 		LC / GS & Lucageneroso Cammarota / Giuseppe Sabetta \\
-		AC / AD / SDM / MI / TG / DR & Alessandro Coraggio / Alessandro D’Apolito / Simone De Martino / Michele Iervolino / Thomas Giordano / Daniele Rienzi \\
+		AC / AD / SDM / MI / TG / DR & Alessandro Coraggio / Alessandro D'Apolito / Simone De Martino / Michele Iervolino / Thomas Giordano / Daniele Rienzi \\
 		TM & Team Member \\
 		\bottomrule
 	\end{tabularx}
-
+	
 	\section{Obiettivo}
-	Retrospective sullo sprint concluso, review del Test Plan (TP) e del DPD, verifica dello stato di avanzamento sul testing e overview del flusso di lavoro agentico.
-
+	L'obiettivo del meeting è la definizione delle linee guida operative per la fase di implementazione e di specifica dei test, l'elezione del Team Leader per Test Case Specification e Implementation, e l'allineamento sui flussi di lavoro automatizzati, le metriche di qualità e i relativi template progettuali.
+	
 	\section{Comunicazione}
 	\begin{itemize}
-		\item \textbf{Retrospective - 15:05 min}: riepilogo sul lavoro svolto durante lo sprint con breve feedback da parte dei membri del team.
-		\item \textbf{Review TP e DPD - 36:01 min}: Presentazione del TP da parte di MI: richiesta da parte dei PM dell'aggiunta del caso "successfully failed" con relativa definizione nel paragrafo Pass/Fail Criteria. Chiarimento da parte di GS sull'uso dei "mock" all'interno dei test. Richiesta da parte dei PM di specificare più dettagliatamente cosa si intende con termini ambigui come ``aggiornato'' o ``validato'', preferendo parametri misurabili su versioni dei software e validazione dei campi critici, con conseguente verifica anche dei relativi requisiti nel RAD. Rimozione del rischio relativo a bug bloccanti (obsoleto per via dei mock). Valutata aggiunta di un riferimento allo standard IEEE 829 in merito alle definizioni di PASS e FAIL. Il DPD risulta del tutto approvato, in particolare a seguito della revisione del Pattern Singleton, in quanto unica aggiunta non ancora visionata dai PM.
-		\item \textbf{Testing - 4:01 min}: Controllo in merito allo stato di avanzamento delle lezioni di teoria in merito al testing, in particolare TP e TCS sono stati spiegati del tutto, la teoria è arrivata fino a Category Partition. Sul piano del lavoro svolto, è stata fatta una prima stesura del TP, i TCS sono pianificati per il prossimo sprint.
-		\item \textbf{Overview del flusso di lavoro agentico - 10:53 min }: Spiegazione da parte di LC dello stato attuale della pipeline agentica, con relativo uso della repo, guida alle issues e divisione del lavoro tra membri umani e agenti, funzionamento delle pull request.
-		\item \textbf{Next steps - 4:03 min}: Pianificazione di una spiegazione pratica e più approfondita del flusso agentico al prossimo meeting.
+		\item \textbf{1 min 25 sec -- Elezione TL per Test Case Specification e Implementation}: Designazione formale del Team Leader responsabile del coordinamento delle attività di specifica e implementazione dei casi di test.
+		\item \textbf{58 min 16 sec -- Implementazione, automazione e flussi di lavoro}: Approfondimento sulle motivazioni e i rischi legati all'automazione nello sviluppo software. A fronte di tali criticità, sono state illustrate le pratiche di \textit{Spec-Driven Development} e \textit{Git Pull Development}, la configurazione delle GitHub Action e dei file YAML, la gestione delle label e la creazione delle issue assistite da agente. Sono stati inoltre chiariti il ruolo dei nuovi stakeholder, la divisione dei modelli, le modalità operative della fase di implementazione e l'utilizzo delle metriche di qualità e copertura tramite SonarQube e JaCoCo. A seguire si è svolto uno spazio dedicato alle domande del team.
+		\item \textbf{1 min 20 sec -- Visione Manuale per i developer}: Presentazione sintetica del manuale operativo di riferimento destinato agli sviluppatori del team.
+		\item \textbf{9 min 00 sec (8 min 60 sec) -- Spiegazione template sui test}: Illustrazione della struttura, dei campi obbligatori e delle convenzioni da adottare nel template dedicato alla stesura dei casi di test.
 	\end{itemize}
-
+	
 	\section{Status}
-
+	
 	\subsection{Tasks}
-
+	
 	\begin{table}[H]
 		\centering
-		\begin{tabular}{l|l|p{5.5cm}|l|l}
-			\hline
-			Task Number & Date Open & Description & Due Date & Priority \\
-			\hline
-			1 & \minutedate & Stesura dei Test Case Specification (TCS) & 04/12 & Alta \\
-			\hline
-		\end{tabular}
+		\begin{tabularx}{\textwidth}{@{}L{1.8cm}L{2.2cm}YL{2.2cm}L{1.8cm}@{}}
+			\toprule
+			\hrow \hd{Task N.} & \hd{Date Open} & \hd{Description} & \hd{Due Date} & \hd{Priority} \\
+			\midrule
+			1 & \minutedate & Avviare la stesura delle specifiche dei casi di test utilizzando il template illustrato & 02/12/2026 & Alta \\
+			\midrule
+			2 & \minutedate & Avviare la fase di implementazione secondo le pratiche di Spec-Driven Development e Git Pull Development & 02/12/2026 & Alta \\
+			\bottomrule
+		\end{tabularx}
 	\end{table}
-
+	
 	\subsection{Action Items}
-
+	
 	\begin{table}[H]
 		\centering
-		\begin{tabular}{l|l|p{6cm}|l|l}
-			\hline
-			Action Item & Date Open & Description & Due Date & Priority \\
-			\hline
-			1 & \minutedate & Aggiunta del caso "successfully failed" nel TP, con relativa definizione nel paragrafo Pass/Fail Criteria & 04/12 & Alta \\
-			\hline
-			2 & \minutedate & Sostituzione nel TP dei termini ambigui ("aggiornato", "validato") con parametri misurabili su versioni software e validazione dei campi critici & 04/12 & Alta \\
-			\hline
-			3 & \minutedate & Verifica dei requisiti RAD relativi ai termini ambigui individuati nel TP & 04/12 & Media \\
-			\hline
-			4 & \minutedate & Rimozione dal TP del rischio relativo ai bug bloccanti & 04/12 & Media \\
-			\hline
-			5 & \minutedate & Valutazione dell'aggiunta di un riferimento allo standard IEEE 829 per le definizioni di PASS e FAIL & 04/12 & Bassa \\
-			\hline
-		\end{tabular}
+		\begin{tabularx}{\textwidth}{@{}L{1.8cm}L{2.2cm}YL{2.2cm}L{1.8cm}@{}}
+			\toprule
+			\hrow \hd{Action Item} & \hd{Date Open} & \hd{Description} & \hd{Due Date} & \hd{Priority} \\
+			\midrule
+			1 & \minutedate & Configurare e verificare i workflow GitHub Actions (file YAML), le label e la struttura delle issue con agente & 03/12/2026 & Alta \\
+			\midrule
+			2 & \minutedate & Integrare e monitorare le metriche di qualità e copertura del codice tramite SonarQube e JaCoCo & 03/12/2026 & Alta \\
+			\midrule
+			3 & \minutedate & Consultare il manuale per i developer e allineare i modelli rispetto ai nuovi stakeholder & 03/12/2026 & Media \\
+			\bottomrule
+		\end{tabularx}
 	\end{table}
 
 	\section{Discussion}
-	\textbf{Valutazione Generale dello Sprint}: Il DPD è stato approvato in via definitiva, mentre il TP, alla sua prima stesura, richiede alcune correzioni puntuali prima di poter procedere con i TCS.
-
-	\subsection{Review del Test Plan}
-	La presentazione del TP da parte di MI ha fatto emergere alcuni punti da rivedere:
-	\begin{itemize}
-		\item \textbf{Pass/Fail Criteria}: va introdotto il caso "successfully failed", definendolo esplicitamente nel relativo paragrafo; si valuta inoltre un riferimento allo standard IEEE 829 per le definizioni di PASS e FAIL.
-		\item \textbf{Terminologia}: termini come "aggiornato" o "validato" risultano ambigui e vanno sostituiti con parametri misurabili (versioni dei software, validazione dei campi critici). La stessa verifica va estesa ai requisiti corrispondenti nel RAD.
-		\item \textbf{Uso dei mock e rischi}: GS ha chiarito l'uso dei mock all'interno dei test. Di conseguenza, il rischio relativo ai bug bloccanti risulta obsoleto e viene rimosso.
-	\end{itemize}
-	\textbf{Esito}: Il TP va aggiornato secondo gli action item definiti.
-
-	\subsection{Review del DPD}
-	L'unica aggiunta non ancora visionata dai PM era la revisione del Pattern Singleton.
-
-	\textbf{Esito}: Il DPD risulta del tutto approvato.
-
-	\section{Wrap Up}
-	Sono stati definiti gli action item per la correzione del TP ed è stata pianificata la stesura dei TCS per il prossimo sprint. LC ha illustrato lo stato attuale della pipeline agentica; una spiegazione pratica e più approfondita è prevista per il prossimo meeting.
-
-	\section{Meeting Critique}
-	L'esito generale del meeting sembra essere nettamente positivo, i deliverable consegnati richiedono pochi aggiustamenti. Ancora una volta, però, la revisione di un deliverable ha richiesto più tempo del dovuto.
+	\textbf{Valutazione Generale del Meeting}: L’incontro è stato dedicato soprattutto all’organizzazione del lavoro in vista della fase di implementazione e testing. Inizialmente è stato eletto il Team Leader per le attività di Test Case Specification e Implementation.
+    L’incontro si è concentrato sull’organizzazione del lavoro in vista della fase di implementazione e testing. Inizialmente è stato eletto il Team Leader per le attività di Test Case Specification e Implementation.
+    Una parte importante della riunione, durata circa 58 minuti, è stata dedicata ai rischi legati all’automazione nello sviluppo e ai metodi per gestirli. Sono stati quindi introdotti lo Spec-Driven Development e il Git Pull Development, insieme all’utilizzo di GitHub Actions, dei file YAML, delle label e delle issue create con il supporto di un agente.
+    Sono stati inoltre approfonditi il ruolo dei nuovi stakeholder, la suddivisione dei modelli e l'utilizzo di SonarQube e JaCoCo per controllare la qualità del codice e la copertura dei test.
+    Infine, sono stati presentati il manuale per gli sviluppatori e il template da seguire per la scrittura delle specifiche dei test, con l’obiettivo di rendere il lavoro del team più organizzato e uniforme.
 	
+	\section{Wrap Up}
+	Il team ha definito i ruoli e le modalità operative da seguire per la fase di implementazione e testing. Sono state condivise le linee guida per organizzare il lavoro, gestire le attività di sviluppo e verifica e garantire un controllo costante della qualità, facendo riferimento alla documentazione e ai modelli messi a disposizione.
+	
+	\section{Meeting Critique}
+	La discussione ha messo in luce con chiarezza i potenziali rischi legati all'automazione (debito tecnico, perdita di comprensione del codice, calo di stabilità e accountability), rendendo indispensabile una forte disciplina nell'applicazione delle specifiche e nella revisione delle pull request. La sessione di domande ha permesso di chiarire i dubbi operativi sull'uso dei workflow e del template dei test; per una tracciabilità completa, restano da fissare le scadenze puntuali e i nominativi definitivi nelle tabelle operative di task e action item.
 
-	\section{Data e Ora Prossimo Meeting}
-	30/11/26 dalle 9:00 alle 11:00 in presenza presso il lab Hopper.
 \end{document}
