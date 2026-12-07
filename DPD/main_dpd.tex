@@ -290,6 +290,9 @@ Il pattern Strategy incapsula gli algoritmi di invio in classi distinte (\texttt
 	\item \textbf{Estendibilità:} l'eventuale supporto a nuovi canali di notifica (es. notifiche e-mail o riepiloghi giornalieri) richiede soltanto la creazione di una nuova implementazione di \texttt{StrategiaNotifica}, rispettando il principio \textit{Open/Closed}.
 \end{itemize}
 
+\paragraph{Stato di implementazione}
+Il pattern è stato progettato per gestire più canali di notifica ed è rimasto fuori dall'MVP: nella consegna attuale l'avviso al raggiungimento del limite è mostrato soltanto all'interno dell'applicazione e non viene inviata alcuna notifica push.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{Strategy-pattern-4.jpeg}
@@ -326,7 +329,7 @@ La classe \texttt{GestoreSessione} applica il pattern Singleton rendendo privato
 
 \begin{figure}[H]
     \centering
-	\includegraphics[width=0.65\textwidth]{Singleton-pattern-5.jpg}
+	\includegraphics[width=0.65\textwidth]{Singleton-pattern.png}
     \caption*{Diagramma UML del pattern Singleton}
 \end{figure}
 
