@@ -411,16 +411,8 @@ Modello di classificazione dei requisiti di qualità del software originariament
 	stanza. Dalla pagina principale seleziona il pulsante «Pubblica» e viene reindirizzato al form
 	di pubblicazione. Alberto inserisce la fotografia e una didascalia in cui scrive "My View", poi preme
 	«Invio» nel form di pubblicazione. Alberto viene riportato alla pagina principale dove vedrà un messaggio di conferma della pubblicazione.
-	\subsubsection{SC-CON-01.2:  Salvataggio bozza e pubblicazione successiva}
-	Giovanna, 47 anni, casalinga, vuole scrivere un post testuale per condividere il suo nuovo vaso di
-	fiori. Tuttavia non ricorda il nome scientifico di quei fiori, quindi preme il pulsante «Indietro» per
-	andare a cercarlo su internet. Le viene mostrato un messaggio che chiede le chiede se vuole
-	salvare come bozza il testo scritto fino a quel punto, mostrando i pulsanti «Salva come bozza» e
-	«Elimina». Giovanna sceglie la prima opzione, viene salvato il messaggio incompleto e
-	viene fatta ritornare alla pagina principale. Dopo essere uscita dall’applicazione, aver cercato il nome del
-	fiore ed essere rientrata nella pagina principale, Giovanna preme di nuovo il pulsante «Pubblica». Viene mostrato un messaggio con scritto «Bozza recuperata» e viene mostrato il form di pubblicazione
-	con il post lasciato incompleto precedentemente. A questo punto Giovanna può completare il testo e
-	pubblicarlo.
+	\subsubsection{SC-CON-01.2: Formato non valido}
+	Giovanna, 47 anni, casalinga, vuole condividere il suo nuovo vaso di fiori. Dalla pagina home accede a quella di pubblicazione e preme il pulsante "Inserisci file"  Tuttavia, sbaglia a selezionare il file e inserisce un file PDF. Quando preme il pulsante invio le viene mostrato un messaggio che segnala l'errore di formato. Successivamente Giovanna viene riportata nella pagina di pubblicazione e il file da lei inserito viene cancellato.
 
 	\subsubsection{SC-REL-01.1: Segui tramite ricerca del profilo}
 	Marco (utente autenticato) si collega al social network dal proprio laptop tramite browser per
@@ -699,7 +691,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Pubblicazione post} \\
 		\hline
-		Versione & 1.4.0 & Autore & DR \\
+		Versione & 1.4.1 & Autore & DR \\
 		\hline
 	\end{tabularx}
 	
@@ -709,7 +701,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 	\noindent
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{4.5cm}|X|}
 		\hline
-		Descrizione & L'utente può pubblicare contenuti che saranno visibili a tutti gli altri utenti che lo seguono. Questi contenuti possono essere un post testuale o immagini con testo allegato. \\
+		Descrizione & L'utente può pubblicare contenuti che saranno visibili a tutti gli altri utenti che lo seguono. Questi contenuti possono essere un post testuale o un'immagine con testo allegato. \\
 		\hline
 		Attore Principale & Utente autenticato \\
 		\hline
@@ -746,17 +738,6 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 		3 & Utente autenticato: & Inserisce il contenuto da pubblicare e preme "Invio"  \\
 		\hline
 		4 & Sistema: & Pubblica il contenuto e reindirizza l'utente alla pagina principale \\
-		\hline
-        \rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi Alternativo: L'utente salva una bozza} \\
-		\hline
-		3a.1 & Utente autenticato: & L'utente inserisce il contenuto da pubblicare e cerca di tornare alla pagina principale \\
-		\hline
-		3a.2 & Sistema: & Manda un avviso che chiede all'utente se intende salvare il contenuto inserito per pubblicarlo successivamente e presenta due bottoni: "Salva come Bozza" o "Elimina" \\
-		\hline
-    	3a.3 & Utente autenticato: & Sceglie l'opzione "Salva come Bozza" \\
-		\hline
-		3a.4 & Sistema: & Salva il contenuto caricato in precedenza e reindirizza l'utente alla pagina principale \\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: L'utente carica un file sbagliato} \\
