@@ -61,7 +61,7 @@
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{RAD}
-\newcommand{\docversion}{1.4.0}
+\newcommand{\docversion}{1.4.1}
 
 % -----------------------------
 
@@ -89,7 +89,7 @@
 		Team name & Human4Human \\
 		Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
 		Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
-		Versione del documento & 1.4.0 \\
+		Versione del documento & \docversion \\
 		\bottomrule
 	\end{tabularx}
 	
@@ -107,7 +107,8 @@
 		03/11/2026 & 1.2.1 & AC, AD, SDM, TG, MI, DR & Revisione RAD post-sprint.\\
 		13/11/2026 & 1.3.0 & AC, AD, SDM, TG, MI, DR & Conclusione del RAD. \\
 	    23/11/2026 & 1.3.1 & AC, AD, SDM, TG, MI, DR & Revisione parziale del RAD con aggiunta di dettagli(requisiti, sezioni, diagrammi e sistemazione di refusi) \\
-		27/11/2026 & 1.4.0 & AC, AD, SDM, TG, MI, DR & Revisione, aggiornamento e sistemazione di ambiguità del RAD. \\
+		27/11/2026 & 1.4.0 & AC, AD, SDM, TG, MI, DR & Revisione, aggiornamento e sistemazione di ambiguità del RAD.\\
+        07/12/2026 & 1.4.1 & AC, AD, SDM, TG, MI, DR & Revisione finale a seguito delle modifiche dovute all'implementazione. \\
 
 		\bottomrule \\
 	\end{tabularx}
@@ -279,7 +280,7 @@ Modello di classificazione dei requisiti di qualità del software originariament
 	\begin{itemize}
 	\item \textbf{deve} indica un requisito obbligatorio (priorità Alta);
 	\item \textbf{dovrebbe} indica un requisito raccomandato (priorità Media);
-	\item \textbf{può} indica un requisito opzionale (priorità Bassa);
+	\item \textbf{potrebbe} indica un requisito opzionale (priorità Bassa);
 	\item \textbf{non deve} indica un divieto (priorità Alta).
 	\end{itemize}
 % -- INIZIO REQUISITI FUNZIONALI
@@ -296,16 +297,16 @@ Modello di classificazione dei requisiti di qualità del software originariament
 		\midrule
 		REQ-F-ACC-01 & Il sistema \textbf{deve} consentire la registrazione di un nuovo profilo tramite l'utilizzo di credenziali univoche. & Alta \\
 	    REQ-F-ACC-02 & Il sistema \textbf{deve} consentire l'autenticazione di un profilo già registrato tramite il confronto delle credenziali inserite. & Alta \\
-		REQ-F-ACC-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione del profilo (GDPR, Artt. 7, 12). & Alta\\
-		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{deve} cancellare in modo permanente tutti i dati e i contenuti a esso associati (GDPR, Art. 17). & Alta \\
-		REQ-F-ACC-05 & Il sistema \textbf{può} consentire all'utente di mantenere la sessione attiva. & Bassa \\
-		REQ-F-ACC-06 & Il sistema \textbf{dovrebbe} consentire all'utente di avviare il ripristino della password via e-mail. & Media \\
-        REQ-F-ADM-01 & Il sistema \textbf{deve} poter definire un utente "utente admin". & Alta\\
-        REQ-F-ADM-02 & Il sistema \textbf{deve} permettere all'admin di eliminare i post degli utenti autenticati. & Alta\\
-        REQ-F-ADM-03 & Il sistema \textbf{deve} permettere ad un admin di bannare qualunque utente non-admin. & Alta\\
+		REQ-F-ACC-03 & Il sistema \textbf{dovrebbe} consentire all'utente l'eliminazione del profilo (GDPR, Artt. 7, 12). & Media\\
+		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{dovrebbe} cancellare in modo permanente tutti i dati e i contenuti a esso associati (GDPR, Art. 17). & Media \\
+		REQ-F-ACC-05 & Il sistema \textbf{potrebbe} consentire all'utente di mantenere la sessione attiva. & Bassa \\
+		REQ-F-ACC-06 & Il sistema \textbf{potrebbe} consentire all'utente di avviare il ripristino della password via e-mail. & Bassa \\
+        REQ-F-ADM-01 & Il sistema \textbf{dovrebbe} poter definire un utente "utente admin". & Media\\
+        REQ-F-ADM-02 & Il sistema \textbf{dovrebbe} permettere all'admin di eliminare i post degli utenti autenticati. & Media\\
+        REQ-F-ADM-03 & Il sistema \textbf{dovrebbe} permettere ad un admin di bannare qualunque utente non-admin. & Media\\
 		REQ-F-CON-01 & Il sistema \textbf{deve} consentire all'utente di pubblicare post contenenti testo e/o immagini. & Alta\\
-		REQ-F-CON-02 & Il sistema \textbf{deve} consentire all'utente la modifica di post testuali o immagini già pubblicati (GDPR, Artt. 4(1), 16). & Alta\\
-		REQ-F-CON-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione dei post testuali o delle immagini già pubblicati (GDPR, Art. 17). & Alta\\
+		REQ-F-CON-02 & Il sistema \textbf{dovrebbe} consentire all'utente la modifica di post testuali o immagini già pubblicati (GDPR, Artt. 4(1), 16). & Media\\
+		REQ-F-CON-03 & Il sistema \textbf{dovrebbe} consentire all'utente l'eliminazione dei post testuali o delle immagini già pubblicati (GDPR, Art. 17). & Media\\
         REQ-F-CON-04 & Il sistema \textbf{dovrebbe} salvare i contenuti non pubblicati come bozza. & Media\\
 		REQ-F-CON-05 & Il sistema \textbf{dovrebbe} consentire all'utente di lasciare commenti ai post. & Media \\
 		REQ-F-REL-01 & Il sistema \textbf{deve} consentire all'utente di seguire altri utenti. & Alta\\
@@ -315,7 +316,7 @@ Modello di classificazione dei requisiti di qualità del software originariament
 		REQ-F-REL-05 & Il sistema \textbf{deve} consentire all'utente di trovare il profilo di altri utenti autenticati esistenti tramite nickname. & Alta \\
 		REQ-F-BEN-01 & Il sistema \textbf{deve} consentire all'utente di impostare un limite massimo per l'uso giornaliero. & Alta\\
 		REQ-F-BEN-02 & Al superamento del limite massimo impostato, il sistema \textbf{deve} avvisare l'utente con una notifica. & Alta\\
-		REQ-F-BEN-03 & Solo sotto esplicita autorizzazione dell'utente il sistema \textbf{deve} consentire l'invio di notifiche push (GDPR, Artt. 4(11), 7). & Alta\\
+		REQ-F-BEN-03 & Solo sotto esplicita autorizzazione dell'utente il sistema \textbf{potrebbe} consentire l'invio di notifiche push (GDPR, Artt. 4(11), 7). & Bassa\\
 		\bottomrule
 	\end{tabularx}
 	
@@ -341,19 +342,19 @@ Modello di classificazione dei requisiti di qualità del software originariament
 		REQ-NF-FUN-01 & Il feed \textbf{deve} mostrare solo contenuti di utenti seguiti; nei test di accettazione previsti \textbf{non deve} comparire alcun contenuto di utenti non seguiti. & Alta \\
 		REQ-NF-USA-01 & Il sistema \textbf{deve} garantire un'esperienza d'uso tale da conseguire un punteggio SUS $\ge 68$ su un campione di almeno 10 partecipanti rappresentativi degli utenti finali. & Alta \\
 		REQ-NF-USA-02 & L'interfaccia utente \textbf{deve} rispettare i criteri di accessibilità conformi allo standard \textbf{WCAG 2.2 Livello AA}. & Alta \\
-		REQ-NF-USA-03 & Le azioni di annullamento \textbf{dovrebbero} richiedere un numero di passaggi non superiore a quello delle azioni corrispondenti di accettazione o iscrizione (DSA, Art. 25). & Media \\
+		REQ-NF-USA-03 & Le azioni di annullamento \textbf{deve} richiedere un numero di passaggi non superiore a quello delle azioni corrispondenti di accettazione o iscrizione (DSA, Art. 25). & Alta \\
 		REQ-NF-USA-04 & Il sistema \textbf{non deve} utilizzare pattern che portano al consumo incontrollato di contenuti come lo scorrimento infinito. & Alta \\ 
 		REQ-NF-USA-05 & Il sistema \textbf{non deve} utilizzare la riproduzione automatica dei contenuti. & Alta \\
         REQ-NF-USA-06 & Il sistema \textbf{non deve} incentivare attivamente serie di giorni consecutivi (\textit{streak}). & Alta \\
-        REQ-NF-USA-07 & Il sistema \textbf{dovrebbe} bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG). & Media \\
-		REQ-NF-PER-01 & Il sistema \textbf{dovrebbe} assicurare un tempo di risposta e caricamento inferiore a 2 secondi al 95° percentile, misurato in un ambiente e con un carico di test definiti. & Media \\ 
-		REQ-NF-PRI-01 & Il sistema \textbf{dovrebbe} trattare solo i dati personali necessari al proprio funzionamento (GDPR, Art.5(1)(c)). & Media \\
+        REQ-NF-USA-07 & Il sistema \textbf{deve} bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG). & Alta \\
+		REQ-NF-PER-01 & Il sistema \textbf{potrebbe} assicurare un tempo di risposta e caricamento inferiore a 2 secondi al 95° percentile, misurato in un ambiente e con un carico di test definiti. & Bassa \\ 
+		REQ-NF-PRI-01 & Il sistema \textbf{deve} trattare solo i dati personali necessari al proprio funzionamento (GDPR, Art.5(1)(c)). & Alta \\
         REQ-NF-PRI-02 & Il sistema \textbf{dovrebbe} garantire la trasparenza del trattamento dei dati personali in sede di inserimento da parte dell'utente (GDPR, Art.~13(1)-(2)). & Media \\
         REQ-NF-PRI-03 & Il sistema \textbf{dovrebbe} garantire la riservatezza dei dati personali, in modo che nessun dato risulti accessibile a soggetti non autorizzati (GDPR, Art.~32(1)(a)-(b)). & Media \\
 		REQ-NF-SUP-01 & Tutti i requisiti con priorità alta \textbf{devono} essere collegati a test di accettazione. & Alta \\
 		REQ-NF-SUP-02 & La pipeline CI \textbf{deve} risultare verde su tutti i merge accettati. & Alta \\
-		REQ-NF-SEC-01 & L'interfaccia utente \textbf{dovrebbe} offuscare la password di default. & Media \\
-		REQ-NF-SEC-02 & La trasmissione delle credenziali \textbf{deve} avvenire tramite canale cifrato (HTTPS). & Alta \\
+		REQ-NF-SEC-01 & L'interfaccia utente \textbf{deve} offuscare la password di default. & Alta \\
+		REQ-NF-SEC-02 & La trasmissione delle credenziali \textbf{dovrebbe} avvenire tramite canale cifrato (HTTPS). & Media \\
 		REQ-NF-SEC-03 & La password \textbf{deve} rispettare i seguenti criteri di sicurezza: lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. & Alta \\
 		REQ-NF-SEC-04 & La password \textbf{non deve} mai comparire in chiaro nei log di sistema. & Alta \\
 		\bottomrule
