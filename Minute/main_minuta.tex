@@ -47,15 +47,14 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
-% ---------- Variables --------
-\def\minutedate{23/11/2026}
-\def\startdate{9:20}
-\def\enddate{9:56}
-\def\luogo{Lab. Hopper}
-\def\presenti{LC, GS, AC, AD, SDM, MI, TG, DR}
-\def\timekeeper{SDM}
-\def\minutemaker{MI}
-\def\assentigiustificati{}
+\def\minutedate{27/11/2026}
+\def\startdate{19:40}
+\def\enddate{21:00}
+\def\luogo{Canale Discord}
+\def\presenti{AD, SDM, MI, TG, DR}
+\def\timekeeper{DR}
+\def\minutemaker{SDM}
+\def\assentigiustificati{AC}
 \def\primaryfacilitator{LC, GS}
 \def\assentinongiustificati{}
 
@@ -63,143 +62,139 @@
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{Minute}
-\newcommand{\docversion}{23112026}
+\newcommand{\docversion}{27112026}
 % -----------------------------
 
 \begin{document}
-	
+
 	% ---------- Frontespizio ----------
-	
+
 	\begin{center}
 		{\Huge\bfseries\color{h4hblue} MINUTA}\\[0.8em]
 		{\LARGE\bfseries Human 4 Human}\\[0.5em]
 		{\large\itshape "Il tuo tempo non è gratis"}
 	\end{center}
-	
-	\begin{figure}[H] 
+
+	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.45\linewidth]{images/H44_logo_noBG.png}
 	\end{figure}
-	
+
 	\vspace{1em}
-	
+
 	\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
 		\toprule
 		\hrow \hd{Campo} & \hd{Valore} \\
 		\midrule
 		Team identifier & C11 \\
 		Team name & Human4Human \\
-		Proponenti / PM & Luca Generoso Cammarota (LC); Giuseppe Sabetta (GS) \\
+		Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
 		Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
 		Data & \minutedate \\
 		Inizio & \startdate \\
 		Fine & \enddate \\
-		Luogo & \luogo \\
+		Luogo & \luogo\\
 		Primary Facilitator & \primaryfacilitator \\
 		Presenti & \presenti \\
-		Timekeeper & \timekeeper \\
-		Minute Maker & \minutemaker \\
+		Timekeeper & \timekeeper\\
+		Minute Maker & \minutemaker\\
 		Assenti Giustificati & \assentigiustificati \\
 		Assenti Non Giustificati & \assentinongiustificati \\
 		\bottomrule
 	\end{tabularx}
-	
+
 	\newpage
-	
+
 	\section{Glossario}
-	
+
 	\begin{tabularx}{\textwidth}{@{}L{4.2cm}Y@{}}
 		\toprule
 		\hrow \hd{Sigla} & \hd{Significato} \\
 		\midrule
-		BCE & Boundary, Control, Entity \\
-		DISPS & Dipartimento di Studi Politici e Sociali \\
-		GDPR & General Data Protection Regulation \\
-		MVP & Minimum Viable Product \\
 		PM & Project Manager \\
-		RACI & Responsible, Accountable, Consulted, Informed \\
 		RAD & Requirements Analysis Document \\
-		REQ-F & Requisito Funzionale \\
-		REQ-NF & Requisito Non Funzionale \\
-		WBS & Work Breakdown Structure \\
-		LC / GS & Luca Generoso Cammarota / Giuseppe Sabetta \\
+		TP & Test Plan \\
+		TCS & Test Case Specification \\
+		DPD & Design Pattern Document \\
+		IEEE 829 & Standard IEEE per la documentazione del software testing \\
+		LC / GS & Lucageneroso Cammarota / Giuseppe Sabetta \\
 		AC / AD / SDM / MI / TG / DR & Alessandro Coraggio / Alessandro D’Apolito / Simone De Martino / Michele Iervolino / Thomas Giordano / Daniele Rienzi \\
+		TM & Team Member \\
 		\bottomrule
 	\end{tabularx}
-	
+
 	\section{Obiettivo}
-    Discutere e deliberare la variazione dello stack tecnologico, definire la pianificazione del nuovo sprint con relative scadenze di consegna (RAD, SDD, Design Pattern Document, specifiche dei test) e formalizzare la rotazione dei ruoli con l'elezione dei nuovi Team Leader.
-    
+	Retrospective sullo sprint concluso, review del Test Plan (TP) e del DPD, verifica dello stato di avanzamento sul testing e overview del flusso di lavoro agentico.
+
 	\section{Comunicazione}
 	\begin{itemize}
-		\item \textbf{1 min -- Inizio meeting}: formalizzazione e passaggio di consegna ai nuovi Team Leader (MI e TG) per il coordinamento delle attività del presente sprint.
-		\item \textbf{5 min -- Variazione allo Stack Tecnologico}: discussione delle criticità di integrazione riscontrate con React in vista della scadenza del 9 dicembre; proposta di migrazione a Thymeleaf e JPA per la persistenza su database, con relativo adeguamento del Deployment Diagram. 
-		\item \textbf{7 min -- Nuove Scadenze e Pianificazione Sprint}: definizione delle tappe intermedie per lo sprint corrente sotto la guida dei TL, includendo revisione del RAD e dell'SDD e la stesura del Design Pattern Document.
-		\item \textbf{9 min -- Accenni al Testing}: introduzione delle attività di verifica del software, con focus sull'adozione della tecnica Category Partition per lo unit testing. 
-        \item \textbf{11 min -- Design Pattern Document e Book-to-skill}: approfondimento sulla redazione della documentazione architetturale dei pattern e discussione sull'iniziativa/argomento Book-to-skill.
-        \item \textbf{3 min -- Next Steps e Chiusura}: riepilogo delle scadenze imminenti e chiusura della sessione.
-    \end{itemize}    
-	
+		\item \textbf{Retrospective - 15:05 min}: riepilogo sul lavoro svolto durante lo sprint con breve feedback da parte dei membri del team.
+		\item \textbf{Review TP e DPD - 36:01 min}: Presentazione del TP da parte di MI: richiesta da parte dei PM dell'aggiunta del caso "successfully failed" con relativa definizione nel paragrafo Pass/Fail Criteria. Chiarimento da parte di GS sull'uso dei "mock" all'interno dei test. Richiesta da parte dei PM di specificare più dettagliatamente cosa si intende con termini ambigui come ``aggiornato'' o ``validato'', preferendo parametri misurabili su versioni dei software e validazione dei campi critici, con conseguente verifica anche dei relativi requisiti nel RAD. Rimozione del rischio relativo a bug bloccanti (obsoleto per via dei mock). Valutata aggiunta di un riferimento allo standard IEEE 829 in merito alle definizioni di PASS e FAIL. Il DPD risulta del tutto approvato, in particolare a seguito della revisione del Pattern Singleton, in quanto unica aggiunta non ancora visionata dai PM.
+		\item \textbf{Testing - 4:01 min}: Controllo in merito allo stato di avanzamento delle lezioni di teoria in merito al testing, in particolare TP e TCS sono stati spiegati del tutto, la teoria è arrivata fino a Category Partition. Sul piano del lavoro svolto, è stata fatta una prima stesura del TP, i TCS sono pianificati per il prossimo sprint.
+		\item \textbf{Overview del flusso di lavoro agentico - 10:53 min }: Spiegazione da parte di LC dello stato attuale della pipeline agentica, con relativo uso della repo, guida alle issues e divisione del lavoro tra membri umani e agenti, funzionamento delle pull request.
+		\item \textbf{Next steps - 4:03 min}: Pianificazione di una spiegazione pratica e più approfondita del flusso agentico al prossimo meeting.
+	\end{itemize}
+
 	\section{Status}
-	
+
 	\subsection{Tasks}
-	
+
 	\begin{table}[H]
 		\centering
 		\begin{tabular}{l|l|p{5.5cm}|l|l}
 			\hline
 			Task Number & Date Open & Description & Due Date & Priority \\
 			\hline
-			 1 & 23/11/2026 & Revisione del RAD e dell'SDD, con completamento delle parti mancanti & 25/11/2026 & Alta \\
-             \hline
-			 2 & 23/11/2026 & Stesura del Design Pattern Document & 25/11/2026 & Alta \\
-             \hline
-			 3 & 23/11/2026 & Modifica del Deployment Diagram & 25/11/2026 & Alta \\
-             \hline
-			 4 & 23/11/2026 & Definizione delle specifiche dei test con Category Partition & 27/11/2026 & Alta \\
-             \hline
+			1 & \minutedate & Stesura dei Test Case Specification (TCS) & 04/12 & Alta \\
+			\hline
 		\end{tabular}
 	\end{table}
-	
+
 	\subsection{Action Items}
-	
+
 	\begin{table}[H]
-    \centering
-    \begin{tabular}{l|l|p{4.5cm}|l|l}
-        \hline
-        Action Item & Date Open & Description & Due Date & Priority \\
-        \hline
-        01 & 23/11/2026 & Rimozione del frontend React e configurazione template Thymeleaf con JPA & 09/12/2026 & Alta \\
-        \hline
-        02 & 23/11/2026 & Formalizzazione partizioni e casi di test unitario (Category Partition) & 27/11/2026 & Alta \\
-        \hline
-    \end{tabular}
+		\centering
+		\begin{tabular}{l|l|p{6cm}|l|l}
+			\hline
+			Action Item & Date Open & Description & Due Date & Priority \\
+			\hline
+			1 & \minutedate & Aggiunta del caso "successfully failed" nel TP, con relativa definizione nel paragrafo Pass/Fail Criteria & 04/12 & Alta \\
+			\hline
+			2 & \minutedate & Sostituzione nel TP dei termini ambigui ("aggiornato", "validato") con parametri misurabili su versioni software e validazione dei campi critici & 04/12 & Alta \\
+			\hline
+			3 & \minutedate & Verifica dei requisiti RAD relativi ai termini ambigui individuati nel TP & 04/12 & Media \\
+			\hline
+			4 & \minutedate & Rimozione dal TP del rischio relativo ai bug bloccanti & 04/12 & Media \\
+			\hline
+			5 & \minutedate & Valutazione dell'aggiunta di un riferimento allo standard IEEE 829 per le definizioni di PASS e FAIL & 04/12 & Bassa \\
+			\hline
+		\end{tabular}
 	\end{table}
 
 	\section{Discussion}
-    \subsection{Scelta Progettuale -- Stack Tecnologico}
-    \textbf{5 min - Stack Tecnologico Web App}
-    \begin{itemize}
-        \item \textbf{Opzione A -- Stato Precedente | React + Spring}
-            \begin{itemize}
-                \item \textit{Pro}: Disaccoppiamento tra client e server, interfaccia dinamica e moderna.
-                \item \textit{Contro}: Difficoltà di integrazione emerse nei tempi previsti, rischio elevato per la chiusura dello sprint e la consegna finale fissata entro il 9 dicembre.
-            \end{itemize}
-        \item \textbf{Opzione B -- Nuovo Stack | Thymeleaf e JPA}:
-            \begin{itemize}
-                \item \textit{Pro}: Nessun effort per l'apprendimento di nuove tecnologie o nel revisionamento del codice. Consegna fattibile nei tempi previsti.
-                \item \textit{Contro}: Bassa versatilità tecnologica.
-            \end{itemize}
-    \end{itemize}
-    \textbf{Esito}: Confermata l'opzione B (Nuovo Stack).
+	\textbf{Valutazione Generale dello Sprint}: Il DPD è stato approvato in via definitiva, mentre il TP, alla sua prima stesura, richiede alcune correzioni puntuali prima di poter procedere con i TCS.
+
+	\subsection{Review del Test Plan}
+	La presentazione del TP da parte di MI ha fatto emergere alcuni punti da rivedere:
+	\begin{itemize}
+		\item \textbf{Pass/Fail Criteria}: va introdotto il caso "successfully failed", definendolo esplicitamente nel relativo paragrafo; si valuta inoltre un riferimento allo standard IEEE 829 per le definizioni di PASS e FAIL.
+		\item \textbf{Terminologia}: termini come "aggiornato" o "validato" risultano ambigui e vanno sostituiti con parametri misurabili (versioni dei software, validazione dei campi critici). La stessa verifica va estesa ai requisiti corrispondenti nel RAD.
+		\item \textbf{Uso dei mock e rischi}: GS ha chiarito l'uso dei mock all'interno dei test. Di conseguenza, il rischio relativo ai bug bloccanti risulta obsoleto e viene rimosso.
+	\end{itemize}
+	\textbf{Esito}: Il TP va aggiornato secondo gli action item definiti.
+
+	\subsection{Review del DPD}
+	L'unica aggiunta non ancora visionata dai PM era la revisione del Pattern Singleton.
+
+	\textbf{Esito}: Il DPD risulta del tutto approvato.
 
 	\section{Wrap Up}
-	Confermata la roadmap per lo sprint: consegna del Design Pattern Document fissata per mercoledì 25 novembre, insieme alla revisione del RAD e dell'SDD con il completamento delle parti mancanti e l'adeguamento del Deployment Diagram. Completamento delle specifiche dei test per venerdì 27 novembre. I nuovi TL supervisioneranno l'allineamento dei vari documenti.
-	
+	Sono stati definiti gli action item per la correzione del TP ed è stata pianificata la stesura dei TCS per il prossimo sprint. LC ha illustrato lo stato attuale della pipeline agentica; una spiegazione pratica e più approfondita è prevista per il prossimo meeting.
+
 	\section{Meeting Critique}
-	Nessuna
+	L'esito generale del meeting sembra essere nettamente positivo, i deliverable consegnati richiedono pochi aggiustamenti. Ancora una volta, però, la revisione di un deliverable ha richiesto più tempo del dovuto.
+	
 
-    \section{Data e Ora del Prossimo Meeting}
-    Prossimo meeting: \textbf{Venerdì 27 Novembre 2026}
-
+	\section{Data e Ora Prossimo Meeting}
+	30/11/26 dalle 9:00 alle 11:00 in presenza presso il lab Hopper.
 \end{document}
