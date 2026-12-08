@@ -110,7 +110,7 @@
 		27/11/2026 & 1.4.0 & AC, AD, SDM, TG, MI, DR & Revisione, aggiornamento e sistemazione di ambiguità del RAD.\\
         07/12/2026 & 1.4.1 & AC, AD, SDM, TG, MI, DR & Revisione finale a seguito delle modifiche dovute all'implementazione. \\
 
-		\bottomrule \\
+		\bottomrule
 	\end{tabularx}
 	
 	
@@ -342,7 +342,7 @@ Modello di classificazione dei requisiti di qualità del software originariament
 		REQ-NF-FUN-01 & Il feed \textbf{deve} mostrare solo contenuti di utenti seguiti; nei test di accettazione previsti \textbf{non deve} comparire alcun contenuto di utenti non seguiti. & Alta \\
 		REQ-NF-USA-01 & Il sistema \textbf{deve} garantire un'esperienza d'uso tale da conseguire un punteggio SUS $\ge 68$ su un campione di almeno 10 partecipanti rappresentativi degli utenti finali. & Alta \\
 		REQ-NF-USA-02 & L'interfaccia utente \textbf{deve} rispettare i criteri di accessibilità conformi allo standard \textbf{WCAG 2.2 Livello AA}. & Alta \\
-		REQ-NF-USA-03 & Le azioni di annullamento \textbf{deve} richiedere un numero di passaggi non superiore a quello delle azioni corrispondenti di accettazione o iscrizione (DSA, Art. 25). & Alta \\
+		REQ-NF-USA-03 & Le azioni di annullamento \textbf{devono} richiedere un numero di passaggi non superiore a quello delle azioni corrispondenti di accettazione o iscrizione (DSA, Art. 25). & Alta \\
 		REQ-NF-USA-04 & Il sistema \textbf{non deve} utilizzare pattern che portano al consumo incontrollato di contenuti come lo scorrimento infinito. & Alta \\ 
 		REQ-NF-USA-05 & Il sistema \textbf{non deve} utilizzare la riproduzione automatica dei contenuti. & Alta \\
         REQ-NF-USA-06 & Il sistema \textbf{non deve} incentivare attivamente serie di giorni consecutivi (\textit{streak}). & Alta \\
@@ -1174,7 +1174,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 			\hline
 			\textbf{GestioneRelazioniController} & Control & Oggetto di controllo che coordina l'operazione di unfollow: riceve la richiesta dall'interfaccia, richiede la rimozione della relazione al Database, aggiorna lo stato visivo del pulsante e gestisce eventuali eccezioni di rete o di sistema. \\
 			\hline
-			\textbf{RelazioneSeguito} & Entity & Rappresentazione concettuale del legame di "following" esistente tra l'utente autenticato e l'utente target. \\
+			\textbf{RelazioneUtente} & Entity & Rappresentazione concettuale del legame di "following" esistente tra l'utente autenticato e l'utente target. \\
 			\bottomrule
 		\end{tabularx}
 	\end{table}
@@ -1188,13 +1188,13 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
         \toprule
         \rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
         \midrule
-        \textbf{FormLimiteGiornaliero} & Boundary & Interfaccia grafica della sezione ``Limite giornaliero'': mostra il limite attualmente attivo (se presente) e le durate selezionabili, acquisisce la scelta dell'utente e le azioni di conferma, annullamento e rimozione, e mostra i messaggi di conferma o di errore \\
+        \textbf{FormLimiteGiornaliero} & Boundary & Interfaccia grafica della sezione ``Limite giornaliero'': mostra il limite attualmente attivo (se presente) e le durate selezionabili, acquisisce la scelta dell'utente e le azioni di conferma, annullamento e rimozione, e mostra i messaggi di conferma o di errore. \\
         \hline
-        \textbf{LimiteGiornalieroController} & Control & Oggetto di controllo che coordina l'impostazione del limite: recupera il limite attuale, riceve la scelta dell'utente, ne ordina il salvataggio, l'aggiornamento o la rimozione e gestisce l'eventuale errore di salvataggio, mantenendo il limite precedente \\
+        \textbf{LimiteGiornalieroController} & Control & Oggetto di controllo che coordina l'impostazione del limite: recupera il limite attuale, riceve la scelta dell'utente, ne ordina il salvataggio, l'aggiornamento o la rimozione e gestisce l'eventuale errore di salvataggio, mantenendo il limite precedente. \\
         \hline
-        \textbf{LimiteGiornaliero} & Entity & Durata massima di utilizzo giornaliero scelta dall'utente, espressa in minuti, associata al suo profilo; è assente se l'utente non ha impostato alcun limite \\
+        \textbf{LimiteGiornaliero} & Entity & Durata massima di utilizzo giornaliero scelta dall'utente, espressa in minuti, associata al suo profilo; è assente se l'utente non ha impostato alcun limite. Nel modello a oggetti corrisponde all'attributo \texttt{limiteGiornaliero} di \texttt{ImpostazioniUtente}. \\
         \hline
-        \textbf{Utente} & Entity & Utente autenticato a cui appartiene il limite d'uso giornaliero \\
+        \textbf{Utente} & Entity & Utente autenticato a cui appartiene il limite d'uso giornaliero. \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -1448,8 +1448,8 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 		\midrule
 		REQ-F-ACC-\textit{nn} & Account & Ciclo di vita del profilo utente: registrazione con credenziali univoche, autenticazione (inclusi sessione persistente e recupero della password), eliminazione del profilo e cancellazione permanente di tutti i dati e contenuti associati. \\
 		REQ-F-ADM-\textit{nn} & Amministrazione & Funzionalità riservate agli utenti con ruolo di admin: attribuzione del ruolo, eliminazione di post di qualsiasi utente e ban di utenti non-admin. Non comprende le azioni che un utente ordinario compie sui propri contenuti (CON) o sulle proprie relazioni (REL). \\
-		REQ-F-CON-\textit{nn} & Contenuti & Pubblicazione, modifica ed eliminazione dei post da parte del loro autore e salvataggio dei contenuti non ancora pubblicati come bozza. \\
-		REQ-F-REL-\textit{nn} & Relazioni & Gestione dei legami tra utenti (seguire e smettere di seguire) e visualizzazione, nel feed, dei contenuti degli utenti seguiti. \\
+		REQ-F-CON-\textit{nn} & Contenuti & Pubblicazione, modifica ed eliminazione dei post da parte del loro autore e salvataggio dei contenuti non ancora pubblicati come bozza e commenti ai post. \\
+		REQ-F-REL-\textit{nn} & Relazioni & Gestione dei legami tra utenti (seguire e smettere di seguire), blocco di altri utenti, ricerca dei profili tramite nickname e visualizzazione, nel feed, dei contenuti degli utenti seguiti. \\
 		REQ-F-BEN-\textit{nn} & Benessere digitale & Strumenti che l'utente utilizza attivamente per controllare il proprio uso della piattaforma: impostazione del limite d'uso giornaliero, avviso al suo superamento e consenso esplicito alle notifiche push. Si distinguono dai requisiti REQ-NF-USA che vietano i dark pattern: i primi descrivono funzionalità offerte all'utente, i secondi comportamenti che il sistema non deve adottare. \\
 	\end{xltabular}
 		\begin{xltabular}{\textwidth}{@{}L{3.2cm}L{2.9cm}Y@{}}
@@ -1485,7 +1485,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 	Le due categorie sono collegate ma non sovrapponibili. Un obiettivo di privacy può richiedere misure di sicurezza: la riservatezza dei dati personali (REQ-NF-PRI-03) si realizza anche grazie alla cifratura del canale (REQ-NF-SEC-02). Tuttavia ciascuna può essere violata indipendentemente dall'altra:
 	\begin{itemize}
 		\item un sistema che raccoglie dati superflui ma li protegge in modo impeccabile è \emph{sicuro} ma viola la privacy (REQ-NF-PRI-01);
-		\item un sistema che raccoglie solo i dati strettamente necessari ma registra le password in chiaro nei log rispetta la minimizzazione ma viola la sicurezza (REQ-NF-SEC-02).
+		\item un sistema che raccoglie solo i dati strettamente necessari ma registra le password in chiaro nei log rispetta la minimizzazione ma viola la sicurezza (REQ-NF-SEC-04).
 	\end{itemize}
 	Mantenere distinte le due categorie permette quindi di attribuire senza ambiguità ogni difetto rilevato in fase di test al tipo di requisito che viola.
 
