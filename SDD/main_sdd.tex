@@ -239,6 +239,49 @@ Il \textit{Component Diagram} mostra i componenti del sistema disposti sui tre l
     \label{fig:placeholder}
 \end{figure}
 
+\newpage
+
+\paragraph{Corrispondenza con gli oggetti di analisi:}
+Gli oggetti individuati nel Requirements Analysis Document secondo la classificazione \textit{Boundary--Control--Entity} sono stati raffinati nei componenti del \textit{Component Diagram}. Nel passaggio i nomi sono stati rivisti di proposito: la classificazione BCE descrive il ruolo che un oggetto svolge nell'analisi, e non si è voluto riportarla nei nomi dei componenti effettivamente implementati, sia per mantenere distinti il modello di analisi e quello della soluzione, sia per evitare ambiguità con le convenzioni del framework adottato (in Spring MVC, ad esempio, le classi \textit{Controller} appartengono all'interfaccia e non alla logica applicativa). La corrispondenza non è biunivoca: oggetti di analisi distinti possono confluire nello stesso componente, e alcuni componenti non hanno un corrispondente tra gli oggetti BCE, perché derivano dal modello di dominio, da funzionalità non dettagliate da casi d'uso o da esigenze emerse in fase di progettazione (ad esempio i repository, \texttt{GestoreSessione} e \texttt{SecurityConfig}). In ogni caso, a ogni oggetto dell'analisi BCE corrisponde comunque uno e un solo componente.
+
+\begingroup
+\small
+\begin{longtable}{@{}L{5.2cm}L{1.8cm}L{2.8cm}L{4.8cm}@{}}
+  \toprule
+  \hrow \hd{Oggetto BCE (RAD)} & \hd{Tipo} & \hd{Caso d'uso} & \hd{Componente} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \hrow \hd{Oggetto BCE (RAD)} & \hd{Tipo} & \hd{Caso d'uso} & \hd{Componente} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \texttt{FormRegistrazione} & Boundary & UC-ACC-01 & \texttt{Accesso} \\
+  \texttt{FormDiLogin} & Boundary & UC-ACC-02 & \texttt{Accesso} \\
+  \texttt{RegistrazioneController} & Control & UC-ACC-01 & \texttt{GestoreUtenti} \\
+  \texttt{LoginController} & Control & UC-ACC-02 & \texttt{GestoreUtenti} \\
+  \texttt{Utente} & Entity & tutti & \texttt{Utente} \\
+  \texttt{BottonePubblica} & Boundary & UC-CON-01 & \texttt{Home} \\
+  \texttt{FormPubblicazione} & Boundary & UC-CON-01 & \texttt{Pubblicazione} \\
+  \texttt{PubblicazioneController} & Control & UC-CON-01 & \texttt{GestoreContenuti} \\
+  \texttt{Post} & Entity & UC-CON-01 & \texttt{Post} \\
+  \texttt{BarraDiRicerca} & Boundary & UC-REL-01 & \texttt{Home} \\
+  \texttt{NomeProfiloUtente} & Boundary & UC-REL-01 & \texttt{Home} \\
+  \texttt{SchedaProfiloUtente} & Boundary & UC-REL-01, UC-REL-02 & \texttt{SchedaProfilo} \\
+  \texttt{RicercaController} & Control & UC-REL-01 & \texttt{GestoreRelazioni} \\
+  \texttt{GestioneRelazioniController} & Control & UC-REL-01, UC-REL-02 & \texttt{GestoreRelazioni} \\
+  \texttt{RelazioneUtente} & Entity & UC-REL-01, UC-REL-02 & \texttt{RelazioneUtente} \\
+  \texttt{FormLimiteGiornaliero} & Boundary & UC-BEN-01 & \texttt{Impostazioni} \\
+  \texttt{LimiteGiornalieroController} & Control & UC-BEN-01 & \texttt{GestoreUtilizzo} \\
+  \texttt{LimiteGiornaliero} & Entity & UC-BEN-01 & \texttt{ImpostazioniUtente} (attributo \texttt{limiteGiornaliero}) \\
+\end{longtable}
+\endgroup
+
+I componenti privi di un oggetto BCE corrispondente hanno tre origini: le entità del modello di dominio non coinvolte nei casi d'uso dettagliati (\texttt{ImpostazioniUtente}, \texttt{UtilizzoGiornaliero}, \texttt{Immagine}, \texttt{Bozza}, \texttt{Commento}); le interfacce di funzionalità non dettagliate da casi d'uso nel RAD (\texttt{PannelloAdmin}); gli elementi introdotti dalla progettazione, ossia i repository dello \textit{Storage Layer} (\texttt{UtenteRepository}, \texttt{PostRepository}, \texttt{BozzaRepository}, \texttt{RelazioneRepository}) e la configurazione di sicurezza (\texttt{SecurityConfig}).
+
 \subsection{Hardware/software mapping}
 Il sistema è distribuito su tre nodi. Il \textit{Client Device} esegue nel browser le pagine HTML generate dal server. L'\textit{Application Server} esegue l'applicazione Spring Boot su Java Runtime Environment 17, inclusi i template Thymeleaf, e comunica con il client tramite HTTPS. Il \textit{Database Server} ospita il database MySQL, a cui l'applicazione accede tramite JDBC. Nella versione MVP, a scopo di sviluppo e test, si utilizza un database H2 in memoria all'interno dell'Application Server; il passaggio a MySQL richiede soltanto una modifica di configurazione.
 
