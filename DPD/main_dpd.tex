@@ -20,6 +20,7 @@
 \usepackage{float}
 \usepackage{caption}
 \usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
 
 \graphicspath{{images/}}
 
@@ -54,7 +55,7 @@
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{DPD}
-\newcommand{\docversion}{1.1.0}
+\newcommand{\docversion}{1.2.0}
 
 % -----------------------------
 
@@ -89,7 +90,7 @@ Versione del documento & \docversion{} \\
 \end{tabularx}
 
 \bigskip
-Documento descrivente i Design Pattern adottati nella progettazione a oggetti del sistema software \projectname{}. Il presente \docname{} formalizza le soluzioni architetturali e strutturali scelte per soddisfare i Design Goal di \textbf{manutenibilità} ed \textbf{estendibilità}, garantendo basso accoppiamento e separazione delle responsabilità.
+Documento descrivente i Design Pattern adottati nella progettazione a oggetti del sistema software \projectname{}. Il presente \docname{} formalizza le soluzioni strutturali scelte e le motiva rispetto ai Design Goal definiti nel System Design Document, garantendo basso accoppiamento e separazione delle responsabilità.
 
 \subsection*{Controllo delle versioni}
 
@@ -99,6 +100,7 @@ Documento descrivente i Design Pattern adottati nella progettazione a oggetti de
 \midrule
 24/11/2026 & 1.0.0 & AC, AD, SDM, TG, MI, DR & Versione iniziale del Design Pattern Document. \\
 26/11/2026 & 1.1.0 & AC, AD, SDM, TG, MI, DR & Revisione post-retrospettiva: aggiunta Singleton, allineamento nomenclatura con RAD e integrazione Design Goal nei razionali. \\
+02/12/2026 & 1.2.0 & TG & Allineamento gestione sessioni nel Singleton, terminologia di ban nel Proxy (\texttt{REQ-F-ADM-03}) e corrispondenza con il Component Diagram. \\
 \bottomrule
 \end{tabularx}
 
@@ -113,14 +115,15 @@ Documento descrivente i Design Pattern adottati nella progettazione a oggetti de
 Il presente documento illustra i Design Pattern applicati durante la fase di progettazione di dettaglio (\textit{Object Design}) della piattaforma \textit{Human 4 Human}. La scelta e la classificazione dei pattern seguono le linee guida metodologiche definite in B.~Bruegge e A.~H.~Dutoit (\textit{Object-Oriented Software Engineering Using UML, Patterns, and Java}, Capitolo~8 e Appendice~A).
 
 \paragraph{Allineamento con i Design Goal}
-Tutte le scelte progettuali documentate nelle sezioni successive sono guidate da due obiettivi primari di qualità del software (\textit{Design Goal}):
+Le scelte progettuali documentate nelle sezioni successive sono motivate dai Design Goal definiti e ordinati per priorità nel System Design Document (SDD), in particolare:
 \begin{itemize}
-	\item \textbf{Manutenibilità:} isolare le responsabilità dei singoli componenti affinché la correzione di difetti o l'aggiornamento della logica interna (es. regole di persistenza o controlli di sicurezza) non propaghi modifiche a cascata sul resto dell'applicazione.
-	\item \textbf{Estendibilità:} predisporre punti di estensione basati su interfacce e composizione per consentire l'introduzione futura di nuove funzionalità (es. nuovi canali di notifica o nuovi driver di archiviazione) senza alterare il codice esistente.
+	\item \textbf{DG-1 Rispetto dell'attenzione} e \textbf{DG-2 Rispetto per i dati dell'utente:} guidano la scelta del canale con cui recapitare gli avvisi di benessere digitale (Strategy).
+	\item \textbf{DG-3 Sicurezza:} guida la gestione centralizzata delle sessioni (Singleton) e il controllo dei permessi amministrativi (Protection Proxy).
+	\item \textbf{DG-6 Testabilità e Tracciabilità:} guida l'unico punto di accesso alla gestione dei contenuti (Facade) e la separazione della persistenza dalla tecnologia di database (Bridge), che permettono di verificare la logica applicativa in modo indipendente dall'interfaccia e dal database.
 \end{itemize}
 
-\paragraph{Nota di raccordo con il RAD}
-Durante il passaggio dall'analisi alla progettazione di dettaglio, gli oggetti di controllo e di confine individuati nel Requirements Analysis Document (come \texttt{PubblicazioneController}, \texttt{FormPubblicazione} e \texttt{SchedaProfiloUtente}) sono stati rifiniti in controllori coesi (\texttt{PostControl}, \texttt{CommentoControl}, \texttt{BozzaControl}), mantenendo piena corrispondenza con le entità del modello di dominio (\texttt{Utente}, \texttt{Post}, \texttt{Immagine}, \texttt{Commento}, \texttt{Bozza}, \texttt{ImpostazioniUtente}, \texttt{UtilizzoGiornaliero}) e con le operazioni previste dai requisiti funzionali (inclusa la modifica dei post \texttt{modificaPost()}, tracciata su \texttt{REQ-F-CON-02}).
+\paragraph{Nota di raccordo con il RAD e con il Component Diagram}
+Durante il passaggio dall'analisi alla progettazione di dettaglio, gli oggetti di controllo e di confine individuati nel Requirements Analysis Document sono stati rifiniti nei componenti del \textit{Component Diagram}, di cui i pattern adottano i nomi. In particolare, la gestione dei contenuti è affidata a \texttt{GestoreContenuti}, che svolge direttamente le operazioni sui post e delega commenti e bozze ai controllori \texttt{CommentoControl} e \texttt{BozzaControl}. Le entità coinvolte restano quelle del modello di dominio (\texttt{Utente}, \texttt{Post}, \texttt{Immagine}, \texttt{Commento}, \texttt{Bozza}, \texttt{ImpostazioniUtente}, \texttt{UtilizzoGiornaliero}).
 
 \subsection{Definitions, acronyms, and abbreviations}
 \begin{itemize}
@@ -139,7 +142,8 @@ Durante il passaggio dall'analisi alla progettazione di dettaglio, gli oggetti d
 \begin{itemize}
 	\item B.~Bruegge e A.~H.~Dutoit, \textit{Object-Oriented Software Engineering Using UML, Patterns, and Java}, 3\textsuperscript{a} ed., Pearson, 2009.
 	\item E.~Gamma, R.~Helm, R.~Johnson, e J.~Vlissides, \textit{Design Patterns: Elements of Reusable Object-Oriented Software}, Addison-Wesley, 1994.
-	\item Requirements Analysis Document (RAD) -- Human 4 Human, v1.3.0.
+	\item Requirements Analysis Document (RAD) -- Human 4 Human, v1.3.0 / v1.4.0.
+	\item System Design Document (SDD) -- Human 4 Human, v1.1.0 / v1.2.0.
 \end{itemize}
 
 \newpage
@@ -158,25 +162,25 @@ Di seguito vengono descritti i cinque Design Pattern adottati nel sistema, corre
 \hrow \hd{Attributo} & \hd{Dettaglio} \\
 \midrule
 Categoria & Strutturale (\textit{Structural}) \\
-Ambito applicativo & Gestione Contenuti (\texttt{Post}, \texttt{Commento}, \texttt{Bozza}) \\
-Partecipanti & \texttt{ContenutiFacade} (Facade); \texttt{PostControl}, \texttt{CommentoControl}, \texttt{BozzaControl} (Controllori interni); \texttt{FormPubblicazione}, \texttt{Home}, \texttt{SchedaProfiloUtente}, \texttt{PannelloAdmin} (Client) \\
+Ambito applicativo & Gestione Contenuti (\texttt{GestoreContenuti}; \texttt{Post}, \texttt{Commento}, \texttt{Bozza}) \\
+Partecipanti & \texttt{GestoreContenuti} (Facade); \texttt{CommentoControl}, \texttt{BozzaControl} (Controllori interni); \texttt{Pubblicazione}, \texttt{Home}, \texttt{SchedaProfilo}, \texttt{PannelloAdmin} (Client) \\
 Requisiti correlati & REQ-F-CON-01, REQ-F-CON-02, REQ-F-CON-03, REQ-F-CON-04, REQ-F-CON-05, REQ-F-ADM-02 \\
 \bottomrule
 \end{tabularx}
 
 \paragraph{Problema e Contesto}
-La gestione dei contenuti comprende operazioni eterogenee: pubblicazione (\texttt{pubblicaPost()}), modifica (\texttt{modificaPost()}), eliminazione (\texttt{eliminaPost()}), salvataggio bozze (\texttt{salvaBozza()}) e inserimento commenti (\texttt{aggiungiCommento()}). Tali responsabilità sono ripartite su più controllori (\texttt{PostControl}, \texttt{CommentoControl}, \texttt{BozzaControl}) che interagiscono con le entità del modello di dominio (\texttt{Post}, \texttt{Immagine}, \texttt{Commento}, \texttt{Bozza}) e i repository (\texttt{PostRepository}, \texttt{BozzaRepository}). Esporre direttamente tutti questi oggetti alle viste (\texttt{FormPubblicazione}, \texttt{Home}, \texttt{SchedaProfiloUtente}, \texttt{PannelloAdmin}) causerebbe un accoppiamento elevato tra presentazione e logica applicativa.
+La gestione dei contenuti comprende operazioni eterogenee: pubblicazione (\texttt{pubblicaPost()}), consultazione del feed (\texttt{feedSeguiti()}), modifica (\texttt{modificaPost()}), eliminazione (\texttt{eliminaPost()}), salvataggio bozze (\texttt{salvaBozza()}) e inserimento commenti (\texttt{aggiungiCommento()}). Tali operazioni coinvolgono le entità del modello di dominio (\texttt{Post}, \texttt{Immagine}, \texttt{Commento}, \texttt{Bozza}), i repository (\texttt{PostRepository}, \texttt{BozzaRepository}) e i controllori di commenti e bozze. Esporre direttamente tutti questi oggetti alle viste (\texttt{Pubblicazione}, \texttt{Home}, \texttt{SchedaProfilo}, \texttt{PannelloAdmin}) causerebbe un accoppiamento elevato tra presentazione e logica applicativa.
 
 \paragraph{Soluzione e Razionale (Design Goal)}
-La classe \texttt{ContenutiFacade} fornisce un'interfaccia unica di alto livello verso le viste, smistando internamente le richieste al controllore competente.
+La classe \texttt{GestoreContenuti} fornisce alle viste un'interfaccia unica di alto livello: svolge direttamente le operazioni sui post e delega quelle su commenti e bozze ai rispettivi controllori.
 \begin{itemize}
-	\item \textbf{Manutenibilità:} eventuali modifiche interne alla logica di gestione di bozze, commenti o allegati restano confinate nei rispettivi controllori senza richiedere interventi sulle classi dell'interfaccia utente.
-	\item \textbf{Estendibilità:} l'aggiunta di nuove operazioni sui contenuti (es. segnalazione o archiviazione) può essere integrata aggiungendo un nuovo controllore dietro \texttt{ContenutiFacade} senza alterare l'architettura esistente.
+	\item \textbf{DG-6 (Testabilità e Tracciabilità):} le viste dipendono da un solo punto di accesso, che è anche quello su cui si concentrano i test automatizzati della gestione dei contenuti; la logica può quindi essere verificata senza passare dall'interfaccia.
+	\item \textbf{Basso accoppiamento:} le modifiche interne alla gestione di post, bozze o commenti restano confinate dietro la facciata, senza interventi sulle viste.
 \end{itemize}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Facade-pattern-1_tmp.jpg}
+    \includegraphics[width=0.85\textwidth]{PatternFacade.png}
     \caption*{Diagramma UML del pattern Facade per la gestione dei contenuti}
 \end{figure}
 
@@ -193,24 +197,24 @@ La classe \texttt{ContenutiFacade} fornisce un'interfaccia unica di alto livello
 \midrule
 Categoria & Strutturale (\textit{Structural}) \\
 Ambito applicativo & Persistenza dati dei contenuti (\texttt{Post}) \\
-Partecipanti & \texttt{PostRepository} (Abstraction); \texttt{PostStorageImplementor} (Implementor); \texttt{StubPostImplementor}, \texttt{JDBCMySQLPostImplementor} (ConcreteImplementor); \texttt{PostControl} (Client) \\
+Partecipanti & \texttt{PostRepository} (Abstraction); \texttt{PostStorageImplementor} (Implementor); \texttt{H2PostImplementor}, \texttt{MySQLPostImplementor} (ConcreteImplementor); \texttt{GestoreContenuti} (Client) \\
 Requisiti correlati & REQ-F-CON-01, REQ-F-CON-02, REQ-F-REL-03, REQ-NF-SUP-01, REQ-NF-SUP-02 \\
 \bottomrule
 \end{tabularx}
 
 \paragraph{Problema e Contesto}
-Le operazioni di persistenza sui post (\texttt{salva()}, \texttt{trovaPerId()}, \texttt{trovaFeedSeguiti()}, \texttt{elimina()}) devono funzionare sia su database relazionale MySQL in produzione sia su implementazioni simulate (\textit{stub} in memoria) durante i test automatizzati nella pipeline di integrazione continua, senza modificare \texttt{PostControl}.
+Le operazioni di persistenza sui post (salvataggio, ricerca per identificativo, recupero del feed degli utenti seguiti, eliminazione) devono funzionare sia sul database MySQL previsto in produzione sia sul database H2 in memoria usato in sviluppo e nei test automatizzati, senza modificare \texttt{GestoreContenuti}.
 
 \paragraph{Soluzione e Razionale (Design Goal)}
-Il pattern Bridge disaccoppia l'astrazione \texttt{PostRepository} dall'interfaccia implementativa \texttt{PostStorageImplementor} mediante composizione (\texttt{imp}).
+Il pattern Bridge disaccoppia l'astrazione \texttt{PostRepository} dall'implementazione della persistenza \texttt{PostStorageImplementor} mediante composizione (\texttt{imp}). Nell'implementazione il ruolo dell'Implementor è svolto dal framework Spring Data JPA: \texttt{PostRepository} è un'interfaccia la cui implementazione è generata automaticamente, e la tecnologia di database si seleziona da configurazione.
 \begin{itemize}
-	\item \textbf{Manutenibilità:} le query SQL e i dettagli tecnologici di accesso ai dati sono isolati in \texttt{JDBCMySQLPostImplementor}, evitando che cambiamenti allo schema fisico impattino la logica di dominio di \texttt{PostControl}.
-	\item \textbf{Estendibilità:} è possibile introdurre nuove tecnologie di persistenza (es. un nuovo driver database o uno stub specifico per i test di carico) semplicemente implementando \texttt{PostStorageImplementor}.
+	\item \textbf{DG-6 (Testabilità e Tracciabilità):} la logica di \texttt{GestoreContenuti} può essere verificata con un database in memoria o con un repository simulato, senza dipendere dal database di produzione.
+	\item \textbf{Basso accoppiamento:} i dettagli tecnologici di accesso ai dati restano isolati dall'astrazione, per cui un cambio di database o di schema fisico non richiede modifiche alla logica di dominio.
 \end{itemize}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Bridge-pattern-2.jpeg}
+    \includegraphics[width=0.85\textwidth]{PatternBridge.png}
     \caption*{Diagramma UML del pattern Bridge per la persistenza dei post}
 \end{figure}
 
@@ -226,25 +230,25 @@ Il pattern Bridge disaccoppia l'astrazione \texttt{PostRepository} dall'interfac
 \hrow \hd{Attributo} & \hd{Dettaglio} \\
 \midrule
 Categoria & Strutturale (\textit{Structural}) \\
-Ambito applicativo & Gestione \texttt{Utente} e Amministrazione (\texttt{Ruolo.ADMIN}) \\
+Ambito applicativo & Gestione \texttt{Utente} e Bannaggio Amministrativo (\texttt{Ruolo.ADMIN}) \\
 Partecipanti & \texttt{ServizioUtenti} (Subject); \texttt{UtentiProxy} (Proxy); \texttt{GestoreUtenti} (RealSubject); \texttt{PannelloAdmin} (Client) \\
-Requisiti correlati & REQ-F-ACC-03, REQ-F-ADM-01, REQ-F-ADM-02, REQ-F-ADM-03, REQ-NF-PRI-03 \\
+Requisiti correlati & REQ-F-ACC-03, REQ-F-ADM-01, REQ-F-ADM-03, REQ-NF-PRI-03 \\
 \bottomrule
 \end{tabularx}
 
 \paragraph{Problema e Contesto}
-Le azioni critiche sugli account -- blocco utente (\texttt{bloccaUtente()}), sblocco (\texttt{sbloccaUtente()}) ed eliminazione definitiva del profilo (\texttt{eliminaProfilo()}) -- devono essere eseguite esclusivamente da utenti dotati di ruolo \texttt{ADMIN} o dal legittimo titolare dell'account (\texttt{Utente}). Inserire tali verifiche direttamente in \texttt{GestoreUtenti} violerebbe la separazione delle responsabilità.
+Le azioni amministrative critiche sugli account, in particolare il bannaggio di un utente (\texttt{bannaUtente()}, tracciato su \texttt{REQ-F-ADM-03}, distinto dal blocco tra utenti di \texttt{REQ-F-REL-04}) e le operazioni di gestione profilo coperte dai requisiti \texttt{REQ-F-ACC-03}, \texttt{REQ-F-ADM-01} e \texttt{REQ-NF-PRI-03}, devono essere eseguite esclusivamente da utenti dotati di ruolo \texttt{ADMIN} o dal soggetto autorizzato. Inserire tali verifiche direttamente in \texttt{GestoreUtenti} violerebbe la separazione delle responsabilità.
 
 \paragraph{Soluzione e Razionale (Design Goal)}
 \texttt{UtentiProxy} implementa l'interfaccia \texttt{ServizioUtenti} e intercetta le richieste provenienti da \texttt{PannelloAdmin} prima di delegarle a \texttt{GestoreUtenti} (\texttt{realSubject}).
 \begin{itemize}
-	\item \textbf{Manutenibilità:} le regole di autorizzazione e controllo dei permessi sono centralizzate in \texttt{UtentiProxy}, rendendo semplice l'aggiornamento delle policy di sicurezza senza toccare le operazioni di gestione profilo in \texttt{GestoreUtenti}.
-	\item \textbf{Estendibilità:} qualora vengano introdotti nuovi ruoli di moderazione o ulteriori controlli (es. logging di audit sulle azioni amministrative), è possibile estendere o sostituire il proxy in modo trasparente per i client.
+	\item \textbf{DG-3 (Sicurezza):} le regole di autorizzazione (verifica del ruolo \texttt{ADMIN} e divieto di bannare un altro amministratore) sono centralizzate in \texttt{UtentiProxy}, per cui nessuna operazione amministrativa raggiunge \texttt{GestoreUtenti} senza aver superato il controllo.
+	\item \textbf{Basso accoppiamento:} l'introduzione di nuovi ruoli di moderazione o di ulteriori controlli richiede modifiche al solo proxy, in modo trasparente per i client e senza toccare \texttt{GestoreUtenti}.
 \end{itemize}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Protection-proxy-pattern-3.jpeg}
+    \includegraphics[width=0.85\textwidth]{PatternProxy.png}
     \caption*{Diagramma UML del pattern Protection Proxy per la gestione utenti}
 \end{figure}
 
@@ -272,13 +276,14 @@ Al superamento del parametro \texttt{limiteGiornaliero} (definito in \texttt{Imp
 \paragraph{Soluzione e Razionale (Design Goal)}
 Il pattern Strategy incapsula gli algoritmi di invio in classi distinte (\texttt{NotificaWebApp} e \texttt{NotificaWebPush}) conformi all'interfaccia \texttt{StrategiaNotifica} (\texttt{invia()}), selezionate dinamicamente su \texttt{ServizioNotifiche} tramite \texttt{setStrategiaNotifica()}.
 \begin{itemize}
-	\item \textbf{Manutenibilità:} elimina strutture condizionali complesse in \texttt{ServizioNotifiche}, isolando la logica specifica di ciascun canale di comunicazione in una classe dedicata e facilmente verificabile.
-	\item \textbf{Estendibilità:} l'eventuale supporto a nuovi canali di notifica (es. notifiche e-mail o riepiloghi giornalieri) richiede soltanto la creazione di una nuova implementazione di \texttt{StrategiaNotifica}, rispettando il principio \textit{Open/Closed}.
+	\item \textbf{DG-1 (Rispetto dell'attenzione):} la notifica push non è il comportamento predefinito ma una strategia selezionata solo quando consentita, così che l'avviso non diventi un meccanismo di richiamo verso la piattaforma.
+	\item \textbf{DG-2 (Rispetto per i dati dell'utente):} il consenso esplicito (\texttt{notifichePushAutorizzate}), verificato da \texttt{PolicyNotifiche}, determina la strategia utilizzata: in sua assenza l'avviso resta all'interno dell'applicazione e nessun dato viene inviato a servizi di notifica esterni.
+	\item \textbf{Basso accoppiamento:} ogni canale è isolato in una classe dedicata, e un nuovo canale (es. e-mail) richiede soltanto una nuova implementazione di \texttt{StrategiaNotifica}.
 \end{itemize}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Strategy-pattern-4.jpeg}
+    \includegraphics[width=0.85\textwidth]{PatternStrategy.png}
     \caption*{Diagramma UML del pattern Strategy per l'invio delle notifiche}
 \end{figure}
 
@@ -287,34 +292,55 @@ Il pattern Strategy incapsula gli algoritmi di invio in classi distinte (\texttt
 % ---------------------------------------------------------
 % PATTERN 5: SINGLETON
 % ---------------------------------------------------------
-\subsection{Singleton Pattern -- Gestione Centralizzata della Sessione}
+\subsection{Singleton Pattern -- Gestione Centralizzata delle Sessioni}
 
 \begin{tabularx}{\textwidth}{@{}>{\bfseries}L{4.6cm}Y@{}}
 \toprule
 \hrow \hd{Attributo} & \hd{Dettaglio} \\
 \midrule
 Categoria & Creazionale (\textit{Creational}) \\
-Ambito applicativo & Gestione Sessione Utente (\texttt{Utente}) e Accesso Risorse Condivise \\
+Ambito applicativo & Gestione Sessione Utente (\texttt{Accesso} / \texttt{Utente}) e Accesso Risorse Condivise \\
 Partecipanti & \texttt{GestoreSessione} (Singleton) \\
-Requisiti correlati & REQ-F-ACC-02, REQ-F-ACC-05, REQ-F-BEN-01, REQ-NF-SEC-02 \\
+Requisiti correlati & REQ-F-ACC-02, REQ-F-ACC-05, REQ-NF-SEC-02 \\
 \bottomrule
 \end{tabularx}
 
 \paragraph{Problema e Contesto}
-Più componenti del sistema (autenticazione di \texttt{Utente}, controllo dei permessi amministrativi \texttt{Ruolo.ADMIN}, tracciamento di \texttt{UtilizzoGiornaliero}) necessitano di accedere in modo coerente allo stato della sessione corrente dell'utente autenticato. La creazione di istanze multiple indipendenti causerebbe inconsistenze nello stato della sessione e nel conteggio del tempo d'uso.
+Più componenti del sistema (\texttt{Accesso}, \texttt{Home}, \texttt{Pubblicazione}, \texttt{SchedaProfilo}, \texttt{Impostazioni}) devono conoscere l'utente autenticato che effettua ciascuna richiesta. Il server è però condiviso da più utenti collegati contemporaneamente: mantenere l'utente corrente in un unico campo condiviso causerebbe sovrascritture tra sessioni distinte, per cui ogni utente deve restare associato alla propria sessione.
 
 \paragraph{Soluzione e Razionale (Design Goal)}
-La classe \texttt{GestoreSessione} applica il pattern Singleton rendendo privato il proprio costruttore e fornendo un unico punto di accesso globale tramite il metodo statico \texttt{getInstance()}, garantendo l'esistenza di una sola istanza attiva per l'intero ciclo di vita dell'esecuzione.
+La classe \texttt{GestoreSessione} applica il pattern Singleton rendendo privato il proprio costruttore e fornendo un unico punto di accesso tramite \texttt{getInstance()}. L'istanza non conserva dati degli utenti: l'utente autenticato è memorizzato nella sessione HTTP di ciascun utente, che il gestore avvia (\texttt{avviaSessione()}), consulta (\texttt{getUtenteSessione()}) e invalida (\texttt{invalidaSessione()}).
 \begin{itemize}
-	\item \textbf{Manutenibilità:} centralizza in un unico oggetto lo stato della sessione e le relative operazioni di inizializzazione e invalidazione, evitando duplicazioni di stato tra diversi controllori.
-	\item \textbf{Estendibilità:} consente di arricchire in modo uniforme i metadati associati alla sessione (es. token di sicurezza o timer di benessere digitale) espandendo un solo componente condiviso.
+	\item \textbf{DG-3 (Sicurezza):} avvio, recupero e invalidazione delle sessioni avvengono in un solo punto, e ciascun utente accede esclusivamente alla propria sessione, senza condivisione impropria dello stato tra utenti diversi.
+	\item \textbf{Basso accoppiamento:} i controllori non gestiscono direttamente la sessione HTTP, per cui eventuali estensioni (es. ulteriori dati associati alla sessione) richiedono modifiche a un solo componente.
 \end{itemize}
 
 \begin{figure}[H]
     \centering
-	\includegraphics[width=0.65\textwidth]{Singleton-pattern-5.jpg}
+	\includegraphics[width=0.65\textwidth]{PatternSingleton.png}
     \caption*{Diagramma UML del pattern Singleton}
 \end{figure}
+
+\newpage
+
+% ---------------------------------------------------------
+% STATO DI IMPLEMENTAZIONE
+% ---------------------------------------------------------
+\subsection{Stato di implementazione nell'MVP}
+
+I pattern descritti fanno riferimento al progetto completo del sistema. La tabella seguente riporta, per ciascuno, in che misura è realizzato nella versione attualmente consegnata (MVP); le parti non ancora implementate restano valide come progetto per i rilasci successivi.
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{3.2cm}L{3.6cm}Y@{}}
+\toprule
+\hrow \hd{Pattern} & \hd{Stato} & \hd{Note} \\
+\midrule
+Singleton & Implementato & \texttt{GestoreSessione} è l'unico punto di accesso alla sessione ed è usato da tutti i moduli realizzati; l'utente autenticato è conservato nella sessione HTTP di ciascun utente. \\
+Facade & Implementato per i post & Tutte le viste accedono ai contenuti tramite \texttt{GestoreContenuti}, che gestisce direttamente le operazioni sui post. Commenti e bozze, con i rispettivi controllori, non fanno parte dell'MVP. \\
+Bridge & Realizzato tramite il framework & La separazione tra \texttt{PostRepository} e la tecnologia di persistenza è fornita da Spring Data JPA: nell'MVP si usa un database H2, e il passaggio a MySQL richiede solo una modifica di configurazione. \\
+Protection Proxy & Progettato & Legato alle funzionalità di amministrazione, non incluse nell'MVP. \\
+Strategy & Progettato & Legato all'invio delle notifiche push, non incluso nell'MVP: l'avviso di raggiungimento del limite è mostrato soltanto all'interno dell'applicazione. \\
+\bottomrule
+\end{tabularx}
 
 \newpage
 
@@ -326,15 +352,13 @@ La classe \texttt{GestoreSessione} applica il pattern Singleton rendendo privato
 \midrule
 Accoppiamento (\textit{Coupling}) & Misura del grado di dipendenza tra due moduli o classi del sistema; uno degli obiettivi primari dei Design Pattern è mantenerlo basso (\textit{Low Coupling}). \\
 Delega (\textit{Delegation}) & Meccanismo di progettazione in cui un oggetto affida l'esecuzione di un compito a un altro oggetto tramite un riferimento, favorendo la flessibilità a run-time. \\
-Design Goal & Obiettivi qualitativi e architetturali che guidano le decisioni di progettazione del sistema (nel presente documento: manutenibilità ed estendibilità). \\
-Estendibilità & Capacità del sistema software di accogliere nuove funzionalità o varianti comportamentali minimizzando le modifiche al codice già esistente. \\
-Manutenibilità & Facilità con cui un componente software può essere modificato per correggere difetti, migliorare le prestazioni o adattarsi a nuovi requisiti senza introdurre regressioni. \\
+Design Goal & Obiettivi qualitativi definiti e ordinati per priorità nel System Design Document (DG-1 -- DG-7), che guidano le decisioni di progettazione del sistema e a cui fanno riferimento i razionali dei pattern. \\
 Notifica Web App & Avviso visivo mostrato direttamente all'interno dell'interfaccia dell'applicazione mentre l'utente sta utilizzando la piattaforma. \\
 Notifica Web Push & Messaggio inviato dal sistema al browser o dispositivo dell'utente anche al di fuori della sessione attiva, subordinato al consenso esplicito dell'utente. \\
 Policy delle notifiche & Insieme delle regole e dei consensi configurati dall'utente (\texttt{notifichePushAutorizzate}) che determinano quali canali di notifica il sistema è autorizzato a utilizzare. \\
 Persistenza & Capacità del sistema di memorizzare in modo durevole lo stato delle entità (quali \texttt{Post}, \texttt{Bozza} e \texttt{Utente}) su un supporto di archiviazione come un database relazionale. \\
 Sottosistema & Insieme coeso di classi e controllori che collaborano per fornire un gruppo ben definito di funzionalità del sistema. \\
-Stub & Implementazione semplificata e controllata di un componente (ad esempio il livello di accesso al database \texttt{StubPostImplementor}) utilizzata in fase di test per isolare il comportamento delle classi da verificare. \\
+Stub & Implementazione semplificata e controllata di un componente (ad esempio un repository simulato) utilizzata in fase di test per isolare il comportamento delle classi da verificare. \\
 \bottomrule
 \end{tabularx}
 
