@@ -190,7 +190,7 @@ La classe \texttt{ContenutiFacade} (nel Component Diagram: \texttt{GestoreConten
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Facade-pattern-1_tmp.jpg}
+    \includegraphics[width=0.85\textwidth]{PatternFacade.png}
     \caption*{Diagramma UML del pattern Facade per la gestione dei contenuti}
 \end{figure}
 
@@ -224,7 +224,7 @@ Il pattern Bridge disaccoppia l'astrazione \texttt{PostRepository} dall'interfac
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Bridge-pattern-2.jpeg}
+    \includegraphics[width=0.85\textwidth]{PatternBridge.png}
     \caption*{Diagramma UML del pattern Bridge per la persistenza dei post}
 \end{figure}
 
@@ -258,7 +258,7 @@ Le azioni amministrative critiche sugli account -- in particolare il bannaggio d
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Protection-proxy-pattern-3.jpg}
+    \includegraphics[width=0.85\textwidth]{PatternProxy.png}
     \caption*{Diagramma UML del pattern Protection Proxy per la gestione utenti}
 \end{figure}
 
@@ -290,12 +290,9 @@ Il pattern Strategy incapsula gli algoritmi di invio in classi distinte (\texttt
 	\item \textbf{Estendibilità:} l'eventuale supporto a nuovi canali di notifica (es. notifiche e-mail o riepiloghi giornalieri) richiede soltanto la creazione di una nuova implementazione di \texttt{StrategiaNotifica}, rispettando il principio \textit{Open/Closed}.
 \end{itemize}
 
-\paragraph{Stato di implementazione}
-Il pattern è stato progettato per gestire più canali di notifica ed è rimasto fuori dall'MVP: nella consegna attuale l'avviso al raggiungimento del limite è mostrato soltanto all'interno dell'applicazione e non viene inviata alcuna notifica push.
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Strategy-pattern-4.jpeg}
+    \includegraphics[width=0.85\textwidth]{PatternStrategy.png}
     \caption*{Diagramma UML del pattern Strategy per l'invio delle notifiche}
 \end{figure}
 
@@ -329,9 +326,30 @@ La classe \texttt{GestoreSessione} applica il pattern Singleton rendendo privato
 
 \begin{figure}[H]
     \centering
-	\includegraphics[width=0.65\textwidth]{Singleton-pattern.png}
+	\includegraphics[width=0.65\textwidth]{PatternSingleton.png}
     \caption*{Diagramma UML del pattern Singleton}
 \end{figure}
+
+\newpage
+
+% ---------------------------------------------------------
+% STATO DI IMPLEMENTAZIONE
+% ---------------------------------------------------------
+\subsection{Stato di implementazione nell'MVP}
+
+I pattern descritti fanno riferimento al progetto completo del sistema. La tabella seguente riporta, per ciascuno, in che misura è realizzato nella versione attualmente consegnata (MVP); le parti non ancora implementate restano valide come progetto per i rilasci successivi.
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{3.2cm}L{3.6cm}Y@{}}
+\toprule
+\hrow \hd{Pattern} & \hd{Stato} & \hd{Note} \\
+\midrule
+Singleton & Implementato & \texttt{GestoreSessione} è l'unico punto di accesso alla sessione ed è usato da tutti i moduli realizzati; l'utente autenticato è conservato nella sessione HTTP di ciascun utente. \\
+Facade & Implementato per i post & Tutte le viste accedono ai contenuti tramite \texttt{GestoreContenuti}, che gestisce direttamente le operazioni sui post. Commenti e bozze, con i rispettivi controllori, non fanno parte dell'MVP. \\
+Bridge & Realizzato tramite il framework & La separazione tra \texttt{PostRepository} e la tecnologia di persistenza è fornita da Spring Data JPA: nell'MVP si usa un database H2, e il passaggio a MySQL richiede solo una modifica di configurazione. \\
+Protection Proxy & Progettato & Legato alle funzionalità di amministrazione, non incluse nell'MVP. \\
+Strategy & Progettato & Legato all'invio delle notifiche push, non incluso nell'MVP: l'avviso di raggiungimento del limite è mostrato soltanto all'interno dell'applicazione. \\
+\bottomrule
+\end{tabularx}
 
 \newpage
 
