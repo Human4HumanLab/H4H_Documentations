@@ -1,0 +1,1362 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[italian]{babel}
+\usepackage[a4paper,margin=2.3cm,footskip=1.2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,booktabs,longtable,array,enumitem,titlesec,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=h4hblue,urlcolor=h4hblue]{hyperref}
+
+% ---------- Variabili del documento ----------
+\newcommand{\docversion}{1.1.0}
+\newcommand{\docdate}{02/12/2026}
+\newcommand{\docauthors}{AC, AD, SDM, TG, MI, DR}
+
+% ---------- Estetica ----------
+\definecolor{h4hblue}{HTML}{22407A}
+\definecolor{h4hrow}{HTML}{DAE3F3}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=1pt,parsep=0pt,leftmargin=1.5em,label=\arabic*.}
+
+\titleformat{\section}{\Large\bfseries\color{h4hblue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{h4hblue}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{h4hblue}}{\thesubsubsection}{0.6em}{}
+\titleformat{\paragraph}{\bfseries\color{h4hblue}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.2ex}{0.3ex}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Human 4 Human --- Test Case Specification}
+\fancyfoot[R]{\small Pagina \thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[L]{\small Human 4 Human --- Test Case Specification}
+  \fancyfoot[R]{\small Pagina \thepage}}
+
+% ---------- Macro di supporto ----------
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vinc}[1]{\texttt{[#1]}}      % vincolo Category Partition
+\newcommand{\RA}{$\rightarrow$}
+\newcommand{\tabsetup}{\small\renewcommand{\arraystretch}{1.25}}
+\newcommand{\lastw}[2]{\dimexpr\linewidth-#1-#2\tabcolsep\relax}
+\newcommand{\hd}[1]{\textbf{#1}}
+
+% Riga della tabella Category Partition: Parametro | Categoria | Scelta | Codice | Vincolo
+\newcommand{\cprow}[5]{#1 & #2 & #3 & \code{#4} & #5 \\}
+% Riga della tabella Test Frame: Frame | Test case | Scelte | Oracolo
+\newcommand{\tfrow}[4]{\code{#1} & \code{#2} & #3 & #4 \\ \midrule}
+
+% Riga opzionale (omessa se il contenuto e' vuoto)
+\newcommand{\optrow}[2]{\if\relax\detokenize{#2}\relax\else \textbf{#1} & #2 \\ \midrule \fi}
+
+% Test case: ID, titolo, frame, requisiti, pre-condizioni, dati di input, flusso, oracolo, post-condizioni
+\newcommand{\tcase}[9]{%
+  \subsubsection{#1: #2}
+  \begingroup\tabsetup
+  \begin{longtable}{@{}>{\bfseries}p{3.3cm}p{\lastw{3.3cm}{2}}@{}}
+    \toprule
+    \rowcolor{h4hrow}\hd{Campo} & \hd{Dettaglio} \\ \midrule
+    \endhead
+    Identificativo & \code{#1} \\ \midrule
+    Test frame & \code{#3} \\ \midrule
+    \optrow{Requisiti verificati}{#4}
+    Pre-condizioni & #5 \\ \midrule
+    \optrow{Dati di input}{#6}
+    Flusso di eventi & #7 \\ \midrule
+    Oracolo & #8 \\
+    \if\relax\detokenize{#9}\relax\\[-1.2em]\else \midrule Post-condizioni & #9 \\ \fi
+    \bottomrule
+  \end{longtable}
+  \endgroup}
+
+\begin{document}
+
+% =====================================================================
+%  FRONTESPIZIO
+% =====================================================================
+\thispagestyle{plain}
+\begin{center}
+  {\Huge\bfseries\color{h4hblue} TEST CASE SPECIFICATION\par}
+  \vspace{0.4em}
+  {\Large\bfseries Human 4 Human\par}
+  \vspace{0.4em}
+  {\large\itshape «Il tuo tempo non è gratis»\par}
+  \vspace{2.2em}
+  \IfFileExists{images/H4H_logo_noBG.png}{\includegraphics[width=0.38\textwidth]{images/H4H_logo_noBG.png}\par}{}
+  \vspace{2.2em}
+\end{center}
+
+\begingroup\tabsetup
+\begin{longtable}{@{}>{\bfseries}p{4.2cm}p{\lastw{4.2cm}{2}}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Campo} & \hd{Valore} \\ \midrule
+  Team identifier & C11 \\
+  Team name & Human4Human \\
+  Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
+  Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
+  Versione del documento & \docversion \\
+  \bottomrule
+\end{longtable}
+\endgroup
+
+Documento descrivente le specifiche dettagliate dei casi di test (H4H -- TCS) per la verifica
+funzionale e non funzionale dei casi d'uso UC-ACC-01, UC-ACC-02, UC-CON-01, UC-REL-01,
+UC-REL-02 e UC-BEN-01 della piattaforma \emph{Human 4 Human}, redatto mediante la
+metodologia \emph{Category Partition} e conforme allo standard IEEE 829.
+
+\subsection*{\color{h4hblue}Controllo delle versioni}
+\begingroup\tabsetup
+\begin{longtable}{@{}p{2.2cm}p{1.8cm}p{3.2cm}p{\lastw{7.2cm}{6}}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Data} & \hd{Versione} & \hd{Autori} & \hd{Descrizione} \\ \midrule
+  \docdate & 1.0.0 & \docauthors &
+    Versione iniziale del Test Case Specification dei casi d'uso UC-ACC-01,
+    UC-ACC-02, UC-CON-01, UC-REL-01, UC-REL-02 e UC-BEN-01. \\ \midrule
+  08/12/2026 & 1.1.0 & \docauthors &
+    Allineamento ai package del Package Diagram dell'SDD e al progetto così come implementato. \\ \midrule
+\end{longtable}
+\endgroup
+
+\newpage
+\tableofcontents
+\newpage
+
+% =====================================================================
+%  1. INTRODUZIONE
+% =====================================================================
+\section{Test Case Specification -- Human 4 Human}
+
+\subsection{Scopo e metodologia}
+Il presente documento formalizza la Test Case Specification (TCS) per il sistema software
+Human 4 Human (H4H). In conformità con i vincoli di progetto e con il piano di verifica
+incrociata del team C11, l'attività di specifica è focalizzata sui casi d'uso definiti nel
+Requirements Analysis Document (RAD) e progettati nel System Design Document (SDD) e nel
+Design Pattern Document (DPD): UC-ACC-01, UC-ACC-02, UC-CON-01, UC-REL-01, UC-REL-02 e
+UC-BEN-01.
+
+La derivazione dei casi di test adotta un approccio black-box (test funzionale basato sulle
+specifiche) strutturato secondo il Category Partition Method (Ostrand e Balcer, 1988). Ogni
+caso d'uso è trattato con la stessa struttura in quattro passi:
+\begin{enumerate}
+  \item \textbf{Test Items:} identificazione delle unità testabili, ossia dei componenti del
+    caso d'uso, delle dipendenze tra casi di test, dei requisiti ambientali e delle procedure
+    operative.
+  \item \textbf{Category Partition Analysis:} scomposizione degli input e delle condizioni di
+    stato del sistema in parametri e oggetti dell'ambiente, suddivisi in categorie e scelte
+    (\emph{choices}) annotate con vincoli di combinazione (\vinc{error}, \vinc{single},
+    \vinc{property}, \vinc{if}).
+  \item \textbf{Test Frames and Oracle:} costruzione delle combinazioni valide e significative
+    delle scelte, associando a ciascuna l'oracolo atteso (\emph{Oracle}).
+  \item \textbf{Test Cases:} formalizzazione operativa di ogni caso di test con identificativo
+    univoco, requisiti verificati, test frame di riferimento, pre-condizioni, flusso di
+    eventi e oracolo verificabile.
+\end{enumerate}
+
+\subsection{Riferimenti normativi e documentali}
+\begin{itemize}
+  \item IEEE Std 829-2008: \emph{IEEE Standard for Software and System Test Documentation}
+    (struttura della Test Case Specification) e IEEE 29119.
+  \item T. J. Ostrand e M. J. Balcer, \emph{The Category-Partition Method for Specifying and
+    Generating Functional Tests}, Communications of the ACM, vol. 31, n. 6, pp. 676--686, 1988.
+  \item B. Bruegge e A. H. Dutoit, \emph{Object-Oriented Software Engineering: Using UML,
+    Patterns, and Java}, 3\textsuperscript{a} ed., Prentice Hall, 2010, ISBN 978-0-13-606125-0
+    (Capitolo 11 -- Testing).
+  \item Documentazione di progetto H4H: Requirements Analysis Document (RAD, v1.4.1), System
+    Design Document (SDD, v1.2.0), Design Pattern Document (DPD, v1.2.0), Test Plan (TP,
+    v1.0.0).
+\end{itemize}
+
+\subsection{Convenzioni}
+\begin{itemize}
+  \item \textbf{Identificativi.} I test frame sono indicati come \code{TF-<CAT>-<NN>-<kk>}
+    e i test case come \code{TC-<CAT>-<NN>-<kk>}, dove \code{<CAT>-<NN>} identifica il caso
+    d'uso (es.\ \code{ACC-01}) e \code{<kk>} il progressivo. A ogni test frame corrisponde
+    un test case.
+  \item \textbf{Vincoli.} Le scelte marcate \vinc{error} e \vinc{single} generano un solo
+    test frame dedicato e non vengono combinate con le altre; \vinc{property} e \vinc{if}
+    escludono le combinazioni prive di significato.
+\end{itemize}
+
+% =====================================================================
+%  2. UC-ACC-01
+% =====================================================================
+\section{UC-ACC-01: Registrare un nuovo profilo}
+Il presente capitolo descrive i test case che il Test Plan associa (TC-ACC-01) a UC-ACC-01
+«Registrare un nuovo profilo» (REQ-F-ACC-01). Il test è di tipo black-box, a livello di
+sistema: l'oracolo si basa sull'output dell'interfaccia, sullo stato nel database, sulla verifica del trasporto HTTPS e sull'ispezione dei log applicativi. Il test
+coinvolge anche i requisiti REQ-NF-SEC-01, REQ-NF-SEC-02, REQ-NF-SEC-03 e REQ-NF-SEC-04.
+
+\subsection{Test Items}\label{sec:acc01-items}
+\paragraph{Test items}
+In conformità alla suddivisione architetturale in \textbf{package} definita nel diagramma dei
+package di progetto, il test verifica i seguenti package e la loro collaborazione:
+\begin{itemize}
+  \item \textbf{Package \code{Accesso}}: espone la
+    schermata di registrazione con i campi obbligatori (nome, cognome, nickname, e-mail,
+    password offuscata di default), i pulsanti «Crea Account» e «Annulla» e i messaggi di
+    esito o di errore.
+  \item \textbf{Package \code{Account}}: valida i dati
+    inseriti, verifica l'univocità dell'e-mail, crea il profilo utente salvando la password in
+    forma cifrata (hash) senza esporla nei log e avvia la sessione autenticata.
+  \item \textbf{Package \code{Storage}}: gestisce la
+    memorizzazione e la verifica di univocità dei profili utente in memoria tramite \emph{stub}
+    durante la fase di test.
+\end{itemize}
+
+\paragraph{Intercase dependencies}
+\code{TC-ACC-01} non dipende da altri casi di test. Nel Test Plan è eseguito nella
+\textbf{Fase~2} insieme a \code{TC-ACC-02}; i casi d'uso della Fase~3 possono comunque essere
+eseguiti in modo indipendente simulando la sessione autenticata tramite stub/mock del package
+\code{Account}.
+
+\paragraph{Environmental needs}
+\begin{itemize}
+  \item \textbf{Ambiente di esecuzione:} postazione desktop o laptop con browser aggiornato
+    (Chrome o Firefox) dotato di DevTools per verificare la trasmissione su canale cifrato
+    HTTPS e l'ispezione dei log applicativi.
+  \item \textbf{Canale cifrato:} le verifiche sul trasporto HTTPS (\code{REQ-NF-SEC-02},
+    priorità Media) si eseguono in un ambiente di staging con certificato configurato;
+    nell'ambiente locale di sviluppo, che utilizza HTTP, non sono applicabili.
+  \item \textbf{Stub (simulazione della persistenza):} \emph{stub} in memoria del package
+    \code{Storage}, inizializzato prima dell'esecuzione con un solo profilo di riferimento
+    (nome Mario, cognome Rossi, nickname \code{mrossi}, e-mail \code{mario.rossi@example.com},
+    ruolo = \code{UTENTE}, \code{bannato = false}).
+  \item \textbf{Driver (guida ed esecuzione dei test):} \emph{test driver} (harness di test o
+    script di interazione UI) che guida il package \code{Accesso} verso il package
+    \code{Account}, verificando gli oracoli sullo stato dello stub e sui log.
+\end{itemize}
+
+\paragraph{Special procedural requirements}
+\begin{itemize}
+  \item \textbf{Isolamento e ripristino dello stato dello stub:} lo stub del package
+    \code{Storage} deve essere ripristinato allo stato iniziale descritto sopra prima di ogni
+    esecuzione.
+  \item \textbf{Condizione iniziale e sicurezza:} il test comincia dalla pagina principale
+    senza alcuna sessione autenticata attiva (\emph{entry condition}); al termine delle prove
+    ispezionare i log per verificare l'assenza di password in chiaro (\code{REQ-NF-SEC-04}).
+\end{itemize}
+
+\subsection{Category Partition Analysis}
+\textbf{Parametri:} nome, cognome, nickname, e-mail, password.\\
+\textbf{Oggetti dell'ambiente:} database (presenza dell'e-mail fra i profili già registrati).
+
+Nome, cognome e nickname sono soggetti allo stesso unico vincolo, l'obbligatorietà, e a uno
+stesso comportamento in caso di errore. Per questo sono trattati come un'unica classe di
+equivalenza nella categoria «Campi obbligatori». Le scelte marcate \vinc{error} non vengono
+combinate con le altre e producono un solo test frame ciascuna; \vinc{property} e \vinc{if}
+escludono le combinazioni prive di significato.
+
+\begingroup\tabsetup
+\begin{longtable}{@{}p{2.9cm}p{2.5cm}p{\lastw{10.6cm}{8}}p{1.1cm}p{4.1cm}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Parametro} & \hd{Categoria} & \hd{Scelta} & \hd{Codice} & \hd{Vincolo} \\ \midrule
+  \endhead
+  \cprow{Nome, cognome, nickname, e-mail, password}{Campi obbligatori}{Almeno un campo vuoto}{CO1}{\vinc{error}}
+  \cprow{}{}{Tutti valorizzati}{CO2}{}
+  \midrule
+  \cprow{E-mail}{Formato}{Non valido}{FE1}{\vinc{error}}
+  \cprow{}{}{Valido}{FE2}{\vinc{property EMAIL\_OK}}
+  \midrule
+  \cprow{Storage utenti (ambiente)}{Presenza dell'e-mail}{Già registrata}{UE1}{\vinc{if EMAIL\_OK} \vinc{error}}
+  \cprow{}{}{Non registrata}{UE2}{\vinc{if EMAIL\_OK}}
+  \midrule
+  \cprow{Password}{Lunghezza}{Minore di 8 caratteri}{LP1}{\vinc{error}}
+  \cprow{}{}{Esattamente 8 caratteri (limite)}{LP2}{}
+  \cprow{}{}{Maggiore di 8 caratteri}{LP3}{}
+  \cprow{}{Lettera maiuscola}{Assente}{MP1}{\vinc{error}}
+  \cprow{}{}{Presente}{MP2}{}
+  \cprow{}{Carattere numerico}{Assente}{NP1}{\vinc{error}}
+  \cprow{}{}{Presente}{NP2}{}
+  \cprow{}{Simbolo speciale}{Assente}{SP1}{\vinc{error}}
+  \cprow{}{}{Presente}{SP2}{}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+\textbf{Fonte dei vincoli.} L'obbligatorietà dei cinque campi deriva dal servizio
+«Registrazione utente» dell'SDD; i criteri sulla password derivano da REQ-NF-SEC-03.
+L'univocità è richiesta solo per l'e-mail, per cui non è prevista una categoria di univocità
+del nickname. Il vincolo \vinc{if EMAIL\_OK} riflette l'ordine dei controlli descritto nel RAD
+(SD-ACC-01): l'esistenza dell'e-mail viene verificata solo se il formato dei dati è conforme.
+
+\subsection{Test Frames and Oracle}
+L'applicazione dei vincoli produce 9 test frame: 2 con esito positivo (valore limite e valore
+interno della lunghezza della password) e 7 di errore, uno per ciascuna scelta marcata
+\vinc{error}.
+
+\begingroup\tabsetup
+\begin{longtable}{@{}p{2.7cm}p{2.7cm}p{4.0cm}p{\lastw{9.4cm}{6}}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Test frame} & \hd{Test case} & \hd{Combinazione di scelte} & \hd{Oracolo} \\ \midrule
+  \endhead
+  \tfrow{TF-ACC-01-01}{TC-ACC-01-01}{CO2, FE2, UE2, LP2, MP2, NP2, SP2. Tutti i dati validi; password di esattamente 8 caratteri.}{Messaggio di avvenuta registrazione; utente autenticato; nuovo profilo attivo nel database con password salvata come hash; password assente in chiaro nei log.}
+  \tfrow{TF-ACC-01-02}{TC-ACC-01-02}{CO2, FE2, UE2, LP3, MP2, NP2, SP2. Tutti i dati validi; password di più di 8 caratteri.}{Come TF-ACC-01-01.}
+  \tfrow{TF-ACC-01-03}{TC-ACC-01-03}{CO1. Almeno un campo obbligatorio vuoto; restanti campi con valori validi.}{Campo vuoto evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database.}
+  \tfrow{TF-ACC-01-04}{TC-ACC-01-04}{CO2, FE1, LP3, MP2, NP2, SP2. E-mail con formato non valido.}{Campo e-mail evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database.}
+  \tfrow{TF-ACC-01-05}{TC-ACC-01-05}{CO2, FE2, UE1, LP3, MP2, NP2, SP2. E-mail già associata a un profilo registrato.}{Campo e-mail evidenziato con il messaggio «Credenziali già in uso»; nessun nuovo profilo nel database.}
+  \tfrow{TF-ACC-01-06}{TC-ACC-01-06}{CO2, FE2, UE2, LP1, MP2, NP2, SP2. Password di meno di 8 caratteri.}{Campo password evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database.}
+  \tfrow{TF-ACC-01-07}{TC-ACC-01-07}{CO2, FE2, UE2, LP3, MP1, NP2, SP2. Password senza lettera maiuscola.}{Come TF-ACC-01-06.}
+  \tfrow{TF-ACC-01-08}{TC-ACC-01-08}{CO2, FE2, UE2, LP3, MP2, NP1, SP2. Password senza carattere numerico.}{Come TF-ACC-01-06.}
+  \tfrow{TF-ACC-01-09}{TC-ACC-01-09}{CO2, FE2, UE2, LP3, MP2, NP2, SP1. Password senza simbolo speciale.}{Come TF-ACC-01-06.}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Test Cases}
+A ogni test frame corrisponde un test case. Pre-condizioni, flusso di eventi e dati di
+riferimento sono comuni a tutti i test case; per ciascun test case è indicata la variazione
+rispetto ai dati di riferimento.
+
+\newcommand{\accreq}{UC-ACC-01; REQ-F-ACC-01, REQ-NF-SEC-01, REQ-NF-SEC-02, REQ-NF-SEC-03, REQ-NF-SEC-04}
+\newcommand{\accpre}{Il Guest si trova sulla pagina principale senza alcuna sessione autenticata attiva. Lo stub del package \code{Storage} è nello stato iniziale descritto nella Sezione~\ref{sec:acc01-items}: contiene solo il profilo mrossi con e-mail mario.rossi@example.com e nessun profilo con e-mail luca.bianchi@example.com.}
+\newcommand{\accref}{Dati di riferimento: nome Luca; cognome Bianchi; nickname lucab; e-mail luca.bianchi@example.com; password Sicura2026!.}
+\newcommand{\accflow}{\begin{enumerate}
+  \item Il Guest seleziona «Registrati» dalla pagina principale.
+  \item Il sistema presenta il modulo di registrazione.
+  \item Il Guest inserisce i dati di riferimento, modificati come indicato in «Dati di input», e preme «Crea Account».
+\end{enumerate}}
+
+\tcase{TC-ACC-01-01}{Registrazione con password di esattamente 8 caratteri}{TF-ACC-01-01}{\accreq}{\accpre}
+{\accref{} Variazione: password Passw0r! (8 caratteri).}{\accflow}
+{Messaggio di avvenuta registrazione; l'utente risulta autenticato senza dover effettuare il login; nel database esiste un nuovo profilo (Luca, Bianchi, lucab, luca.bianchi@example.com) con ruolo = UTENTE, bannato = false e password salvata come hash; durante l'inserimento il campo password era offuscato e la richiesta è stata trasmessa su HTTPS; Passw0r! non compare nei log; il profilo mrossi è invariato.}{}
+
+\tcase{TC-ACC-01-02}{Registrazione con password di più di 8 caratteri}{TF-ACC-01-02}{\accreq}{\accpre}
+{\accref{} Variazione: nessuna (password Sicura2026!, 11 caratteri).}{\accflow}
+{Come TC-ACC-01-01, con riferimento alla password Sicura2026!.}{}
+
+\tcase{TC-ACC-01-03}{Registrazione con un campo obbligatorio vuoto}{TF-ACC-01-03}{\accreq}{\accpre}
+{\accref{} Variazione: nickname vuoto.}{\accflow}
+{Campo nickname evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database.}{}
+
+\tcase{TC-ACC-01-04}{Registrazione con e-mail di formato non valido}{TF-ACC-01-04}{\accreq}{\accpre}
+{\accref{} Variazione: e-mail luca.bianchiexample.com.}{\accflow}
+{Campo e-mail evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database.}{}
+
+\tcase{TC-ACC-01-05}{Registrazione con e-mail già registrata}{TF-ACC-01-05}{\accreq}{\accpre}
+{\accref{} Variazione: e-mail mario.rossi@example.com.}{\accflow}
+{Campo e-mail evidenziato con il messaggio «Credenziali già in uso»; nessun nuovo profilo nel database; il profilo mrossi è invariato.}{}
+
+\tcase{TC-ACC-01-06}{Registrazione con password di meno di 8 caratteri}{TF-ACC-01-06}{\accreq}{\accpre}
+{\accref{} Variazione: password Pass1! (6 caratteri).}{\accflow}
+{Campo password evidenziato con messaggio contestuale; altri dati mantenuti; nessun nuovo profilo nel database; Pass1! non compare nei log.}{}
+
+\tcase{TC-ACC-01-07}{Registrazione con password senza lettera maiuscola}{TF-ACC-01-07}{\accreq}{\accpre}
+{\accref{} Variazione: password sicura2026!.}{\accflow}
+{Come TC-ACC-01-06, con riferimento alla password sicura2026!.}{}
+
+\tcase{TC-ACC-01-08}{Registrazione con password senza carattere numerico}{TF-ACC-01-08}{\accreq}{\accpre}
+{\accref{} Variazione: password SicuraPass!.}{\accflow}
+{Come TC-ACC-01-06, con riferimento alla password SicuraPass!.}{}
+
+\tcase{TC-ACC-01-09}{Registrazione con password senza simbolo speciale}{TF-ACC-01-09}{\accreq}{\accpre}
+{\accref{} Variazione: password Sicura2026.}{\accflow}
+{Come TC-ACC-01-06, con riferimento alla password Sicura2026.}{}
+
+% =====================================================================
+%  3. UC-ACC-02
+% =====================================================================
+\section{UC-ACC-02: Login utente per accesso}
+Il caso d'uso UC-ACC-02 consente a un utente Guest in possesso di un account registrato di
+autenticarsi nella piattaforma Human 4 Human mediante indirizzo e-mail e password, avviando
+una sessione standard oppure persistente, oppure di avviare il flusso alternativo di recupero
+credenziali.
+
+\subsection{Test Items}
+\paragraph{Test items}
+In conformità alla suddivisione architetturale in \textbf{package} definita nel diagramma dei
+package di progetto, il test verifica i seguenti package e la loro collaborazione:
+\begin{itemize}
+  \item \textbf{Package \code{Accesso}}: espone la
+    schermata di accesso con i campi di input per e-mail e password (offuscata di default), la
+    casella opzionale «Mantieni accesso», il collegamento «Password dimenticata», il pulsante
+    «Accedi» e i messaggi contestuali di errore.
+  \item \textbf{Package \code{Account}}: esegue la validazione
+    sintattica dei campi obbligatori, verifica la corrispondenza delle credenziali rispetto ai
+    dati persistiti, controlla lo stato di blocco dell'account (\code{bannato}) e coordina
+    l'avvio della sessione (standard o persistente) o il reindirizzamento al recupero password.
+  \item \textbf{Package \code{Storage}}: gestisce il recupero
+    delle credenziali e dello stato dell'account in memoria tramite \emph{stub} durante la fase
+    di test.
+\end{itemize}
+
+\paragraph{Intercase dependencies}
+\begin{itemize}
+  \item \textbf{Indipendenza da \code{UC-ACC-01} e \code{REQ-F-ADM-03} tramite stub:} sul piano
+    funzionale l'autenticazione presuppone profili registrati e l'eventuale stato di ban
+    (\code{bannato = true}); in fase di test tali stati sono forniti direttamente dallo
+    \emph{stub} del package \code{Storage}, rendendo \code{UC-ACC-02} eseguibile in modo
+    autonomo nella \textbf{Fase~2} del Test Plan.
+  \item \textbf{Collegamento con \code{REQ-F-ACC-06}} (Ripristino password): il flusso
+    alternativo attivato dalla selezione di «Password dimenticata» avvia la procedura di reset
+    credenziali prevista da \code{REQ-F-ACC-06}.
+\end{itemize}
+
+\paragraph{Environmental needs}
+\begin{itemize}
+  \item \textbf{Ambiente client e rete:} browser web aggiornato (Chrome/Firefox/Edge) con
+    supporto ai cookie/storage di sessione, DevTools attivi e comunicazione su protocollo
+    cifrato HTTPS (\code{REQ-NF-SEC-02}), oltre all'accesso ai log applicativi per verificare
+    l'assenza di password in chiaro (\code{REQ-NF-SEC-04}).
+  \item \textbf{Canale cifrato:} le verifiche sul trasporto HTTPS (\code{REQ-NF-SEC-02},
+    priorità Media) si eseguono in un ambiente di staging con certificato configurato;
+    nell'ambiente locale di sviluppo, che utilizza HTTP, non sono applicabili.
+  \item \textbf{Stub (simulazione della persistenza):} \emph{stub} in memoria del package
+    \code{Storage}, inizializzato prima dell'esecuzione con esattamente due fixture di test:
+    \begin{enumerate}
+      \item account attivo: \code{marta.rossi@example.com} / \code{Marta!2026} (\code{bannato = false});
+      \item account bannato: \code{achille.bianchi@example.com} / \code{Achille!2026} (\code{bannato = true}).
+    \end{enumerate}
+  \item \textbf{Driver (guida ed esecuzione dei test):} \emph{test driver} (harness di test o
+    script di interazione UI) che guida il package \code{Accesso} verso il package
+    \code{Account}, verificando gli oracoli sullo stato di sessione, sullo stub e sui log.
+\end{itemize}
+
+\paragraph{Special procedural requirements}
+\begin{itemize}
+  \item Ogni caso di test deve iniziare con l'utente in stato Guest (nessuna sessione attiva
+    nel package \code{Account} e cookie/storage del browser azzerati) e posizionato sulla
+    schermata di Login.
+  \item Per il test sulla persistenza della sessione (\code{TC-ACC-02-02}), è richiesta la
+    chiusura completa e la successiva riapertura del browser prima di verificare il mantenimento
+    dello stato autenticato.
+  \item Al termine dell'esecuzione dei test negativi e positivi, ispezionare i log applicativi
+    generati durante la sessione di test per accertare l'assenza di password in chiaro
+    (\code{REQ-NF-SEC-04}).
+\end{itemize}
+
+\subsection{Category Partition Analysis}
+Dall'analisi delle specifiche di UC-ACC-02 (flusso principale, flusso alternativo e flussi di
+errore del RAD, Sezione 5.3.2) sono stati individuati i parametri di input dell'interfaccia e
+le condizioni ambientali rilevanti, suddivisi nelle seguenti scelte.
+
+\begingroup\tabsetup
+\begin{longtable}{@{}p{3.3cm}p{1.2cm}p{\lastw{11.2cm}{8}}p{1.1cm}p{5.6cm}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Parametro / Oggetto} & \hd{Categoria} & \hd{Scelta} & \hd{Codice} & \hd{Vincolo} \\ \midrule
+  \endhead
+  \cprow{Parametro 1: indirizzo e-mail (input in \code{Accesso})}{--}{Campo vuoto («»)}{E1}{\vinc{error}}
+  \cprow{}{--}{Formato sintatticamente non valido (es.\ «martarossi.it»)}{E2}{\vinc{error}}
+  \cprow{}{--}{Formato valido, ma e-mail non registrata nel sistema}{E3}{\vinc{property EmailInesistente}}
+  \cprow{}{--}{Formato valido ed e-mail associata a un profilo registrato}{E4}{\vinc{property EmailValida}}
+  \midrule
+  \cprow{Parametro 2: password (input in \code{Accesso})}{--}{Campo vuoto («»)}{P1}{\vinc{error}}
+  \cprow{}{--}{Password non corrispondente a quella registrata per l'e-mail}{P2}{\vinc{if EmailValida} \vinc{error}}
+  \cprow{}{--}{Password corretta corrispondente all'account registrato}{P3}{\vinc{property PasswordCorretta}}
+  \midrule
+  \cprow{Parametro 3: opzione «Mantieni accesso»}{--}{Non selezionata (sessione standard)}{M1}{\vinc{if EmailValida and PasswordCorretta}}
+  \cprow{}{--}{Selezionata (sessione persistente)}{M2}{\vinc{if EmailValida and PasswordCorretta}}
+  \midrule
+  \cprow{Parametro 4: azione utente alternativa}{--}{Selezione del collegamento «Password dimenticata»}{A1}{\vinc{single}}
+  \midrule
+  \cprow{Oggetto dell'ambiente 1: stato dell'account nel database}{--}{Account attivo (\code{bannato = false})}{S1}{\vinc{if EmailValida and PasswordCorretta}}
+  \cprow{}{--}{Account bannato da un amministratore (\code{bannato = true})}{S2}{\vinc{if EmailValida and PasswordCorretta} \vinc{error}}
+  \midrule
+  \cprow{Oggetto dell'ambiente 2: sicurezza UI, trasporto e logging}{--}{Mascheramento campo password di default, invio su canale HTTPS e assenza password in chiaro nei log}{SEC1}{\vinc{single}}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+\textbf{Nota sui vincoli di riduzione.} Le scelte marcate \vinc{error} e \vinc{single}
+generano direttamente un singolo test frame dedicato senza moltiplicarsi con le altre
+variabili (evitando combinazioni ridondanti quali e-mail vuota con account bannato o e-mail
+inesistente con password errata).
+
+\subsection{Test Frames and Oracle}
+Applicando i vincoli della Category Partition Analysis si ottengono 8 test frame univoci,
+ciascuno associato al rispettivo oracolo atteso.
+
+\begingroup\tabsetup
+\begin{longtable}{@{}p{2.7cm}p{2.7cm}p{4.0cm}p{\lastw{9.4cm}{6}}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Test frame} & \hd{Test case} & \hd{Combinazione di scelte} & \hd{Oracolo} \\ \midrule
+  \endhead
+  \tfrow{TF-ACC-02-01}{TC-ACC-02-01}{E4 (e-mail valida) + P3 (password corretta) + M1 («Mantieni accesso» OFF) + S1 (account attivo)}{L'utente viene autenticato; il package \code{Account} crea una sessione standard non persistente; reindirizzamento automatico alla schermata Home.}
+  \tfrow{TF-ACC-02-02}{TC-ACC-02-02}{E4 (e-mail valida) + P3 (password corretta) + M2 («Mantieni accesso» ON) + S1 (account attivo)}{L'utente viene autenticato e reindirizzato alla Home; il package \code{Account} configura una sessione persistente che sopravvive alla chiusura e riapertura del browser.}
+  \tfrow{TF-ACC-02-03}{TC-ACC-02-03}{E1 (e-mail vuota) oppure P1 (password vuota)}{Il sistema blocca l'invio/accesso senza interrogare il database, mostra il messaggio «Campi credenziali incompleti e/o vuoti» e mantiene l'utente sulla schermata di Login.}
+  \tfrow{TF-ACC-02-04}{TC-ACC-02-04}{E2 (e-mail con formato sintatticamente non valido) + P3}{Il controllo sintattico nel package \code{Account} fallisce, segnala l'errore di formato sul campo e-mail e impedisce l'avvio della sessione.}
+  \tfrow{TF-ACC-02-05}{TC-ACC-02-05}{E3 (e-mail valida ma inesistente nel database) + P3}{Il sistema rileva l'assenza dell'account, blocca la creazione della sessione, mostra un messaggio di incongruenza delle credenziali e resta sulla pagina di Login.}
+  \tfrow{TF-ACC-02-06}{TC-ACC-02-06}{E4 (e-mail valida) + P2 (password errata)}{Il confronto delle credenziali fallisce; il sistema blocca l'accesso, mostra l'avviso di incongruenza delle credenziali e lascia l'utente nella pagina di Login.}
+  \tfrow{TF-ACC-02-07}{TC-ACC-02-07}{E4 (e-mail valida) + P3 (password corretta) + S2 (account bannato)}{Dopo la verifica delle credenziali, il sistema rileva \code{bannato = true}, impedisce l'avvio della sessione, mostra un messaggio che informa del ban e blocca l'utente sulla schermata di Login.}
+  \tfrow{TF-ACC-02-08}{TC-ACC-02-08}{A1 (click su «Password dimenticata») + SEC1 (controlli UI/HTTPS/log)}{Il click reindirizza alla pagina di recupero password (\code{REQ-F-ACC-06}); nella schermata di Login la password è offuscata di default, trasmessa solo via HTTPS e mai scritta in chiaro nei log.}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Test Cases}
+Di seguito sono riportate le specifiche esecutive di ciascun caso di test derivato dai test
+frame della sezione precedente.
+
+\tcase{TC-ACC-02-01}{Login con esito positivo e sessione standard}{TF-ACC-02-01}{REQ-F-ACC-02, REQ-NF-SEC-02, REQ-NF-SEC-04}
+{L'utente si trova in stato Guest nella schermata di accesso (\code{Accesso}). Nel database esiste l'account attivo marta.rossi@example.com con password Marta!2026 (\code{bannato = false}).}
+{}
+{\begin{enumerate}
+  \item Inserire marta.rossi@example.com nel campo E-mail.
+  \item Inserire Marta!2026 nel campo Password.
+  \item Lasciare deselezionata la casella «Mantieni accesso».
+  \item Premere il pulsante «Accedi».
+\end{enumerate}}
+{Il package \code{Account} valida sintatticamente i campi, verifica le credenziali nel database, inizializza la sessione standard e reindirizza automaticamente l'utente alla pagina Home autenticandolo come Utente autenticato.}{}
+
+\tcase{TC-ACC-02-02}{Login positivo con opzione «Mantieni accesso»}{TF-ACC-02-02}{REQ-F-ACC-02, REQ-F-ACC-05}
+{L'utente si trova in stato Guest nella schermata di accesso (\code{Accesso}). Nel database esiste l'account attivo marta.rossi@example.com / Marta!2026.}
+{}
+{\begin{enumerate}
+  \item Inserire marta.rossi@example.com nel campo E-mail e Marta!2026 nel campo Password.
+  \item Selezionare l'opzione «Mantieni accesso».
+  \item Premere il pulsante «Accedi» e verificare l'ingresso nella Home.
+  \item Chiudere completamente la finestra del browser e riaprirla navigando verso l'URL della piattaforma H4H.
+\end{enumerate}}
+{Al passo 3 viene avviata una sessione persistente. Al passo 4, alla riapertura del browser, l'utente risulta ancora autenticato (accesso diretto all'area riservata/Home senza dover reinserire le credenziali).}{}
+
+\tcase{TC-ACC-02-03}{Login con campi vuoti o incompleti}{TF-ACC-02-03}{REQ-F-ACC-02 (scenario di errore I -- campi vuoti/incompleti)}
+{L'utente si trova in stato Guest nella schermata di accesso (\code{Accesso}).}
+{}
+{\begin{enumerate}
+  \item Lasciare vuoti sia il campo E-mail sia il campo Password e premere «Accedi».
+  \item Ripetere l'operazione inserendo solo marta.rossi@example.com e lasciando vuoto il campo Password, quindi premere «Accedi».
+\end{enumerate}}
+{In entrambi i tentativi il sistema impedisce l'accesso, non avvia alcuna sessione nel package \code{Account}, mostra a schermo l'avviso «Campi credenziali incompleti e/o vuoti» (con indicazione dei formati attesi) e mantiene l'utente sulla schermata di Login.}{}
+
+\tcase{TC-ACC-02-04}{Login con formato e-mail sintatticamente non valido}{TF-ACC-02-04}{REQ-F-ACC-02}
+{L'utente si trova in stato Guest nella schermata di accesso (\code{Accesso}).}
+{}
+{\begin{enumerate}
+  \item Inserire nel campo E-mail una stringa priva di sintassi e-mail valida (es.\ martarossi.example.com).
+  \item Inserire Marta!2026 nel campo Password.
+  \item Premere il pulsante «Accedi».
+\end{enumerate}}
+{Il package \code{Account} intercetta l'errore di formato sintattico prima della verifica nel database, evidenzia il campo e-mail con un messaggio di formato non valido e blocca la creazione della sessione.}{}
+
+\tcase{TC-ACC-02-05}{Login con indirizzo e-mail non registrato}{TF-ACC-02-05}{REQ-F-ACC-02 (scenario di errore II -- credenziali errate)}
+{L'utente si trova in stato Guest nella schermata di accesso (\code{Accesso}). L'indirizzo utente.inesistente@example.com non è presente nel database.}
+{}
+{\begin{enumerate}
+  \item Inserire utente.inesistente@example.com nel campo E-mail.
+  \item Inserire Password!2026 nel campo Password.
+  \item Premere il pulsante «Accedi».
+\end{enumerate}}
+{Il sistema rileva che le credenziali non corrispondono ad alcun account registrato, blocca l'accesso senza avviare sessioni, mostra un messaggio di errore relativo all'incongruenza delle credenziali e rimane sulla pagina di Login.}{}
+
+\tcase{TC-ACC-02-06}{Login con password errata}{TF-ACC-02-06}{REQ-F-ACC-02 (scenario di errore II -- credenziali errate)}
+{L'utente si trova in stato Guest nella schermata di accesso (\code{Accesso}). L'account marta.rossi@example.com è registrato nel database con password Marta!2026.}
+{}
+{\begin{enumerate}
+  \item Inserire marta.rossi@example.com nel campo E-mail.
+  \item Inserire una password errata (es.\ MartaSbagliata!99) nel campo Password.
+  \item Premere il pulsante «Accedi».
+\end{enumerate}}
+{Il sistema rileva la mancata corrispondenza della password, impedisce la creazione della sessione, mostra a schermo il messaggio di incongruenza delle credenziali e lascia l'utente nella pagina di Login in attesa di un nuovo tentativo o del recupero password.}{}
+
+\tcase{TC-ACC-02-07}{Login con account bannato da un Admin}{TF-ACC-02-07}{REQ-F-ACC-02 (scenario di errore III -- account bannato), REQ-F-ADM-03}
+{L'utente si trova in stato Guest nella schermata di accesso (\code{Accesso}). Nel database esiste l'account achille.bianchi@example.com con password Achille!2026 e stato \code{bannato = true}.}
+{}
+{\begin{enumerate}
+  \item Inserire achille.bianchi@example.com nel campo E-mail.
+  \item Inserire Achille!2026 nel campo Password.
+  \item Premere il pulsante «Accedi».
+\end{enumerate}}
+{Il sistema verifica la correttezza delle credenziali, rileva che l'account risulta bannato, blocca l'accesso senza avviare alcuna sessione nel package \code{Account}, mostra un messaggio esplicito che informa l'utente che il suo account è stato bannato e lo mantiene nella schermata di accesso.}{}
+
+\tcase{TC-ACC-02-08}{Flusso alternativo «Password dimenticata» e verifica requisiti di sicurezza}{TF-ACC-02-08}{REQ-F-ACC-06, REQ-NF-SEC-01, REQ-NF-SEC-02, REQ-NF-SEC-04}
+{L'utente si trova in stato Guest nella schermata di accesso (\code{Accesso}); DevTools del browser e log applicativi accessibili per ispezione.}
+{}
+{\begin{enumerate}
+  \item Digitare Marta!2026 nel campo Password senza attivare l'icona di visualizzazione, quindi cliccare sull'icona a forma di occhio per verificarne il comportamento.
+  \item Inviare la richiesta di login osservando il traffico nella scheda Network e ispezionare i file di log.
+  \item Tornare nella schermata di accesso e selezionare la voce «Password dimenticata».
+\end{enumerate}}
+{Al passo 1 la password risulta offuscata di default (pallini/asterischi) e diventa leggibile solo alla pressione dell'icona occhio (REQ-NF-SEC-01). Al passo 2 la trasmissione avviene su protocollo HTTPS (REQ-NF-SEC-02) e nei log non compare mai la stringa Marta!2026 in chiaro (REQ-NF-SEC-04). Al passo 3 il sistema reindirizza correttamente alla pagina di recupero password (REQ-F-ACC-06).}{}
+
+% =====================================================================
+%  4. UC-CON-01
+% =====================================================================
+\section{UC-CON-01: Pubblicazione post}
+
+\subsection{Test Items}
+La presente sezione descrive gli elementi sottoposti a test, le dipendenze, i requisiti
+ambientali (inclusi \emph{stub} e \emph{driver}) e le procedure speciali per il caso d'uso
+\textbf{UC-CON-01: Pubblicazione post} (comprensivo del flusso di errore 3b definito nel RAD),
+in coerenza con il requisito \code{REQ-F-CON-01} (priorità Alta) e con i requisiti non
+funzionali \code{REQ-NF-USA-02} (priorità Alta, WCAG~2.2 AA) e \code{REQ-NF-USA-07}.
+
+\paragraph{Test items}
+In conformità alla suddivisione architetturale in \textbf{package} definita nel diagramma dei
+package di progetto, il test verifica i seguenti package e la loro collaborazione:
+\begin{itemize}
+  \item \textbf{Package \code{Accesso}}: espone la pagina principale (Home) con il pulsante
+    «Pubblica» di accesso alla pubblicazione.
+  \item \textbf{Package \code{Contenuti}}: espone il form di pubblicazione con il pulsante
+    «Invio» e gli avvisi di conferma o errore; gestisce la validazione del contenuto (assenza
+    di contenuto vuoto e blocco dei formati non supportati secondo \code{REQ-NF-USA-07}) e la
+    creazione e pubblicazione dell'entità \code{Post} (con eventuale \code{Immagine} allegata).
+  \item \textbf{Package \code{Account}}: fornisce lo stato dell'utente autenticato,
+    verificando che la sessione appartenga a un account attivo e non bannato.
+  \item \textbf{Package \code{Storage}}: gestisce la memorizzazione dei post in memoria tramite
+    \emph{stub} durante la fase di test.
+\end{itemize}
+
+\paragraph{Intercase dependencies}
+In coerenza con la pianificazione in fasi del Test Plan (\textbf{Fase~2} e \textbf{Fase~3}):
+\begin{itemize}
+  \item \textbf{Indipendenza dalla Fase~2 (\code{TC-ACC-01} e \code{TC-ACC-02}) tramite stub/mock:}
+    sul piano funzionale la pubblicazione presuppone un utente autenticato nel package
+    \code{Account} (verificato in Fase~2); tuttavia, in fase di test, tale dipendenza non è
+    bloccante: utilizzando uno \emph{stub/mock} del package \code{Account} con sessione attiva
+    pre-inizializzata, i casi di test di \code{UC-CON-01} risultano eseguibili in modo
+    autonomo senza attendere il completamento di \code{TC-ACC-01} e \code{TC-ACC-02}.
+  \item \textbf{Esecuzione parallela in Fase~3:} come stabilito dal Test Plan, \code{TC-CON-01}
+    viene eseguito nella Fase~3 in parallelo ai casi di test dei package \code{Relazioni}
+    (\code{TC-REL-01/02}) e \code{Benessere digitale} (\code{TC-BEN-01}).
+  \item \textbf{Propedeuticità verso altri casi d'uso:} i post pubblicati tramite
+    \code{Contenuti} costituiscono i dati di ingresso per la verifica della visualizzazione nel
+    feed dei follower (\code{REQ-F-REL-03}).
+\end{itemize}
+
+\paragraph{Environmental needs}
+\begin{itemize}
+  \item \textbf{Ambiente di esecuzione:} postazione desktop o laptop con browser aggiornato
+    (Chrome o Firefox) dotato di DevTools per il monitoraggio di rete/tempi e la verifica di
+    accessibilità.
+  \item \textbf{Stub (simulazione dei package di supporto e persistenza):}
+    \begin{itemize}
+      \item \emph{stub} in memoria del package \code{Storage} per la persistenza dei post,
+        vuoto prima di ogni caso di test;
+      \item \emph{stub} / stato sessione pre-inizializzato del package \code{Account} con
+        almeno un utente autenticato attivo (\code{bannato = false}).
+    \end{itemize}
+  \item \textbf{Driver (guida ed esecuzione dei test):} \emph{test driver} (harness di test o
+    script di interazione UI) che guida le pagine dei package \code{Accesso} e
+    \code{Contenuti} verso la logica del package \code{Contenuti}, simulando le azioni
+    dell'utente e verificando gli oracoli sullo stato degli stub.
+  \item \textbf{File campione sul dispositivo di test:} un'immagine in formato supportato
+    (\code{paesaggio.jpg}), un file in formato non supportato (\code{documento.pdf}) e un file
+    con estensione e tipo dichiarato JPG ma contenuto PDF (\code{foto.jpg}).
+\end{itemize}
+
+\paragraph{Special procedural requirements}
+\begin{itemize}
+  \item \textbf{Isolamento e ripristino dello stato dello stub:} al termine di ciascun caso di
+    test, il driver ripristina lo stato iniziale in memoria dello stub del package
+    \code{Storage}, evitando interferenze tra prove successive.
+  \item \textbf{Verifica trasversale dei requisiti non funzionali (RAD):} durante la sessione
+    di test si verifica trasversalmente che (i) i file non supportati siano bloccati
+    (\code{REQ-NF-USA-07}) e (ii) interfaccia e messaggi siano accessibili secondo WCAG~2.2 AA
+    (\code{REQ-NF-USA-02}).
+\end{itemize}
+
+\subsection{Category Partition Analysis}
+Le tabelle seguenti riportano i parametri di input, gli oggetti dell'ambiente, le categorie e
+le relative scelte individuate mediante il metodo Category Partition a partire dalle
+specifiche di \code{UC-CON-01}, dal requisito \code{REQ-F-CON-01}, da \code{REQ-NF-USA-07} e
+dallo scenario \code{SC-CON-01.1} del RAD.
+
+\textbf{Parametri:} testo del post, immagine (presenza e formato).\\
+\textbf{Oggetti dell'ambiente:} database, \code{Account} (sessione autenticata), \code{Post}.
+
+\begingroup\tabsetup
+\begin{longtable}{@{}p{2.8cm}p{2.8cm}p{\lastw{10.9cm}{8}}p{1.1cm}p{4.2cm}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Parametro} & \hd{Categoria} & \hd{Scelta} & \hd{Codice} & \hd{Vincolo} \\ \midrule
+  \endhead
+  \cprow{Testo del post}{Contenuto testuale}{Testo assente (vuoto)}{TE1}{\vinc{property testo\_vuoto}}
+  \cprow{}{}{Testo valido non vuoto}{TE2}{}
+  \midrule
+  \cprow{Immagine}{Presenza immagine}{Nessuna immagine caricata}{IM1}{\vinc{property no\_img}}
+  \cprow{}{}{Immagine caricata (singola immagine)}{IM2}{\vinc{property has\_img}}
+  \cprow{}{Formato immagine}{Formato supportato (JPG/PNG)}{FI1}{\vinc{if has\_img}}
+  \cprow{}{}{Formato non supportato (diverso da JPG/PNG)}{FI2}{\vinc{if has\_img} \vinc{error}}
+  \cprow{}{}{Tipo dichiarato JPG/PNG ma contenuto del file non corrispondente}{FI3}{\vinc{if has\_img} \vinc{error}}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+\textbf{Nota.} La condizione di utente autenticato è garantita come pre-condizione dalla
+dipendenza con la Fase~2 (package \code{Account}). È stata esclusa la distinzione ridondante
+tra JPG e PNG (accorpata in \code{FI1}), ottenendo 6 test frame essenziali.
+
+\subsection{Test Frames and Oracle}
+Dalla combinazione delle scelte della Category Partition, nel rispetto dei vincoli
+\vinc{property}, \vinc{if} ed \vinc{error}, derivano i seguenti 6 test frame univoci con il
+rispettivo oracolo atteso.
+
+\begingroup\tabsetup
+\begin{longtable}{@{}p{2.7cm}p{2.7cm}p{3.0cm}p{\lastw{8.4cm}{6}}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Test frame} & \hd{Test case} & \hd{Combinazione di scelte} & \hd{Oracolo} \\ \midrule
+  \endhead
+  \tfrow{TF-CON-01-01}{TC-CON-01-01}{TE1, IM1}{Il sistema rileva che il contenuto è vuoto, mostra un messaggio di errore e mantiene l'utente sul form di pubblicazione; nessun post viene salvato nel database.}
+  \tfrow{TF-CON-01-02}{TC-CON-01-02}{TE2, IM1}{Il sistema pubblica il post testuale nel database, mostra un messaggio di conferma e reindirizza l'utente alla pagina principale; il post è visibile nel feed dei follower.}
+  \tfrow{TF-CON-01-03}{TC-CON-01-03}{TE1, IM2, FI1}{Il sistema pubblica il post con la sola immagine in formato supportato nel database, mostra un messaggio di conferma e reindirizza alla pagina principale; il post è visibile sul profilo.}
+  \tfrow{TF-CON-01-04}{TC-CON-01-04}{TE2, IM2, FI1}{Il sistema pubblica il post con immagine in formato supportato e didascalia nel database, mostra un messaggio di conferma e reindirizza alla pagina principale; il post è visibile sul profilo.}
+  \tfrow{TF-CON-01-05}{TC-CON-01-05}{TE2, IM2, FI2}{Il sistema blocca la pubblicazione del file non supportato, mostra un avviso di errore sul formato, rimuove il file allegato e mantiene l'utente sul form; nessun post viene memorizzato nel database.}
+  \tfrow{TF-CON-01-06}{TC-CON-01-06}{TE2, IM2, FI3}{Il sistema rileva che il contenuto del file non corrisponde al tipo dichiarato, mostra un avviso di errore sul formato, rimuove il file allegato e mantiene l'utente sul form; nessun post viene memorizzato nel database.}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Test Cases}
+Di seguito sono specificati in dettaglio tutti i casi di test derivati dai 6 test frame della
+sezione precedente.
+
+\newcommand{\conopen}[1]{\item #1, utente autenticato (sessione attiva in \code{Account}), dalla pagina principale clicca sul pulsante «Pubblica».
+  \item Il sistema reindirizza #1 al form di pubblicazione (package \code{Contenuti}).}
+\newcommand{\conpre}{L'utente autenticato dispone di una sessione valida nel package \code{Account} e si trova sulla pagina principale; lo stub di \code{Storage} non contiene post.}
+
+\tcase{TC-CON-01-01}{Pubblicazione di un contenuto vuoto}{TF-CON-01-01}{REQ-F-CON-01}
+{\conpre}
+{Testo: (vuoto). Immagine (file): (nessun file caricato).}
+{\begin{enumerate}
+  \conopen{Alberto}
+  \item Alberto lascia vuoti i campi del form.
+  \item Alberto clicca sul pulsante «Invio».
+  \item Il package \code{Contenuti} verifica la validità del contenuto e rileva che il post è privo sia di testo sia di immagine.
+\end{enumerate}}
+{Il sistema mostra il messaggio «Inserire un testo oppure caricare un'immagine» e mantiene Alberto sul form di pubblicazione; nessun post viene memorizzato nel database.}{}
+
+\tcase{TC-CON-01-02}{Pubblicazione di un post testuale}{TF-CON-01-02}{REQ-F-CON-01}
+{\conpre}
+{Testo: «Tantissimi auguri a mio zio che oggi compie 67 anni!!». Immagine (file): (nessun file caricato).}
+{\begin{enumerate}
+  \conopen{Giulia}
+  \item Giulia compila il form inserendo il testo indicato.
+  \item Giulia clicca sul pulsante «Invio».
+  \item Il package \code{Contenuti} valida il contenuto e delega al database il salvataggio del nuovo \code{Post}.
+\end{enumerate}}
+{Il sistema pubblica il post testuale nel database, mostra un messaggio di conferma e reindirizza Giulia alla pagina principale; il post risulta visibile sul profilo.}{}
+
+\tcase{TC-CON-01-03}{Pubblicazione di un post con sola immagine supportata}{TF-CON-01-03}{REQ-F-CON-01, REQ-NF-USA-07}
+{\conpre}
+{Testo: (vuoto). Immagine (file): \code{paesaggio.jpg} (formato supportato JPG/PNG).}
+{\begin{enumerate}
+  \conopen{Alberto}
+  \item Alberto carica l'immagine in formato supportato lasciando vuoto il campo testo.
+  \item Alberto clicca sul pulsante «Invio».
+  \item Il package \code{Contenuti} verifica che il formato dell'immagine sia supportato e salva il nuovo \code{Post} con l'\code{Immagine} nel database.
+\end{enumerate}}
+{Il sistema pubblica il post con la sola immagine nel database, mostra un messaggio di conferma e reindirizza Alberto alla pagina principale; il post risulta visibile sul profilo.}{}
+
+\tcase{TC-CON-01-04}{Pubblicazione di un post con immagine supportata e didascalia}{TF-CON-01-04}{REQ-F-CON-01, REQ-NF-USA-07}
+{\conpre{} Rif.\ SC-CON-01.1.}
+{Testo: «My View». Immagine (file): \code{paesaggio.jpg} (formato supportato JPG/PNG).}
+{\begin{enumerate}
+  \conopen{Alberto}
+  \item Alberto carica l'immagine in formato supportato e inserisce la didascalia.
+  \item Alberto clicca sul pulsante «Invio».
+  \item Il package \code{Contenuti} verifica che testo e formato dell'immagine siano validi e salva il nuovo \code{Post} con l'\code{Immagine} nel database.
+\end{enumerate}}
+{Il sistema pubblica il post con immagine e didascalia nel database, mostra un messaggio di conferma e reindirizza Alberto alla pagina principale; il post risulta visibile sul profilo.}{}
+
+\tcase{TC-CON-01-05}{Pubblicazione con file in formato non supportato}{TF-CON-01-05}{REQ-NF-USA-07; flusso di errore 3b di UC-CON-01}
+{\conpre{} Rif.\ SC-CON-01.2.}
+{Testo: «Appunti della riunione di oggi.». Immagine (file): \code{documento.pdf} (formato PDF, non supportato).}
+{\begin{enumerate}
+  \conopen{Giuseppe}
+  \item Giuseppe inserisce una didascalia valida e carica un file in un formato non supportato (PDF).
+  \item Giuseppe clicca sul pulsante «Invio».
+  \item Il package \code{Contenuti} verifica il formato del file caricato e rileva che non corrisponde ai tipi supportati (JPG/PNG).
+\end{enumerate}}
+{Il sistema blocca la pubblicazione del file non supportato (\code{REQ-NF-USA-07}), mostra il messaggio «Formato Errato», rimuove il file allegato e mantiene Giuseppe sul form di pubblicazione; nessun post viene memorizzato nel database.}{}
+
+\tcase{TC-CON-01-06}{Pubblicazione con file mascherato da immagine}{TF-CON-01-06}{REQ-NF-USA-07; flusso di errore 3b di UC-CON-01}
+{\conpre}
+{Testo: «Foto della gita». File: \code{foto.jpg}, dichiarato come immagine JPG ma con contenuto PDF.}
+{\begin{enumerate}
+  \conopen{Giuseppe}
+  \item Giuseppe inserisce il testo e carica il file.
+  \item Giuseppe clicca sul pulsante «Invio».
+  \item Il package \code{Contenuti} rileva che il contenuto del file non corrisponde al tipo dichiarato.
+\end{enumerate}}
+{Il sistema blocca la pubblicazione (\code{REQ-NF-USA-07}), mostra il messaggio «Formato Errato», rimuove il file allegato e mantiene Giuseppe sul form di pubblicazione; nessun post viene memorizzato nel database.}{}
+
+% =====================================================================
+%  5. UC-REL-01
+% =====================================================================
+\section{UC-REL-01: Seguire un utente}
+Il presente capitolo descrive i test case associati a UC-REL-01 «Seguire un utente»
+(REQ-F-REL-01). Il test è di tipo black-box, a livello di sistema: l'oracolo si basa
+esclusivamente sull'output dell'interfaccia e sullo stato persistente. Il test coinvolge il
+requisito REQ-NF-FUN-01: il feed della pagina principale mostra solo i post degli utenti
+seguiti, per cui il profilo di un utente non seguito si raggiunge tramite la ricerca oppure dal
+nome dell'autore di un commento.
+
+\subsection{Test Items}
+\paragraph{Test items}
+In conformità alla suddivisione architetturale in \textbf{package} definita nel diagramma dei
+package di progetto, il test verifica i seguenti package e la loro collaborazione:
+\begin{itemize}
+  \item \textbf{Package \code{Accesso}}: espone la pagina principale (Home) con la barra di
+    ricerca utenti e il feed principale (che mostra solo post di utenti già seguiti secondo
+    \code{REQ-NF-FUN-01}).
+  \item \textbf{Package \code{Relazioni}}: espone l'elenco dei risultati della ricerca e la
+    scheda profilo con il pulsante «Segui» / «Segui già»; gestisce la ricerca
+    dei profili (escludendo gli account bloccanti) e l'operazione di follow, verificando che il
+    target esista e non abbia bloccato l'utente prima di registrare il legame.
+  \item \textbf{Package \code{Account}}: fornisce lo stato
+    dell'utente autenticato abilitato a seguire altri utenti.
+  \item \textbf{Package \code{Storage}}: gestisce la
+    memorizzazione e il recupero in memoria di profili, relazioni di seguito e blocchi tramite
+    \emph{stub} durante la fase di test.
+\end{itemize}
+
+\paragraph{Intercase dependencies}
+\begin{itemize}
+  \item \textbf{Indipendenza dalla Fase~2 (\code{TC-ACC-01} e \code{TC-ACC-02}) tramite
+    stub/mock:} sul piano funzionale il follow presuppone un utente autenticato; in fase di
+    test tale dipendenza non è bloccante grazie allo \emph{stub/mock} del package
+    \code{Account} con sessione pre-inizializzata.
+  \item \textbf{Esecuzione parallela in Fase~3:} come stabilito dal Test Plan, \code{TC-REL-01}
+    viene eseguito nella Fase~3 in parallelo a \code{TC-CON-01}, \code{TC-REL-02} e
+    \code{TC-BEN-01}.
+\end{itemize}
+
+\paragraph{Environmental needs}
+\begin{itemize}
+  \item \textbf{Ambiente di esecuzione:} postazione desktop o laptop con browser aggiornato
+    (Chrome o Firefox).
+  \item \textbf{Stub (simulazione dei package di supporto e persistenza):}
+    \begin{itemize}
+      \item \emph{stub} in memoria del package \code{Storage} contenente tre utenti: A
+        (\code{marcorus4}, richiedente), B (\code{cbianchi12}, target esistente) e C
+        (\code{lverdi99}, target esistente che ha bloccato A), con nessuna relazione di follow
+        attiva prima di ogni test, tranne in \code{TC-REL-01-02} dove è pre-popolata la
+        relazione \code{marcorus4}\RA \code{cbianchi12}; per \code{TC-REL-01-08} lo stub
+        contiene inoltre la relazione \code{marcorus4}\RA \code{cbianchi12} e almeno un post
+        pubblicato da \code{cbianchi12} e uno da \code{lverdi99};
+      \item \emph{stub/mock} del package \code{Account} con sessione autenticata attiva per
+        l'utente A (\code{marcorus4}).
+    \end{itemize}
+  \item \textbf{Driver (guida ed esecuzione dei test):} \emph{test driver} (harness di test o
+    script di interazione UI) che guida le pagine dei package \code{Accesso} e
+    \code{Relazioni} verso la logica del package \code{Relazioni}, verificando lo stato visivo e lo stato in memoria dello stub di
+    \code{Storage}. In \code{TC-REL-01-02} il driver invia la richiesta di follow direttamente
+    alla logica del package \code{Relazioni}: dall'interfaccia il caso non è riproducibile,
+    perché per un utente già seguito la scheda profilo mostra il pulsante «Segui già», che
+    avvia l'unfollow (\code{UC-REL-02}).
+\end{itemize}
+
+\paragraph{Special procedural requirements}
+\begin{itemize}
+  \item \textbf{Isolamento e ripristino dello stato dello stub:} al termine di ciascun caso di
+    test, il driver ripristina lo stato iniziale dello stub del package \code{Storage}.
+\end{itemize}
+
+\subsection{Category Partition Analysis}
+\textbf{Parametri:} Target, Relazione, nickname cercato.\\
+\textbf{Oggetti dell'ambiente:} database (utenti, relazioni e post).
+
+Target si riferisce all'utente che si intende seguire e sarà presente in due categorie:
+occorre verificare se tale target esista e se quest'ultimo non abbia bloccato chi lo vuole
+seguire.
+
+\begingroup\tabsetup
+\begin{longtable}{@{}p{2.3cm}p{2.9cm}p{\lastw{10.5cm}{8}}p{1.1cm}p{4.2cm}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Parametro} & \hd{Categoria} & \hd{Scelta} & \hd{Codice} & \hd{Vincolo} \\ \midrule
+  \endhead
+  \cprow{Target}{Esistenza}{Account non esistente}{ES1}{\vinc{error}}
+  \cprow{}{}{Account esistente}{ES2}{\vinc{property TARGET\_ESISTE}}
+  \cprow{}{Target bloccato}{Utente bloccato da Target}{BL1}{\vinc{if TARGET\_ESISTE} \vinc{error}}
+  \cprow{}{}{Utente non bloccato da Target}{BL2}{\vinc{if TARGET\_ESISTE} \vinc{property NON\_BLOCCATO}}
+  \midrule
+  \cprow{Relazione utenti}{Stato attuale}{Già seguito}{RE1}{\vinc{if NON\_BLOCCATO} \vinc{error}}
+  \cprow{}{}{Non seguito}{RE2}{\vinc{if NON\_BLOCCATO}}
+  \midrule
+  \cprow{Nickname cercato}{Esito della ricerca}{Nessun account corrispondente (flusso 1a)}{RI2}{\vinc{single}}
+  \cprow{}{}{Account corrispondente che ha bloccato il richiedente (flusso 1b)}{RI3}{\vinc{single}}
+  \midrule
+  \cprow{Target (ambiente)}{Accesso alla scheda profilo}{Target che ha bloccato il richiedente (flusso 3b)}{BP1}{\vinc{single}}
+  \midrule
+  \cprow{Feed (ambiente)}{Composizione del feed}{Post di utenti seguiti e non seguiti presenti nel database}{FD1}{\vinc{single}}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Test Frames and Oracle}
+L'applicazione dei vincoli produce 8 test frame: 1 con esito positivo, 3 di errore (uno per
+ciascuna scelta marcata \vinc{error}) e 4 dedicati alle scelte \vinc{single} relative alla
+ricerca, all'accesso alla scheda profilo e al feed.
+
+\begingroup\tabsetup
+\begin{longtable}{@{}p{2.7cm}p{2.7cm}p{3.8cm}p{\lastw{9.2cm}{6}}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Test frame} & \hd{Test case} & \hd{Combinazione di scelte} & \hd{Oracolo} \\ \midrule
+  \endhead
+  \tfrow{TF-REL-01-01}{TC-REL-01-01}{ES2, BL2, RE2. Account esistente, non seguito e da cui non si è bloccati.}{Relazione creata; il target risulta seguito; il bottone «Segui» diventa «Segui già»; nuova relazione presente nel database.}
+  \tfrow{TF-REL-01-02}{TC-REL-01-02}{ES2, BL2, RE1. Utente target già seguito.}{Operazione rifiutata dal package \code{Relazioni} perché l'utente è già seguito; nessuna relazione duplicata (verifica eseguita dal driver).}
+  \tfrow{TF-REL-01-03}{TC-REL-01-03}{ES1. L'utente target non esiste più.}{Operazione rifiutata; errore segnalato tramite messaggio; nessuna relazione creata.}
+  \tfrow{TF-REL-01-04}{TC-REL-01-04}{ES2, BL1. L'utente target ha bloccato l'utente che sta provando a seguirlo.}{Messaggio di errore motivato dal blocco; operazione rifiutata; nessuna nuova relazione (nel database esiste già la relazione «Bloccato» tra i due utenti).}
+  \tfrow{TF-REL-01-05}{TC-REL-01-05}{RI2. Il nickname cercato non corrisponde ad alcun account.}{Al posto della lista il sistema mostra l'avviso che non esiste alcun account con quel nome utente; nessuna scrittura nel database.}
+  \tfrow{TF-REL-01-06}{TC-REL-01-06}{RI3. L'account cercato ha bloccato l'utente che effettua la ricerca.}{L'account bloccante non compare tra i risultati; il sistema mostra l'avviso che non esiste alcun account con quel nome utente; nessuna scrittura nel database.}
+  \tfrow{TF-REL-01-07}{TC-REL-01-07}{BP1. L'utente apre la scheda profilo di un account che lo ha bloccato.}{Il profilo non viene mostrato; il sistema segnala che l'account non è disponibile; nessuna relazione creata o modificata.}
+  \tfrow{TF-REL-01-08}{TC-REL-01-08}{FD1. Feed con post di un utente seguito e di uno non seguito.}{Il feed della pagina principale mostra solo i post dell'utente seguito, in ordine cronologico dal più recente; nessun post dell'utente non seguito (\code{REQ-NF-FUN-01}).}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Test Cases}
+A ogni test frame corrisponde un test case. Requisiti, pre-condizioni, dati di riferimento e
+flusso di eventi sono comuni a tutti i test case; per ciascun test case sono indicate le
+specificità e l'oracolo.
+
+\newcommand{\relreq}{UC-REL-01; REQ-F-REL-01, REQ-NF-FUN-01}
+\newcommand{\relpre}{L'utente si trova nella pagina principale, dispone di una sessione autenticata nel package \code{Account} (stub) e conosce il nickname di chi intende seguire.}
+\newcommand{\relref}{Nickname utente A (utente che segue): marcorus4; nickname utente B (utente target): cbianchi12.}
+\newcommand{\relflow}{\begin{enumerate}
+  \item L'utente seleziona la ricerca utenti.
+  \item Il sistema presenta la barra di ricerca.
+  \item L'utente inserisce il nickname del target e clicca sull'account che viene proposto dal sistema.
+  \item Il sistema presenta la scheda profilo dell'utente target.
+  \item L'utente clicca sul bottone «Segui»/«Segui già».
+\end{enumerate}}
+
+\tcase{TC-REL-01-01}{Follow di un utente esistente non seguito}{TF-REL-01-01}{\relreq}{\relpre}
+{\relref}{\relflow}
+{Messaggio di successo; viene creata una relazione marcorus4\RA cbianchi12 nel database; l'utente rimane nella scheda profilo e il pulsante «Segui» adesso mostra «Segui già».}{}
+
+\tcase{TC-REL-01-02}{Follow di un utente già seguito}{TF-REL-01-02}{\relreq}{\relpre{} Nel database esiste già la relazione marcorus4\RA cbianchi12.}
+{\relref}
+{\begin{enumerate}
+  \item Tramite il driver di test, inviare al package \code{Relazioni} una richiesta di follow da marcorus4 verso cbianchi12.
+  \item Osservare l'esito restituito e verificare lo stato dello stub di \code{Storage}.
+\end{enumerate}}
+{Il package \code{Relazioni} rifiuta l'operazione segnalando che l'utente è già seguito; nel database resta una sola relazione marcorus4\RA cbianchi12.}{}
+
+\tcase{TC-REL-01-03}{Follow di un utente target non esistente}{TF-REL-01-03}{\relreq}{\relpre}
+{Nickname utente A (utente che segue): marcorus4; nickname target inesistente: utente\_inesistente.}
+{\relflow}
+{Messaggio di errore; il package \code{Relazioni} rifiuta l'operazione e non viene creata alcuna relazione nel database.}{}
+
+\tcase{TC-REL-01-04}{Follow di un utente che ha bloccato chi lo segue}{TF-REL-01-04}{\relreq}{\relpre{} Pre-requisito nel database: relazione di blocco lverdi99\RA marcorus4.}
+{Nickname utente A (utente che segue): marcorus4; nickname utente C (utente target che ha bloccato A): lverdi99.}
+{\relflow}
+{Operazione rifiutata; errore segnalato; nessuna relazione creata; relazione di blocco lverdi99\RA marcorus4 mantenuta nel database.}{}
+
+\tcase{TC-REL-01-05}{Ricerca di un nickname inesistente}{TF-REL-01-05}{UC-REL-01 (flusso 1a); REQ-F-REL-05}{\relpre}
+{Nickname utente A (utente che cerca): marcorus4; nickname cercato: utente\_inesistente.}
+{\begin{enumerate}
+  \item L'utente seleziona la ricerca utenti.
+  \item L'utente inserisce il nickname indicato nella barra di ricerca.
+\end{enumerate}}
+{Al posto della lista dei risultati il sistema mostra il messaggio «Non esiste alcun account con questo nome utente.»; nessuna scrittura nel database.}{}
+
+\tcase{TC-REL-01-06}{Ricerca di un account che ha bloccato il richiedente}{TF-REL-01-06}{UC-REL-01 (flusso 1b); REQ-F-REL-04, REQ-F-REL-05}{\relpre{} Pre-requisito nel database: relazione di blocco lverdi99\RA marcorus4.}
+{Nickname utente A (utente che cerca): marcorus4; nickname cercato: lverdi99.}
+{\begin{enumerate}
+  \item L'utente seleziona la ricerca utenti.
+  \item L'utente inserisce il nickname indicato nella barra di ricerca.
+\end{enumerate}}
+{L'account lverdi99 non compare tra i risultati e il sistema mostra il messaggio «Non esiste alcun account con questo nome utente.»; nessuna scrittura nel database.}{}
+
+\tcase{TC-REL-01-07}{Accesso alla scheda profilo di un account che ha bloccato il richiedente}{TF-REL-01-07}{UC-REL-01 (flusso 3b); REQ-F-REL-04}{\relpre{} Pre-requisito nel database: relazione di blocco lverdi99\RA marcorus4.}
+{Nickname utente A: marcorus4; profilo richiesto: lverdi99 (tramite collegamento diretto alla scheda profilo).}
+{\begin{enumerate}
+  \item L'utente apre la scheda profilo di lverdi99 tramite il collegamento diretto, come se il blocco fosse avvenuto dopo la visualizzazione dei risultati di ricerca.
+\end{enumerate}}
+{La scheda profilo non viene mostrata e il sistema visualizza il messaggio «Account non disponibile.»; nessuna relazione viene creata o modificata.}{}
+
+\tcase{TC-REL-01-08}{Feed composto dai soli utenti seguiti}{TF-REL-01-08}{REQ-F-REL-03, REQ-NF-FUN-01}{L'utente dispone di una sessione autenticata nel package \code{Account} (stub). Nel database marcorus4 segue cbianchi12 e non segue lverdi99; entrambi hanno pubblicato almeno un post.}
+{Nickname utente A: marcorus4.}
+{\begin{enumerate}
+  \item L'utente apre la pagina principale.
+  \item Osservare i post mostrati nel feed.
+\end{enumerate}}
+{Il feed mostra soltanto i post di cbianchi12, ordinati dal più recente al meno recente; nessun post di lverdi99 compare nel feed.}{}
+
+% =====================================================================
+%  6. UC-REL-02
+% =====================================================================
+\section{UC-REL-02: Smettere di seguire un utente (Unfollow)}
+Il caso d'uso UC-REL-02 (RAD, Sezione 5.3.5) consente a un utente autenticato di smettere di
+seguire un altro utente, rimuovendolo dalla propria lista dei seguiti e interrompendo la
+visualizzazione dei suoi aggiornamenti nel feed. Gli scenari di riferimento sono SC-REL-02.1 e
+SC-REL-02.2 (RAD, Sezione 5.1). I test case sono sei, ciascuno riferito a un solo test frame,
+di tipo black-box a livello di sistema/integrazione e derivati dallo use case.
+
+\subsection{Test Items}
+\paragraph{Test items}
+In conformità alla suddivisione architetturale in \textbf{package} definita nel diagramma dei
+package di progetto, il test verifica i seguenti package e la loro collaborazione (requisito
+principale \code{REQ-F-REL-02}, oltre a \code{REQ-F-REL-03} sul feed e \code{REQ-NF-USA-03}
+per l'assenza di conferme aggiuntive):
+\begin{itemize}
+  \item \textbf{Package \code{Accesso}}: espone la pagina principale (Home) con il feed
+    principale.
+  \item \textbf{Package \code{Relazioni}}: espone la scheda profilo dell'utente target con il
+    pulsante dinamico («Segui già» / «Segui») e gli eventuali messaggi di errore; coordina
+    l'operazione di unfollow, richiede la rimozione della relazione allo \code{Storage},
+    aggiorna lo stato visivo del pulsante, esclude i post del target dal feed cronologico e
+    annulla l'operazione senza corrompere lo stato in caso di errore.
+  \item \textbf{Package \code{Account}}: fornisce lo stato
+    dell'utente autenticato richiedente.
+  \item \textbf{Package \code{Storage}}: gestisce in memoria
+    tramite \emph{stub} la memorizzazione e la rimozione delle relazioni orientate di seguito
+    e il recupero dei post dei soli utenti seguiti.
+\end{itemize}
+
+\paragraph{Intercase dependencies}
+\begin{itemize}
+  \item \textbf{Indipendenza da \code{UC-ACC-02} e \code{UC-REL-01} tramite stub/mock:} sul
+    piano funzionale l'unfollow presuppone un utente autenticato e una relazione di following già
+    attiva; in fase di test tali stati sono forniti direttamente dallo \emph{stub/mock} di
+    \code{Account} e dallo \emph{stub} di \code{Storage}, rendendo \code{UC-REL-02} eseguibile
+    in modo autonomo nella \textbf{Fase~3} del Test Plan in parallelo a \code{TC-CON-01},
+    \code{TC-REL-01} e \code{TC-BEN-01}.
+  \item \textbf{Indipendenza interna:} i sei test case sono indipendenti tra loro; ciascuno
+    parte dallo stato iniziale predisposto nello stub di \code{Storage}.
+\end{itemize}
+
+\paragraph{Environmental needs}
+\begin{itemize}
+  \item \textbf{Ambiente di esecuzione:} postazione desktop o laptop con browser aggiornato
+    (Chrome o Firefox).
+  \item \textbf{Stub (simulazione dei package di supporto e persistenza):}
+    \begin{itemize}
+      \item \emph{stub} in memoria del package \code{Storage} inizializzato con gli utenti
+        Giuseppe e Marianna, la relazione di following Giuseppe\RA Marianna attiva (e, per i
+        test frame con \code{RC2}, anche la relazione inversa Marianna\RA Giuseppe) e almeno un
+        post pubblicato da Marianna;
+      \item \emph{stub/mock} del package \code{Account} con sessione autenticata attiva per
+        Giuseppe;
+      \item per i test frame con \code{ES2} ed \code{ES3}: simulazione di un errore di rete
+        (es.\ tramite DevTools \emph{Offline}) oppure di un fallimento in scrittura dello stub di
+        \code{Storage}.
+    \end{itemize}
+  \item \textbf{Driver (guida ed esecuzione dei test):} \emph{test driver} (harness di test o
+    script di interazione UI) che guida le pagine dei package \code{Accesso} e \code{Relazioni} verso la logica di
+    \code{Relazioni},
+    ispezionando al termine di ogni prova lo stato in memoria dello stub di \code{Storage}.
+\end{itemize}
+
+\paragraph{Special procedural requirements}
+\begin{itemize}
+  \item \textbf{Isolamento e ripristino dello stato dello stub:} prima di ogni test case, il
+    driver ripristina lo stato iniziale dello stub del package \code{Storage}.
+  \item Nei test case con \code{ES2} o \code{ES3} l'errore deve essere provocato durante la
+    rimozione della relazione (passo 2 del flusso principale), non prima che Giuseppe selezioni
+    «Segui già».
+  \item Al termine di ogni test case ispezionare lo stub di \code{Storage} per verificare la
+    relazione Giuseppe\RA Marianna e, per i test frame con \code{RC2}, anche Marianna\RA Giuseppe.
+\end{itemize}
+
+\subsection{Category Partition Analysis}
+\textbf{Parametri:} richiesta di unfollow, composta dall'identificativo dell'utente
+richiedente e dall'identificativo dell'utente target.\\
+\textbf{Oggetti dell'ambiente:} package \code{Account} (sessione autenticata), utente target,
+relazione di following nel database, feed principale, connessione di rete.
+
+\begingroup\tabsetup
+\begin{longtable}{@{}p{3.0cm}p{3.6cm}p{\lastw{11.0cm}{8}}p{1.1cm}p{3.3cm}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Parametro / Oggetto} & \hd{Categoria} & \hd{Scelta} & \hd{Codice} & \hd{Vincolo} \\ \midrule
+  \endhead
+  \cprow{Richiesta di unfollow / relazione di following}{Reciprocità della relazione}{Il target non segue l'utente richiedente}{RC1}{--}
+  \cprow{}{}{Il target segue a sua volta l'utente richiedente}{RC2}{--}
+  \midrule
+  \cprow{Database / connessione di rete}{Esito della rimozione}{Rimozione completata}{ES1}{--}
+  \cprow{}{}{Errore di rete durante la rimozione}{ES2}{--}
+  \cprow{}{}{Malfunzionamento del database durante la rimozione}{ES3}{--}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+L'utente autenticato e la relazione di following già attiva sono pre-condizioni del caso
+d'uso (entry condition) e valgono per tutti i test frame: per questo non costituiscono
+categorie. La relazione di seguito non è reciproca (si veda il glossario del RAD), quindi la
+categoria RC verifica che l'unfollow incida solo sulla relazione richiesta. Le scelte ES2 ed
+ES3 corrispondono al flusso di errore del caso d'uso; non sono marcate \vinc{error} perché
+sono combinate con entrambe le scelte di reciprocità, per verificare che l'annullamento
+dell'operazione non alteri né la relazione richiesta né quella inversa.
+
+\subsection{Test Frames and Oracle}
+\begingroup\tabsetup
+\begin{longtable}{@{}p{2.7cm}p{2.7cm}p{2.0cm}p{\lastw{7.4cm}{6}}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Test frame} & \hd{Test case} & \hd{Scelte} & \hd{Oracolo} \\ \midrule
+  \endhead
+  \tfrow{TF-REL-02-01}{TC-REL-02-01}{RC1, ES1}{La relazione di following dell'utente richiedente verso il target è rimossa dal database e il target non è più tra i seguiti. Il pulsante diventa «Segui» e non è richiesta alcuna conferma. Al ricaricamento del feed principale i contenuti del target non compaiono più.}
+  \tfrow{TF-REL-02-02}{TC-REL-02-02}{RC2, ES1}{Come per TF-REL-02-01. Inoltre la relazione di following del target verso l'utente richiedente resta invariata.}
+  \tfrow{TF-REL-02-03}{TC-REL-02-03}{RC1, ES2}{L'operazione è annullata senza modificare lo stato del database. Il sistema mostra il messaggio «Impossibile completare l'operazione. Riprova», il pulsante torna allo stato «Segui già» e la relazione di following resta invariata.}
+  \tfrow{TF-REL-02-04}{TC-REL-02-04}{RC2, ES2}{Come per TF-REL-02-03. Inoltre la relazione di following del target verso l'utente richiedente resta invariata.}
+  \tfrow{TF-REL-02-05}{TC-REL-02-05}{RC1, ES3}{L'operazione è annullata senza modificare lo stato del database. Il sistema mostra il messaggio «Impossibile completare l'operazione. Riprova», il pulsante torna allo stato «Segui già» e la relazione di following resta invariata.}
+  \tfrow{TF-REL-02-06}{TC-REL-02-06}{RC2, ES3}{Come per TF-REL-02-05. Inoltre la relazione di following del target verso l'utente richiedente resta invariata.}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Test Cases}
+\newcommand{\unfstart}{\item Utente autenticato: Giuseppe accede al profilo di Marianna, dove il pulsante mostra «Segui già».
+  \item Utente autenticato: Giuseppe seleziona l'opzione «Segui già» (o «Unfollow»).}
+\newcommand{\unfokflow}{\begin{enumerate}
+  \unfstart
+  \item Sistema: registra l'azione e rimuove la relazione di following dal database.
+  \item Sistema: aggiorna l'interfaccia mutando il pulsante in «Segui».
+  \item Utente autenticato: Giuseppe ricarica il feed principale.
+\end{enumerate}}
+\newcommand{\unferrflow}[1]{\begin{enumerate}
+  \unfstart
+  \item Sistema: durante la registrazione e la rimozione della relazione dal database ( passo 2 del flusso principale) si verifica #1.
+  \item Sistema: annulla l'operazione senza modificare lo stato del database, mostra il messaggio «Impossibile completare l'operazione. Riprova» e ripristina visivamente il pulsante allo stato «Segui già».
+\end{enumerate}}
+
+\tcase{TC-REL-02-01}{Unfollow riuscito, relazione non reciproca}{TF-REL-02-01 (RC1-ES1)}{REQ-F-REL-02, REQ-F-REL-03, REQ-NF-USA-03}
+{Giuseppe dispone di una sessione autenticata in \code{Account} (stub) e segue Marianna, che non segue Giuseppe. Marianna ha pubblicato almeno un post, visibile nel feed principale di Giuseppe.}
+{}{\unfokflow}
+{La relazione di following di Giuseppe verso Marianna è rimossa dal database e Marianna non è più tra i seguiti di Giuseppe. Il pulsante mostra «Segui» e non è stata richiesta alcuna conferma. Dopo il ricaricamento, i contenuti di Marianna non compaiono più nel feed principale di Giuseppe.}{}
+
+\tcase{TC-REL-02-02}{Unfollow riuscito, relazione reciproca}{TF-REL-02-02 (RC2-ES1)}{REQ-F-REL-02, REQ-F-REL-03, REQ-NF-USA-03}
+{Giuseppe dispone di una sessione autenticata in \code{Account} (stub) e segue Marianna, che a sua volta segue Giuseppe. Marianna ha pubblicato almeno un post, visibile nel feed principale di Giuseppe.}
+{}{\unfokflow}
+{La relazione di following di Giuseppe verso Marianna è rimossa dal database e Marianna non è più tra i seguiti di Giuseppe. Il pulsante mostra «Segui» e non è stata richiesta alcuna conferma. Dopo il ricaricamento, i contenuti di Marianna non compaiono più nel feed principale di Giuseppe. La relazione di following di Marianna verso Giuseppe resta invariata.}{}
+
+\tcase{TC-REL-02-03}{Errore di rete, relazione non reciproca}{TF-REL-02-03 (RC1-ES2)}{REQ-F-REL-02}
+{Giuseppe dispone di una sessione autenticata in \code{Account} (stub) e segue Marianna, che non segue Giuseppe. È possibile provocare un errore di rete durante la rimozione della relazione.}
+{}{\unferrflow{un errore di rete}}
+{Lo stato del database non è modificato. Giuseppe visualizza il messaggio «Impossibile completare l'operazione. Riprova», il pulsante mostra «Segui già» e la relazione di following di Giuseppe verso Marianna resta invariata.}{}
+
+\tcase{TC-REL-02-04}{Errore di rete, relazione reciproca}{TF-REL-02-04 (RC2-ES2)}{REQ-F-REL-02}
+{Giuseppe dispone di una sessione autenticata in \code{Account} (stub) e segue Marianna, che a sua volta segue Giuseppe. È possibile provocare un errore di rete durante la rimozione della relazione.}
+{}{\unferrflow{un errore di rete}}
+{Lo stato del database non è modificato. Giuseppe visualizza il messaggio «Impossibile completare l'operazione. Riprova», il pulsante mostra «Segui già» e la relazione di following di Giuseppe verso Marianna resta invariata. Anche la relazione di following di Marianna verso Giuseppe resta invariata.}{}
+
+\tcase{TC-REL-02-05}{Malfunzionamento dello Storage, relazione non reciproca}{TF-REL-02-05 (RC1-ES3)}{REQ-F-REL-02}
+{Giuseppe dispone di una sessione autenticata in \code{Account} (stub) e segue Marianna, che non segue Giuseppe. È possibile provocare un malfunzionamento dello stub di \code{Storage} durante la rimozione della relazione.}
+{}{\unferrflow{un malfunzionamento del database}}
+{Lo stato del database non è modificato. Giuseppe visualizza il messaggio «Impossibile completare l'operazione. Riprova», il pulsante mostra «Segui già» e la relazione di following di Giuseppe verso Marianna resta invariata.}{}
+
+\tcase{TC-REL-02-06}{Malfunzionamento dello Storage, relazione reciproca}{TF-REL-02-06 (RC2-ES3)}{REQ-F-REL-02}
+{Giuseppe dispone di una sessione autenticata in \code{Account} (stub) e segue Marianna, che a sua volta segue Giuseppe. È possibile provocare un malfunzionamento dello stub di \code{Storage} durante la rimozione della relazione.}
+{}{\unferrflow{un malfunzionamento del database}}
+{Lo stato del database non è modificato. Giuseppe visualizza il messaggio «Impossibile completare l'operazione. Riprova», il pulsante mostra «Segui già» e la relazione di following di Giuseppe verso Marianna resta invariata. Anche la relazione di following di Marianna verso Giuseppe resta invariata.}{}
+
+% =====================================================================
+%  7. UC-BEN-01
+% =====================================================================
+\section{UC-BEN-01: Impostazione del limite d'uso giornaliero}
+La presente specifica descrive i casi di test associati a \code{UC-BEN-01} «Impostazione del
+limite d'uso giornaliero» (\code{REQ-F-BEN-01}, priorità Alta), integrando i relativi scenari
+del RAD (\code{SC-BEN-01.1}--\code{01.4}) e il requisito non funzionale \code{REQ-NF-USA-03}.
+
+\subsection{Test Items}
+\paragraph{Test items}
+In conformità alla suddivisione architetturale in \textbf{package} definita nel diagramma dei
+package di progetto, il test verifica i seguenti package e la loro collaborazione:
+\begin{itemize}
+  \item \textbf{Package \code{Benessere digitale}}: espone la sezione «Limite giornaliero»
+    nella pagina Impostazioni; presenta l'eventuale limite attivo, i controlli di selezione
+    della durata nell'intervallo $[5\text{ min}, 20\text{ ore}]$ a passi di $5\text{ min}$, il
+    pulsante di salvataggio, il pulsante di rimozione con la relativa conferma e i messaggi di
+    esito o errore. Coordina inoltre il
+    recupero del limite attivo, valida la durata selezionata nell'intervallo consentito
+    $[5\text{ min}, 20\text{ ore}]$ a passi di $5\text{ min}$, invoca il salvataggio,
+    l'aggiornamento o la rimozione verso lo \code{Storage} e gestisce eventuali errori
+    preservando lo stato precedente.
+  \item \textbf{Package \code{Account}}: mantiene lo stato
+    dell'utente autenticato; il limite giornaliero non è conservato nella sessione ma
+    esclusivamente nei dati persistenti dell'utente.
+  \item \textbf{Package \code{Storage}}: esegue in memoria
+    tramite \emph{stub} le operazioni di lettura, aggiornamento ed eliminazione del limite
+    d'uso giornaliero, garantendo l'integrità transazionale in caso di errore.
+\end{itemize}
+
+\paragraph{Intercase dependencies}
+\begin{itemize}
+  \item \textbf{Indipendenza dalla Fase~2 (\code{TC-ACC-01} e \code{TC-ACC-02}) tramite
+    stub/mock:} sul piano funzionale l'impostazione del limite presuppone una sessione
+    autenticata nel package \code{Account}; in fase di test tale dipendenza non è bloccante
+    grazie allo \emph{stub/mock} di \code{Account} con sessione pre-inizializzata, rendendo
+    \code{UC-BEN-01} eseguibile in modo autonomo nella \textbf{Fase~3} del Test Plan in
+    parallelo a \code{TC-CON-01} e \code{TC-REL-01/02}.
+  \item \textbf{Propedeuticità per \code{REQ-F-BEN-02}:} l'impostazione andata a buon fine di
+    un limite giornaliero costituisce pre-condizione per i test di avviso al superamento della
+    soglia previsti da \code{REQ-F-BEN-02}.
+\end{itemize}
+
+\paragraph{Environmental needs}
+\begin{itemize}
+  \item \textbf{Ambiente di esecuzione:} postazione desktop o laptop con browser aggiornato
+    (Chrome, Firefox o Safari) con DevTools attivi (scheda Network per simulazione
+    \emph{Offline}).
+  \item \textbf{Stub (simulazione dei package di supporto e persistenza):}
+    \begin{itemize}
+      \item \emph{stub} in memoria del package \code{Storage} contenente l'utente di test
+        (\code{utente\_test@h4h.it}) con \code{limiteGiornaliero == NULL} per i casi
+        \code{TC-BEN-01-01}, \code{02}, \code{06}, \code{07} e pre-popolato con
+        \code{limiteGiornaliero = 60} per i casi \code{TC-BEN-01-03}, \code{04}, \code{05},
+        oltre alla capacità di simulare un fallimento di scrittura in \code{TC-BEN-01-06};
+      \item \emph{stub/mock} del package \code{Account} con sessione autenticata attiva per
+        \code{utente\_test@h4h.it}.
+    \end{itemize}
+  \item \textbf{Driver (guida ed esecuzione dei test):} \emph{test driver} (harness di test o
+    script di interazione UI) che guida la pagina Impostazioni verso la logica di \code{Benessere
+    digitale} (e invia valori fuori dominio in \code{TC-BEN-01-07}), verificando gli oracoli
+    sullo stub di \code{Storage}.
+\end{itemize}
+
+\paragraph{Special procedural requirements}
+\begin{itemize}
+  \item \textbf{Esecuzione incrociata:} in conformità alla Sezione 11.1 del Test Plan, il
+    set di test progettato da SDM viene eseguito da un altro membro del team (MI) al fine di
+    ridurre i bias cognitivi.
+  \item \textbf{Isolamento e ripristino dello stato:} prima dell'avvio e al termine di ciascun
+    caso di test, il driver ripristina lo stato iniziale di \code{limiteGiornaliero} nello stub
+    di \code{Storage} affinché dati residui non
+    interferiscano con le prove successive.
+\end{itemize}
+
+\subsection{Category Partition Analysis}
+Dall'analisi della specifica di \code{UC-BEN-01} e dei relativi scenari nel RAD
+(\code{SC-BEN-01.1}--\code{01.4}), si individuano i seguenti parametri di input e condizioni
+ambientali, suddivisi in categorie e relative scelte.
+
+\begingroup\tabsetup
+\begin{longtable}{@{}p{2.8cm}p{3.2cm}p{\lastw{11.4cm}{8}}p{1.1cm}p{3.3cm}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Parametro / Ambiente} & \hd{Categoria} & \hd{Scelta} & \hd{Codice} & \hd{Vincolo} \\ \midrule
+  \endhead
+  \cprow{Stato iniziale limite utente (ambiente)}{Presenza di un limite giornaliero già configurato}{Nessun limite attivo (default, NULL)}{C1.1}{--}
+  \cprow{}{}{Limite preesistente attivo (es.\ 60 min)}{C1.2}{--}
+  \midrule
+  \cprow{Azione utente (input UI)}{Operazione richiesta nella pagina Impostazioni}{Selezione durata e conferma (impostazione / modifica)}{C2.1}{--}
+  \cprow{}{}{Selezione rimozione del limite e conferma}{C2.2}{--}
+  \cprow{}{}{Chiusura della sezione senza salvare}{C2.3}{--}
+  \midrule
+  \cprow{Durata selezionata (input dati)}{Validità e valore nell'intervallo [5 min, 1200 min] con passo 5 min}{Valore valido interno al range e multiplo di 5 min (es.\ 45 min)}{C3.1}{--}
+  \cprow{}{}{Valore valido al limite inferiore (5 min)}{C3.2}{--}
+  \cprow{}{}{Valore valido al limite superiore (20 ore = 1200 min)}{C3.3}{--}
+  \cprow{}{}{Valore non valido (fuori range $<$ 5 min o $>$ 1200 min, oppure non multiplo di 5 min)}{C3.4}{\vinc{error} (vincolato da UI)}
+  \cprow{}{}{Non applicabile (rimozione o chiusura senza salvare)}{C3.5}{--}
+  \midrule
+  \cprow{Stato persistenza / rete (ambiente)}{Disponibilità comunicazione e \code{Storage}}{Connessione attiva e database operativo}{C4.1}{--}
+  \cprow{}{}{Errore di rete o fallimento scrittura sul database}{C4.2}{\vinc{error}}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Test Frames and Oracle}
+Dalla combinazione delle scelte individuate nella Category Partition Analysis derivano i
+seguenti \textbf{7 test frame} univoci, che coprono il flusso principale di impostazione
+(\code{SC-BEN-01.1}), i valori ai bordi dell'intervallo consentito (5 min e 20 ore), i flussi
+alternativi di rimozione e annullamento (\code{SC-BEN-01.2}, \code{SC-BEN-01.3}) e i casi di
+errore (\code{SC-BEN-01.4} e violazione dei vincoli di dominio).
+
+\begingroup\tabsetup
+\begin{longtable}{@{}p{2.7cm}p{2.7cm}p{3.8cm}p{\lastw{9.2cm}{6}}@{}}
+  \toprule
+  \rowcolor{h4hrow}\hd{Test frame} & \hd{Test case} & \hd{Combinazione di scelte} & \hd{Oracolo} \\ \midrule
+  \endhead
+  \tfrow{TF-BEN-01-01}{TC-BEN-01-01}{C1.1, C2.1, C3.1 (45 min), C4.1}{La UI mostra inizialmente assenza di limiti, poi conferma il salvataggio mostrando 45 minuti; il database registra \code{limiteGiornaliero = 45}.}
+  \tfrow{TF-BEN-01-02}{TC-BEN-01-02}{C1.1, C2.1, C3.2 (5 min), C4.1}{Conferma di salvataggio e visualizzazione di 5 minuti come limite attivo; il database registra \code{limiteGiornaliero = 5}.}
+  \tfrow{TF-BEN-01-03}{TC-BEN-01-03}{C1.2 (60 min), C2.1, C3.3 (20 ore / 1200 min), C4.1}{Conferma di aggiornamento e visualizzazione di 20 ore; il database sovrascrive il valore precedente (60) con 1200.}
+  \tfrow{TF-BEN-01-04}{TC-BEN-01-04}{C1.2 (60 min), C2.2, C3.5, C4.1}{Messaggio di conferma della rimozione e indicazione di nessun limite attivo; il database imposta \code{limiteGiornaliero == NULL}.}
+  \tfrow{TF-BEN-01-05}{TC-BEN-01-05}{C1.2 (60 min), C2.3, C3.5, C4.1}{La modifica non confermata viene scartata senza messaggi di salvataggio; UI e database mantengono invariato \code{limiteGiornaliero == 60}.}
+  \tfrow{TF-BEN-01-06}{TC-BEN-01-06}{C1.1, C2.1, C3.1 (45 min), C4.2}{Il sistema intercetta l'errore, esegue il rollback e mostra un avviso di errore chiaro senza confermare il salvataggio; il database mantiene \code{limiteGiornaliero == NULL}.}
+  \tfrow{TF-BEN-01-07}{TC-BEN-01-07}{C1.1, C2.1, C3.4 (valore fuori dominio), C4.1}{Il package \code{Benessere digitale} rifiuta il valore fuori dominio segnalando errore di validazione; nessuna scrittura eseguita nel database.}
+  \bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Test Cases}
+Di seguito sono riportate le specifiche operative dei \textbf{7 casi di test}
+(\code{TC-BEN-01-01}--\code{TC-BEN-01-07}), derivati dai rispettivi test frame e tracciati
+sul requisito obbligatorio \code{REQ-F-BEN-01} e sul caso d'uso \code{UC-BEN-01}.
+
+\newcommand{\bennav}{Accedere alla sezione Impostazioni \RA{} Benessere digitale \RA{} Limite giornaliero.}
+
+\tcase{TC-BEN-01-01}{Impostazione di un limite d'uso giornaliero valido interno al range (Flusso principale)}{TF-BEN-01-01 (C1.1, C2.1, C3.1, C4.1)}
+{UC-BEN-01 (scenario SC-BEN-01.1); REQ-F-BEN-01}
+{L'utente \code{utente\_test@h4h.it} dispone di una sessione autenticata valida nel package \code{Account} (stub), non ha alcun limite impostato (\code{limiteGiornaliero == NULL} nel database) e si trova nella pagina principale o nelle Impostazioni.}
+{Durata selezionata: 45 minuti.}
+{\begin{enumerate}
+  \item \bennav
+  \item Verificare che l'interfaccia indichi che nessun limite giornaliero è attualmente attivo e renda selezionabili le durate nel range [5 min, 20 ore] con incrementi di 5 min.
+  \item Selezionare il valore di durata pari a 45 minuti.
+  \item Premere il pulsante di conferma (Salva / Conferma).
+  \item Osservare il feedback a schermo, ricaricare la sezione e verificare lo stato nel database.
+\end{enumerate}}
+{L'interfaccia mostra un messaggio di conferma e riporta 45 minuti come limite attivo anche dopo il ricaricamento; il database conferma \code{limiteGiornaliero = 45}, senza errori né corruzione di altri dati.}
+{Ripristinare \code{limiteGiornaliero = NULL} nel database prima dei test successivi.}
+
+\tcase{TC-BEN-01-02}{Impostazione del limite d'uso giornaliero al valore minimo consentito (5 minuti)}{TF-BEN-01-02 (C1.1, C2.1, C3.2, C4.1)}
+{UC-BEN-01; REQ-F-BEN-01}
+{L'utente autenticato \code{utente\_test@h4h.it} ha sessione attiva in \code{Account} (stub) e nessun limite giornaliero impostato (\code{limiteGiornaliero == NULL} nel database).}
+{Durata selezionata: 5 minuti.}
+{\begin{enumerate}
+  \item \bennav
+  \item Selezionare il valore minimo selezionabile pari a 5 minuti.
+  \item Premere il pulsante di conferma (Salva / Conferma).
+  \item Verificare il messaggio a schermo e lo stato nel database.
+\end{enumerate}}
+{L'interfaccia conferma il salvataggio e mostra 5 minuti come limite attivo; il database riporta \code{limiteGiornaliero = 5}.}
+{Ripristinare \code{limiteGiornaliero = NULL} prima dei test successivi.}
+
+\tcase{TC-BEN-01-03}{Modifica di un limite preesistente al valore massimo consentito (20 ore)}{TF-BEN-01-03 (C1.2, C2.1, C3.3, C4.1)}
+{UC-BEN-01; REQ-F-BEN-01}
+{L'utente autenticato \code{utente\_test@h4h.it} possiede un limite giornaliero già attivo pari a 60 minuti (1 ora) nel database.}
+{Durata selezionata: 20 ore (1200 minuti).}
+{\begin{enumerate}
+  \item \bennav{} Verificare che sia mostrato il limite attuale di 1 ora (60 minuti).
+  \item Selezionare il valore massimo consentito pari a 20 ore (1200 minuti).
+  \item Premere il pulsante di conferma (Salva / Conferma).
+  \item Verificare l'aggiornamento nella UI e nel database.
+\end{enumerate}}
+{L'interfaccia conferma l'aggiornamento e mostra 20 ore come limite attivo; il database sovrascrive il valore precedente (60) con 1200.}
+{Ripristinare lo stato iniziale per le prove successive.}
+
+\tcase{TC-BEN-01-04}{Rimozione di un limite d'uso giornaliero preesistente}{TF-BEN-01-04 (C1.2, C2.2, C3.5, C4.1)}
+{UC-BEN-01 (scenario SC-BEN-01.3); REQ-F-BEN-01}
+{L'utente autenticato \code{utente\_test@h4h.it} possiede un limite giornaliero attivo pari a 60 minuti (1 ora) nel database.}
+{Operazione: rimozione del limite.}
+{\begin{enumerate}
+  \item \bennav
+  \item Selezionare l'opzione per rimuovere completamente il limite giornaliero.
+  \item Confermare l'operazione di rimozione.
+  \item Verificare il feedback a schermo e lo stato nel database.
+\end{enumerate}}
+{Il sistema mostra un messaggio di conferma della rimozione e indica che nessun limite è attualmente attivo; nel database risulta \code{limiteGiornaliero == NULL}.}
+{L'utente non ha più alcun limite giornaliero attivo (\code{limiteGiornaliero == NULL}).}
+
+\tcase{TC-BEN-01-05}{Uscita dalla sezione senza salvare e mantenimento del limite precedente}{TF-BEN-01-05 (C1.2, C2.3, C3.5, C4.1)}
+{UC-BEN-01 (scenario SC-BEN-01.2); REQ-F-BEN-01, REQ-NF-USA-03}
+{L'utente autenticato \code{utente\_test@h4h.it} possiede un limite giornaliero attivo pari a 60 minuti (1 ora) nel database.}
+{Durata selezionata provvisoria: 2 ore (120 minuti), non confermata.}
+{\begin{enumerate}
+  \item \bennav{} (limite attuale visualizzato: 1 ora).
+  \item Selezionare nel controllo una nuova durata pari a 2 ore (120 minuti) senza premere conferma.
+  \item Uscire dalla sezione senza premere «Salva».
+  \item Riaprire la sezione e verificare lo stato nel database.
+\end{enumerate}}
+{La modifica non confermata viene scartata senza messaggi di salvataggio; UI e database mantengono invariato il limite precedente pari a 60 minuti.}
+{Lo stato del profilo rimane invariato con \code{limiteGiornaliero == 60}.}
+
+\tcase{TC-BEN-01-06}{Gestione dell'errore di connessione o fallimento di scrittura sullo Storage}{TF-BEN-01-06 (C1.1, C2.1, C3.1, C4.2)}
+{UC-BEN-01 (scenario SC-BEN-01.4); REQ-F-BEN-01}
+{L'utente autenticato \code{utente\_test@h4h.it} ha sessione attiva in \code{Account} (stub), non ha alcun limite attivo (\code{limiteGiornaliero == NULL}) e si trova nella sezione Limite giornaliero.}
+{Durata selezionata: 45 minuti; simulazione errore di rete o fallimento scrittura nello stub di \code{Storage}.}
+{\begin{enumerate}
+  \item Selezionare una durata valida pari a 45 minuti.
+  \item Prima della conferma, simulare un'interruzione di rete (tramite DevTools \emph{Offline}) oppure un fallimento di scrittura sullo stub del package \code{Storage}.
+  \item Premere il pulsante di conferma (Salva / Conferma).
+  \item Verificare il messaggio mostrato all'utente e lo stato nel database.
+\end{enumerate}}
+{Il sistema intercetta l'errore, esegue il rollback senza corrompere i dati, mostra a schermo un avviso di errore chiaro e mantiene invariato lo stato precedente (\code{limiteGiornaliero == NULL}) nel database.}
+{Ripristinare la connessione di rete e la configurazione standard dello stub prima dei test successivi.}
+
+\tcase{TC-BEN-01-07}{Rifiuto di una durata non valida fuori dominio o non multipla di 5 minuti}{TF-BEN-01-07 (C1.1, C2.1, C3.4, C4.1)}
+{UC-BEN-01; REQ-F-BEN-01}
+{L'utente autenticato \code{utente\_test@h4h.it} ha sessione attiva in \code{Account} (stub) e nessun limite impostato (\code{limiteGiornaliero == NULL}).}
+{Valore non valido inviato tramite driver: 0 minuti, 7 minuti o 1500 minuti.}
+{\begin{enumerate}
+  \item Tramite il driver di test, inviare al package \code{Benessere digitale} una richiesta di impostazione limite con valore non valido (es.\ 0 minuti, 7 minuti o 1500 minuti).
+  \item Osservare l'esito della validazione e verificare lo stato nel database.
+\end{enumerate}}
+{Il package \code{Benessere digitale} rileva la violazione del dominio consentito ($[5\text{ min}, 20\text{ ore}]$ a passi di $5\text{ min}$), blocca l'operazione segnalando errore di validazione e mantiene \code{limiteGiornaliero == NULL} nel database.}
+{Lo stato del profilo resta invariato con \code{limiteGiornaliero == NULL}.}
+
+\end{document}
