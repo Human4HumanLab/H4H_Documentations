@@ -61,7 +61,7 @@
 
 \newcommand{\projectname}{H4H}
 \newcommand{\docname}{RAD}
-\newcommand{\docversion}{1.4.0}
+\newcommand{\docversion}{1.4.1}
 
 % -----------------------------
 
@@ -89,7 +89,7 @@
 		Team name & Human4Human \\
 		Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
 		Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
-		Versione del documento & 1.4.0 \\
+		Versione del documento & \docversion \\
 		\bottomrule
 	\end{tabularx}
 	
@@ -107,9 +107,10 @@
 		03/11/2026 & 1.2.1 & AC, AD, SDM, TG, MI, DR & Revisione RAD post-sprint.\\
 		13/11/2026 & 1.3.0 & AC, AD, SDM, TG, MI, DR & Conclusione del RAD. \\
 	    23/11/2026 & 1.3.1 & AC, AD, SDM, TG, MI, DR & Revisione parziale del RAD con aggiunta di dettagli(requisiti, sezioni, diagrammi e sistemazione di refusi) \\
-		27/11/2026 & 1.4.0 & AC, AD, SDM, TG, MI, DR & Revisione, aggiornamento e sistemazione di ambiguità del RAD. \\
+		27/11/2026 & 1.4.0 & AC, AD, SDM, TG, MI, DR & Revisione, aggiornamento e sistemazione di ambiguità del RAD.\\
+        07/12/2026 & 1.4.1 & AC, AD, SDM, TG, MI, DR & Revisione finale a seguito delle modifiche dovute all'implementazione. \\
 
-		\bottomrule \\
+		\bottomrule
 	\end{tabularx}
 	
 	
@@ -279,7 +280,7 @@ Modello di classificazione dei requisiti di qualità del software originariament
 	\begin{itemize}
 	\item \textbf{deve} indica un requisito obbligatorio (priorità Alta);
 	\item \textbf{dovrebbe} indica un requisito raccomandato (priorità Media);
-	\item \textbf{può} indica un requisito opzionale (priorità Bassa);
+	\item \textbf{potrebbe} indica un requisito opzionale (priorità Bassa);
 	\item \textbf{non deve} indica un divieto (priorità Alta).
 	\end{itemize}
 % -- INIZIO REQUISITI FUNZIONALI
@@ -296,16 +297,16 @@ Modello di classificazione dei requisiti di qualità del software originariament
 		\midrule
 		REQ-F-ACC-01 & Il sistema \textbf{deve} consentire la registrazione di un nuovo profilo tramite l'utilizzo di credenziali univoche. & Alta \\
 	    REQ-F-ACC-02 & Il sistema \textbf{deve} consentire l'autenticazione di un profilo già registrato tramite il confronto delle credenziali inserite. & Alta \\
-		REQ-F-ACC-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione del profilo (GDPR, Artt. 7, 12). & Alta\\
-		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{deve} cancellare in modo permanente tutti i dati e i contenuti a esso associati (GDPR, Art. 17). & Alta \\
-		REQ-F-ACC-05 & Il sistema \textbf{può} consentire all'utente di mantenere la sessione attiva. & Bassa \\
-		REQ-F-ACC-06 & Il sistema \textbf{dovrebbe} consentire all'utente di avviare il ripristino della password via e-mail. & Media \\
-        REQ-F-ADM-01 & Il sistema \textbf{deve} poter definire un utente "utente admin". & Alta\\
-        REQ-F-ADM-02 & Il sistema \textbf{deve} permettere all'admin di eliminare i post degli utenti autenticati. & Alta\\
-        REQ-F-ADM-03 & Il sistema \textbf{deve} permettere ad un admin di bannare qualunque utente non-admin. & Alta\\
+		REQ-F-ACC-03 & Il sistema \textbf{dovrebbe} consentire all'utente l'eliminazione del profilo (GDPR, Artt. 7, 12). & Media\\
+		REQ-F-ACC-04 & A seguito dell'eliminazione di un profilo, il sistema \textbf{dovrebbe} cancellare in modo permanente tutti i dati e i contenuti a esso associati (GDPR, Art. 17). & Media \\
+		REQ-F-ACC-05 & Il sistema \textbf{potrebbe} consentire all'utente di mantenere la sessione attiva. & Bassa \\
+		REQ-F-ACC-06 & Il sistema \textbf{potrebbe} consentire all'utente di avviare il ripristino della password via e-mail. & Bassa \\
+        REQ-F-ADM-01 & Il sistema \textbf{dovrebbe} poter definire un utente "utente admin". & Media\\
+        REQ-F-ADM-02 & Il sistema \textbf{dovrebbe} permettere all'admin di eliminare i post degli utenti autenticati. & Media\\
+        REQ-F-ADM-03 & Il sistema \textbf{dovrebbe} permettere ad un admin di bannare qualunque utente non-admin. & Media\\
 		REQ-F-CON-01 & Il sistema \textbf{deve} consentire all'utente di pubblicare post contenenti testo e/o immagini. & Alta\\
-		REQ-F-CON-02 & Il sistema \textbf{deve} consentire all'utente la modifica di post testuali o immagini già pubblicati (GDPR, Artt. 4(1), 16). & Alta\\
-		REQ-F-CON-03 & Il sistema \textbf{deve} consentire all'utente l'eliminazione dei post testuali o delle immagini già pubblicati (GDPR, Art. 17). & Alta\\
+		REQ-F-CON-02 & Il sistema \textbf{dovrebbe} consentire all'utente la modifica di post testuali o immagini già pubblicati (GDPR, Artt. 4(1), 16). & Media\\
+		REQ-F-CON-03 & Il sistema \textbf{dovrebbe} consentire all'utente l'eliminazione dei post testuali o delle immagini già pubblicati (GDPR, Art. 17). & Media\\
         REQ-F-CON-04 & Il sistema \textbf{dovrebbe} salvare i contenuti non pubblicati come bozza. & Media\\
 		REQ-F-CON-05 & Il sistema \textbf{dovrebbe} consentire all'utente di lasciare commenti ai post. & Media \\
 		REQ-F-REL-01 & Il sistema \textbf{deve} consentire all'utente di seguire altri utenti. & Alta\\
@@ -315,7 +316,7 @@ Modello di classificazione dei requisiti di qualità del software originariament
 		REQ-F-REL-05 & Il sistema \textbf{deve} consentire all'utente di trovare il profilo di altri utenti autenticati esistenti tramite nickname. & Alta \\
 		REQ-F-BEN-01 & Il sistema \textbf{deve} consentire all'utente di impostare un limite massimo per l'uso giornaliero. & Alta\\
 		REQ-F-BEN-02 & Al superamento del limite massimo impostato, il sistema \textbf{deve} avvisare l'utente con una notifica. & Alta\\
-		REQ-F-BEN-03 & Solo sotto esplicita autorizzazione dell'utente il sistema \textbf{deve} consentire l'invio di notifiche push (GDPR, Artt. 4(11), 7). & Alta\\
+		REQ-F-BEN-03 & Solo sotto esplicita autorizzazione dell'utente il sistema \textbf{potrebbe} consentire l'invio di notifiche push (GDPR, Artt. 4(11), 7). & Bassa\\
 		\bottomrule
 	\end{tabularx}
 	
@@ -341,19 +342,19 @@ Modello di classificazione dei requisiti di qualità del software originariament
 		REQ-NF-FUN-01 & Il feed \textbf{deve} mostrare solo contenuti di utenti seguiti; nei test di accettazione previsti \textbf{non deve} comparire alcun contenuto di utenti non seguiti. & Alta \\
 		REQ-NF-USA-01 & Il sistema \textbf{deve} garantire un'esperienza d'uso tale da conseguire un punteggio SUS $\ge 68$ su un campione di almeno 10 partecipanti rappresentativi degli utenti finali. & Alta \\
 		REQ-NF-USA-02 & L'interfaccia utente \textbf{deve} rispettare i criteri di accessibilità conformi allo standard \textbf{WCAG 2.2 Livello AA}. & Alta \\
-		REQ-NF-USA-03 & Le azioni di annullamento \textbf{dovrebbero} richiedere un numero di passaggi non superiore a quello delle azioni corrispondenti di accettazione o iscrizione (DSA, Art. 25). & Media \\
+		REQ-NF-USA-03 & Le azioni di annullamento \textbf{devono} richiedere un numero di passaggi non superiore a quello delle azioni corrispondenti di accettazione o iscrizione (DSA, Art. 25). & Alta \\
 		REQ-NF-USA-04 & Il sistema \textbf{non deve} utilizzare pattern che portano al consumo incontrollato di contenuti come lo scorrimento infinito. & Alta \\ 
 		REQ-NF-USA-05 & Il sistema \textbf{non deve} utilizzare la riproduzione automatica dei contenuti. & Alta \\
         REQ-NF-USA-06 & Il sistema \textbf{non deve} incentivare attivamente serie di giorni consecutivi (\textit{streak}). & Alta \\
-        REQ-NF-USA-07 & Il sistema \textbf{dovrebbe} bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG). & Media \\
-		REQ-NF-PER-01 & Il sistema \textbf{dovrebbe} assicurare un tempo di risposta e caricamento inferiore a 2 secondi al 95° percentile, misurato in un ambiente e con un carico di test definiti. & Media \\ 
-		REQ-NF-PRI-01 & Il sistema \textbf{dovrebbe} trattare solo i dati personali necessari al proprio funzionamento (GDPR, Art.5(1)(c)). & Media \\
+        REQ-NF-USA-07 & Il sistema \textbf{deve} bloccare la pubblicazione di file che non corrispondono ai tipi supportati (JPG/PNG). & Alta \\
+		REQ-NF-PER-01 & Il sistema \textbf{potrebbe} assicurare un tempo di risposta e caricamento inferiore a 2 secondi al 95° percentile, misurato in un ambiente e con un carico di test definiti. & Bassa \\ 
+		REQ-NF-PRI-01 & Il sistema \textbf{deve} trattare solo i dati personali necessari al proprio funzionamento (GDPR, Art.5(1)(c)). & Alta \\
         REQ-NF-PRI-02 & Il sistema \textbf{dovrebbe} garantire la trasparenza del trattamento dei dati personali in sede di inserimento da parte dell'utente (GDPR, Art.~13(1)-(2)). & Media \\
         REQ-NF-PRI-03 & Il sistema \textbf{dovrebbe} garantire la riservatezza dei dati personali, in modo che nessun dato risulti accessibile a soggetti non autorizzati (GDPR, Art.~32(1)(a)-(b)). & Media \\
 		REQ-NF-SUP-01 & Tutti i requisiti con priorità alta \textbf{devono} essere collegati a test di accettazione. & Alta \\
 		REQ-NF-SUP-02 & La pipeline CI \textbf{deve} risultare verde su tutti i merge accettati. & Alta \\
-		REQ-NF-SEC-01 & L'interfaccia utente \textbf{dovrebbe} offuscare la password di default. & Media \\
-		REQ-NF-SEC-02 & La trasmissione delle credenziali \textbf{deve} avvenire tramite canale cifrato (HTTPS). & Alta \\
+		REQ-NF-SEC-01 & L'interfaccia utente \textbf{deve} offuscare la password di default. & Alta \\
+		REQ-NF-SEC-02 & La trasmissione delle credenziali \textbf{dovrebbe} avvenire tramite canale cifrato (HTTPS). & Media \\
 		REQ-NF-SEC-03 & La password \textbf{deve} rispettare i seguenti criteri di sicurezza: lunghezza minima pari a 8 caratteri, contenente almeno una lettera maiuscola, un carattere numerico e un simbolo speciale. & Alta \\
 		REQ-NF-SEC-04 & La password \textbf{non deve} mai comparire in chiaro nei log di sistema. & Alta \\
 		\bottomrule
@@ -410,16 +411,8 @@ Modello di classificazione dei requisiti di qualità del software originariament
 	stanza. Dalla pagina principale seleziona il pulsante «Pubblica» e viene reindirizzato al form
 	di pubblicazione. Alberto inserisce la fotografia e una didascalia in cui scrive "My View", poi preme
 	«Invio» nel form di pubblicazione. Alberto viene riportato alla pagina principale dove vedrà un messaggio di conferma della pubblicazione.
-	\subsubsection{SC-CON-01.2:  Salvataggio bozza e pubblicazione successiva}
-	Giovanna, 47 anni, casalinga, vuole scrivere un post testuale per condividere il suo nuovo vaso di
-	fiori. Tuttavia non ricorda il nome scientifico di quei fiori, quindi preme il pulsante «Indietro» per
-	andare a cercarlo su internet. Le viene mostrato un messaggio che chiede le chiede se vuole
-	salvare come bozza il testo scritto fino a quel punto, mostrando i pulsanti «Salva come bozza» e
-	«Elimina». Giovanna sceglie la prima opzione, viene salvato il messaggio incompleto e
-	viene fatta ritornare alla pagina principale. Dopo essere uscita dall’applicazione, aver cercato il nome del
-	fiore ed essere rientrata nella pagina principale, Giovanna preme di nuovo il pulsante «Pubblica». Viene mostrato un messaggio con scritto «Bozza recuperata» e viene mostrato il form di pubblicazione
-	con il post lasciato incompleto precedentemente. A questo punto Giovanna può completare il testo e
-	pubblicarlo.
+	\subsubsection{SC-CON-01.2: Formato non valido}
+	Giovanna, 47 anni, casalinga, vuole condividere il suo nuovo vaso di fiori. Dalla pagina home accede a quella di pubblicazione e preme il pulsante "Inserisci file"  Tuttavia, sbaglia a selezionare il file e inserisce un file PDF. Quando preme il pulsante invio le viene mostrato un messaggio che segnala l'errore di formato. Successivamente Giovanna viene riportata nella pagina di pubblicazione e il file da lei inserito viene cancellato.
 
 	\subsubsection{SC-REL-01.1: Segui tramite ricerca del profilo}
 	Marco (utente autenticato) si collega al social network dal proprio laptop tramite browser per
@@ -428,10 +421,10 @@ Modello di classificazione dei requisiti di qualità del software originariament
 	nome, accedendo alla pagina profilo, e preme il pulsante "Segui".
 	Il sistema elabora la richiesta, aggiorna l'interfaccia trasformando il pulsante "Segui" in "Segui già". Contestualmente,
 	il feed di Marco si adatta per includere i futuri post di Elena.
-	\subsubsection{SC-REL-01.2: Segui diretto a partire da un post nel feed}
-	Luca (utente autenticato) sta scorrendo la propria pagina principale sul browser e nota
-	un post interessante pubblicato da un utente che non segue ancora.
-	Luca clicca sul nome utente del creatore del post per aprirne il profilo. Una volta
+	\subsubsection{SC-REL-01.2: Segui diretto a partire da un commento nel feed}
+	Luca (utente autenticato) sta scorrendo la propria pagina principale sul browser e nota sotto un post
+	un commento interessante pubblicato da un utente che non segue ancora.
+	Luca clicca sul nome utente del creatore del commento per aprirne il profilo. Una volta
 	caricata la pagina, clicca direttamente sul pulsante "Segui".
 	Il sistema registra immediatamente la nuova relazione: il pulsante mostra "Segui già", i
 	post futuri dell’utente compaiono nel feed di Luca.
@@ -698,7 +691,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 		\hline
 		Nome del caso d'uso & \multicolumn{3}{l|}{Pubblicazione post} \\
 		\hline
-		Versione & 1.4.0 & Autore & DR \\
+		Versione & 1.4.1 & Autore & DR \\
 		\hline
 	\end{tabularx}
 	
@@ -708,7 +701,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 	\noindent
 	\begin{tabularx}{\textwidth}{|>{\bfseries\cellcolor{gray!15}}p{4.5cm}|X|}
 		\hline
-		Descrizione & L'utente può pubblicare contenuti che saranno visibili a tutti gli altri utenti che lo seguono. Questi contenuti possono essere un post testuale o immagini con testo allegato. \\
+		Descrizione & L'utente può pubblicare contenuti che saranno visibili a tutti gli altri utenti che lo seguono. Questi contenuti possono essere un post testuale o un'immagine con testo allegato. \\
 		\hline
 		Attore Principale & Utente autenticato \\
 		\hline
@@ -745,17 +738,6 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 		3 & Utente autenticato: & Inserisce il contenuto da pubblicare e preme "Invio"  \\
 		\hline
 		4 & Sistema: & Pubblica il contenuto e reindirizza l'utente alla pagina principale \\
-		\hline
-        \rowcolor{gray!20}
-		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi Alternativo: L'utente salva una bozza} \\
-		\hline
-		3a.1 & Utente autenticato: & L'utente inserisce il contenuto da pubblicare e cerca di tornare alla pagina principale \\
-		\hline
-		3a.2 & Sistema: & Manda un avviso che chiede all'utente se intende salvare il contenuto inserito per pubblicarlo successivamente e presenta due bottoni: "Salva come Bozza" o "Elimina" \\
-		\hline
-    	3a.3 & Utente autenticato: & Sceglie l'opzione "Salva come Bozza" \\
-		\hline
-		3a.4 & Sistema: & Salva il contenuto caricato in precedenza e reindirizza l'utente alla pagina principale \\
 		\hline
 		\rowcolor{gray!20}
 		\multicolumn{3}{|>{\centering\bfseries\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{I Scenario/Flusso di eventi di ERRORE: L'utente carica un file sbagliato} \\
@@ -1022,7 +1004,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 		\rowcolor{gray!20}
 		\multicolumn{3}{|c|}{\bfseries Flusso di eventi Alternativo: L'utente annulla} \\
 		\hline
-		3a.1 & Utente: & Annulla esplicitamente oppure chiude la sezione senza confermare. \\
+		3a.1 & Utente: & Chiude la sezione senza confermare. \\
 		\hline
 		3a.2 & Sistema: & Non applica alcuna modifica e mantiene il limite precedente (se presente). \\
 		\hline
@@ -1192,7 +1174,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 			\hline
 			\textbf{GestioneRelazioniController} & Control & Oggetto di controllo che coordina l'operazione di unfollow: riceve la richiesta dall'interfaccia, richiede la rimozione della relazione al Database, aggiorna lo stato visivo del pulsante e gestisce eventuali eccezioni di rete o di sistema. \\
 			\hline
-			\textbf{RelazioneSeguito} & Entity & Rappresentazione concettuale del legame di "following" esistente tra l'utente autenticato e l'utente target. \\
+			\textbf{RelazioneUtente} & Entity & Rappresentazione concettuale del legame di "following" esistente tra l'utente autenticato e l'utente target. \\
 			\bottomrule
 		\end{tabularx}
 	\end{table}
@@ -1206,13 +1188,13 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
         \toprule
         \rowcolor{headerblue} \textbf{Nome Oggetto} & \textbf{Tipologia} & \textbf{Descrizione} \\
         \midrule
-        \textbf{FormLimiteGiornaliero} & Boundary & Interfaccia grafica della sezione ``Limite giornaliero'': mostra il limite attualmente attivo (se presente) e le durate selezionabili, acquisisce la scelta dell'utente e le azioni di conferma, annullamento e rimozione, e mostra i messaggi di conferma o di errore \\
+        \textbf{FormLimiteGiornaliero} & Boundary & Interfaccia grafica della sezione ``Limite giornaliero'': mostra il limite attualmente attivo (se presente) e le durate selezionabili, acquisisce la scelta dell'utente e le azioni di conferma, annullamento e rimozione, e mostra i messaggi di conferma o di errore. \\
         \hline
-        \textbf{LimiteGiornalieroController} & Control & Oggetto di controllo che coordina l'impostazione del limite: recupera il limite attuale, riceve la scelta dell'utente, ne ordina il salvataggio, l'aggiornamento o la rimozione e gestisce l'eventuale errore di salvataggio, mantenendo il limite precedente \\
+        \textbf{LimiteGiornalieroController} & Control & Oggetto di controllo che coordina l'impostazione del limite: recupera il limite attuale, riceve la scelta dell'utente, ne ordina il salvataggio, l'aggiornamento o la rimozione e gestisce l'eventuale errore di salvataggio, mantenendo il limite precedente. \\
         \hline
-        \textbf{LimiteGiornaliero} & Entity & Durata massima di utilizzo giornaliero scelta dall'utente, espressa in minuti, associata al suo profilo; è assente se l'utente non ha impostato alcun limite \\
+        \textbf{LimiteGiornaliero} & Entity & Durata massima di utilizzo giornaliero scelta dall'utente, espressa in minuti, associata al suo profilo; è assente se l'utente non ha impostato alcun limite. Nel modello a oggetti corrisponde all'attributo \texttt{limiteGiornaliero} di \texttt{ImpostazioniUtente}. \\
         \hline
-        \textbf{Utente} & Entity & Utente autenticato a cui appartiene il limite d'uso giornaliero \\
+        \textbf{Utente} & Entity & Utente autenticato a cui appartiene il limite d'uso giornaliero. \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -1251,7 +1233,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth]{SD-BEN-01.jpeg}
+		\includegraphics[width=\textwidth]{SD-BEN-01.png}
 		\caption*{Sequence diagram di UC-BEN-01: Impostazione del limite d'uso giornaliero}
 	\end{figure}
 
@@ -1466,8 +1448,8 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 		\midrule
 		REQ-F-ACC-\textit{nn} & Account & Ciclo di vita del profilo utente: registrazione con credenziali univoche, autenticazione (inclusi sessione persistente e recupero della password), eliminazione del profilo e cancellazione permanente di tutti i dati e contenuti associati. \\
 		REQ-F-ADM-\textit{nn} & Amministrazione & Funzionalità riservate agli utenti con ruolo di admin: attribuzione del ruolo, eliminazione di post di qualsiasi utente e ban di utenti non-admin. Non comprende le azioni che un utente ordinario compie sui propri contenuti (CON) o sulle proprie relazioni (REL). \\
-		REQ-F-CON-\textit{nn} & Contenuti & Pubblicazione, modifica ed eliminazione dei post da parte del loro autore e salvataggio dei contenuti non ancora pubblicati come bozza. \\
-		REQ-F-REL-\textit{nn} & Relazioni & Gestione dei legami tra utenti (seguire e smettere di seguire) e visualizzazione, nel feed, dei contenuti degli utenti seguiti. \\
+		REQ-F-CON-\textit{nn} & Contenuti & Pubblicazione, modifica ed eliminazione dei post da parte del loro autore e salvataggio dei contenuti non ancora pubblicati come bozza e commenti ai post. \\
+		REQ-F-REL-\textit{nn} & Relazioni & Gestione dei legami tra utenti (seguire e smettere di seguire), blocco di altri utenti, ricerca dei profili tramite nickname e visualizzazione, nel feed, dei contenuti degli utenti seguiti. \\
 		REQ-F-BEN-\textit{nn} & Benessere digitale & Strumenti che l'utente utilizza attivamente per controllare il proprio uso della piattaforma: impostazione del limite d'uso giornaliero, avviso al suo superamento e consenso esplicito alle notifiche push. Si distinguono dai requisiti REQ-NF-USA che vietano i dark pattern: i primi descrivono funzionalità offerte all'utente, i secondi comportamenti che il sistema non deve adottare. \\
 	\end{xltabular}
 		\begin{xltabular}{\textwidth}{@{}L{3.2cm}L{2.9cm}Y@{}}
@@ -1503,7 +1485,7 @@ non deve mai comparire in chiaro nei log di sistema. REQ-NF-SEC-02 e REQ-NF-SEC-
 	Le due categorie sono collegate ma non sovrapponibili. Un obiettivo di privacy può richiedere misure di sicurezza: la riservatezza dei dati personali (REQ-NF-PRI-03) si realizza anche grazie alla cifratura del canale (REQ-NF-SEC-02). Tuttavia ciascuna può essere violata indipendentemente dall'altra:
 	\begin{itemize}
 		\item un sistema che raccoglie dati superflui ma li protegge in modo impeccabile è \emph{sicuro} ma viola la privacy (REQ-NF-PRI-01);
-		\item un sistema che raccoglie solo i dati strettamente necessari ma registra le password in chiaro nei log rispetta la minimizzazione ma viola la sicurezza (REQ-NF-SEC-02).
+		\item un sistema che raccoglie solo i dati strettamente necessari ma registra le password in chiaro nei log rispetta la minimizzazione ma viola la sicurezza (REQ-NF-SEC-04).
 	\end{itemize}
 	Mantenere distinte le due categorie permette quindi di attribuire senza ambiguità ogni difetto rilevato in fase di test al tipo di requisito che viola.
 
