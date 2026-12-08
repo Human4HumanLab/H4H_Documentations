@@ -85,7 +85,7 @@ Team identifier & C11 \\
 Team name & Human4Human \\
 Proponenti / PM & Lucageneroso Cammarota (LC); Giuseppe Sabetta (GS) \\
 Sponsor & SeSaLAB --- Filomena Ferrucci e Fabio Palomba \\
-Versione del documento & 1.2.0 \\
+Versione del documento & \docversion{} \\
 \bottomrule
 \end{tabularx}
 
@@ -208,7 +208,7 @@ L'obiettivo di \textit{Human 4 Human} è realizzare una piattaforma di comunicaz
 L'architettura software proposta per \textit{Human 4 Human} adotta uno stile architetturale \textbf{Three-tier}, che organizza il sistema in tre livelli distinti al fine di separare l'interfaccia utente, la logica applicativa e la gestione della persistenza dei dati:
 
 \begin{itemize}
-    \item \textbf{Interface Layer:} raccoglie i componenti di presentazione e gli oggetti \textit{Boundary} accessibili agli utenti tramite browser (desktop, tablet e smartphone), garantendo usabilità e accessibilità (DG-5) ed evitando meccanismi di \textit{dark pattern} quali scorrimento infinito o riproduzione automatica (DG-1).
+    \item \textbf{Interface Layer:} raccoglie i componenti di presentazione e gli oggetti \textit{Boundary} accessibili agli utenti tramite browser, garantendo usabilità e accessibilità (DG-5) ed evitando meccanismi di \textit{dark pattern} quali scorrimento infinito o riproduzione automatica (DG-1).
     \item \textbf{Application Logic Layer:} incapsula gli oggetti \textit{Control} ed \textit{Entity} responsabili dell'elaborazione delle richieste, dell'applicazione delle regole di dominio, della validazione dei dati e dei controlli di sicurezza (DG-3). Le funzionalità del sistema sono ripartite nei seguenti sottosistemi applicativi:
     \begin{itemize}
         \item \textit{Account Management \textbf{REQ-F-ACC}:} gestisce registrazione, autenticazione, sessioni, recupero credenziali ed eliminazione definitiva e irreversibile del profilo e di tutti i dati associati (DG-2).
@@ -216,6 +216,7 @@ L'architettura software proposta per \textit{Human 4 Human} adotta uno stile arc
         \item \textit{Relationship and Feed Management \textbf{REQ-F-REL}:} gestisce le relazioni tra utenti (\textit{follow}, \textit{unfollow}, blocco), la ricerca dei profili e la composizione del feed in ordine strettamente cronologico e finito, limitato ai soli utenti seguiti.
         \item \textit{Digital Wellbeing and Notification Management \textbf{REQ-F-BEN}:} gestisce l'impostazione del limite d'uso giornaliero, la generazione dell'avviso al suo superamento e il controllo del consenso esplicito per le notifiche push.
         \item \textit{Administration \textbf{REQ-F-ADM}:} gestisce le operazioni riservate agli amministratori, tra cui la rimozione di contenuti e il ban di utenti non-admin.
+        \item \textit{Configurazione:} definisce le regole di sicurezza trasversali a tutti i sottosistemi, ossia le pagine accessibili, la cifratura delle password e la protezione delle richieste inviate dai moduli (DG-3).
     \end{itemize}
     \item \textbf{Storage Layer:} gestisce la memorizzazione, il recupero e la cancellazione permanente dei dati persistenti (profili, credenziali cifrate, post, bozze, relazioni e limiti d'uso) mediante un database interno, senza cessione di dati a servizi di terze parti (DG-2).
 \end{itemize}
@@ -223,7 +224,7 @@ L'architettura software proposta per \textit{Human 4 Human} adotta uno stile arc
 Il flusso delle informazioni segue un modello richiesta-risposta su canale cifrato \textbf{HTTPS} (DG-3): l'utente interagisce con l'\textit{Interface Layer}, che inoltra le richieste all'\textit{Application Logic Layer}; quest'ultimo valida l'operazione, applica le regole di dominio e interroga o aggiorna lo \textit{Storage Layer}, restituendo infine l'esito all'interfaccia. La scomposizione dettagliata dei sottosistemi e la mappatura hardware/software sono approfondite nelle sottosezioni seguenti. Tale scelta progettuale rispetta la suddetta architettura \textbf{Three-Tier} per garantire una forte coesione e un basso accoppiamento tra i moduli, permettendoci di manutenere e modificare diversi livelli in modo indipendente.
 
 \subsection{Subsystem decomposition}
-Descrizione dei sottosistemi e delle loro interazioni per comprendere modularità, problemi, relazioni, interfacce...
+Il \textit{Component Diagram} mostra i componenti del sistema disposti sui tre livelli dell'architettura e raggruppati per area funzionale (Accesso, Account, Contenuti, Relazioni, Benessere digitale, Amministrazione e Configurazione), con le dipendenze tra di essi. Il \textit{Package Diagram} riporta la stessa scomposizione a livello di package: i package dell'interfaccia dipendono da quelli della logica applicativa, il package Account è condiviso da tutte le aree perché gestisce utenti e sessioni, e soltanto il package Storage accede al database.
 
 \begin{figure}[H]
     \centering
@@ -239,7 +240,7 @@ Descrizione dei sottosistemi e delle loro interazioni per comprendere modularit�
 \end{figure}
 
 \subsection{Hardware/software mapping}
-Descrizione della mappatura tra i componenti hardware e software del sistema.
+Il sistema è distribuito su tre nodi. Il \textit{Client Device} esegue nel browser le pagine HTML generate dal server. L'\textit{Application Server} esegue l'applicazione Spring Boot su Java Runtime Environment 17, inclusi i template Thymeleaf, e comunica con il client tramite HTTPS. Il \textit{Database Server} ospita il database MySQL, a cui l'applicazione accede tramite JDBC. Nella versione MVP, a scopo di sviluppo e test, si utilizza un database H2 in memoria all'interno dell'Application Server; il passaggio a MySQL richiede soltanto una modifica di configurazione.
 
 \begin{figure}[H]
     \centering
@@ -345,9 +346,9 @@ Gestisce gli strumenti attivi di benessere digitale, il controllo del tempo di u
   \newline \textit{Output:} conferma aggiornamento/rimozione oppure errore con mantenimento dello stato precedente. \newline \textit{Riferimenti:} \texttt{REQ-F-BEN-01}, \texttt{REQ-NF-USA-03}; DG-1, DG-4, DG-5. \\
   \textbf{Monitoraggio utilizzo e avviso superamento} & Tiene traccia della durata di utilizzo giornaliero dell'utente autenticato, confronta il tempo trascorso con il limite configurato e genera una notifica di avviso 5 minuti prima del raggiungimento della soglia. Al superamento mostra una schermata che avvisa che il limite impostato è stato raggiunto, con un pulsante che permette all'utente di posticipare la ricomparsa della schermata di 10 minuti.  \newline \textit{Input:} ID utente autenticato, tempo di sessione accumulato. 
   \newline \textit{Output:} stato utilizzo corrente ed eventuale schermata al superamento limite. \newline \textit{Riferimenti:} \texttt{REQ-F-BEN-02}, \texttt{REQ-NF-USA-06}; DG-1. \\
-  %\textbf{Gestione consenso e invio notifiche push} & Registra e consente di revocare con parità di passaggi il %consenso esplicito dell'utente alla ricezione di notifiche push. Ogni richiesta di invio notifica push viene %filtrata da questo servizio e bloccata in assenza di autorizzazione esplicita attiva. \newline \textit{Input / %Output:} ID utente, preferenza di consenso esplicito; oppure richiesta di notifica da recapitare / conferma stato %consenso ed esito invio (inviata o bloccata per mancato consenso). \newline \textit{Riferimenti:} \texttt{REQ-F-BEN-%03}, \texttt{REQ-NF-USA-03}, \texttt{REQ-NF-PRI-01,02}; DG-1, DG-2, DG-5. \\
-
-  %-- questa parte la lascio in decisione, vorrei lasciarla ma non so quanto senso abbia fare un sistema che filtri le notifiche e le blocchi in caso di mancata autorizzazione. In caso di mancanza di quest'ultima eviterei a prescindere di inviare le notifiche
+  \textbf{Gestione consenso e canale di notifica} & Registra e consente di revocare con parità di passaggi il consenso esplicito dell'utente alle notifiche push, e determina il canale con cui recapitare gli avvisi: notifica push solo in presenza di consenso attivo, altrimenti avviso mostrato esclusivamente all'interno dell'applicazione.
+  \newline \textit{Input:} ID utente, preferenza di consenso; oppure avviso da recapitare.
+  \newline \textit{Output:} conferma stato consenso; avviso recapitato sul canale consentito. \newline \textit{Riferimenti:} \texttt{REQ-F-BEN-03}, \texttt{REQ-NF-USA-03}, \texttt{REQ-NF-PRI-01,02}; DG-1, DG-2, DG-5. \\
   \bottomrule
 \end{tabularx}
 
@@ -377,8 +378,8 @@ Incapsula l'accesso al database interno di \projectname, fornendo servizi di per
   \toprule
   \hrow \hd{Servizio} & \hd{Descrizione e specifica} \\
   \midrule
-  \textbf{Persistenza account, credenziali e sessioni} & Memorizza, recupera e aggiorna i profili utente, gli hash delle password, i ruoli (\textit{admin}/utente), lo stato di ban, i token di reset e le sessioni (ordinarie o persistenti), garantendo il vincolo di univocità sull'indirizzo e-mail e la riservatezza dei dati. 
-  \newline \textit{Input:} record utente/credenziali/sessione o chiavi di ricerca.
+  \textbf{Persistenza account e credenziali} & Memorizza, recupera e aggiorna i profili utente, gli hash delle password, i ruoli (\textit{admin}/utente), lo stato di ban e i token di reset, garantendo il vincolo di univocità sull'indirizzo e-mail e la riservatezza dei dati. 
+  \newline \textit{Input:} record utente/credenziali o chiavi di ricerca.
   \newline \textit{Output:} record persistiti o esito operazione. \newline \textit{Riferimenti:} \texttt{REQ-F-ACC-01,02,05,06}, \texttt{REQ-F-ADM-01,03}, \texttt{REQ-NF-PRI-01,03}, \texttt{REQ-NF-SEC-04}; DG-2, DG-3. \\
   \textbf{Persistenza contenuti, media e bozze} & Archivia, aggiorna, recupera ed elimina post testuali, immagini validate (JPG/PNG), bozze private e commenti, associandoli al rispettivo autore. 
   \newline \textit{Input:} entità post/bozza/commento/media o identificativi. 
@@ -440,12 +441,11 @@ Il presente glossario definisce, in ordine di prima apparizione nel documento, i
   \textbf{Token di sessione} & Codice univoco generato dal sistema a seguito di un'autenticazione riuscita e gestito in modo trasparente dall'\textit{Interface Layer} per attestare l'identità dell'utente nelle richieste successive. \\
   \textbf{Token di reset} & Codice univoco, casuale, temporaneo e monouso generato dal sistema e incorporato nel link inviato via e-mail per autorizzare la reimpostazione della password. \\
   \textbf{Rollback} & Annullamento automatico di una transazione in caso di errore o interruzione, che ripristina lo stato coerente precedente del database evitando perdite o corruzione dei dati. \\
-  \textbf{Record} & Singola unità di dati strutturata memorizzata nel database (es.\ i dati di un account, di una sessione o di una relazione). \\
+  \textbf{Record} & Singola unità di dati strutturata memorizzata nel database (es.\ i dati di un account o di una relazione). \\
   \textbf{Query} & Interrogazione strutturata inviata al database dallo \textit{Storage Layer} per ricercare, filtrare, ordinare o aggiornare specifici insiemi di dati. \\
   \textbf{Paginazione} & Suddivisione dei risultati di una query (come i post del feed) in blocchi finiti e discreti, evitando lo scorrimento infinito e contenendo i tempi di risposta. \\
   \textbf{Esecuzione atomica} & Modalità di esecuzione di un'operazione complessa per cui essa viene completata interamente oppure annullata del tutto, senza mai lasciare i dati in uno stato parziale o inconsistente. \\
   \textbf{Transazione} & Sequenza di operazioni di lettura o scrittura sul database gestita come unità indivisibile, conclusa con un \textit{commit} in caso di successo o con un \textit{rollback} in caso di errore. \\
   \textbf{Commit} & Conferma definitiva di una transazione sullo \textit{Storage Layer}, che rende permanenti tutte le modifiche eseguite al suo interno. \\
 \end{longtable}
-\end{document}
 \end{document}
