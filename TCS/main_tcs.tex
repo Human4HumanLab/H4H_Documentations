@@ -221,6 +221,9 @@ eseguiti in modo indipendente simulando la sessione autenticata tramite stub/moc
   \item \textbf{Ambiente di esecuzione:} postazione desktop o laptop con browser aggiornato
     (Chrome o Firefox) dotato di DevTools per verificare la trasmissione su canale cifrato
     HTTPS e l'ispezione dei log applicativi.
+  \item \textbf{Canale cifrato:} le verifiche sul trasporto HTTPS (\code{REQ-NF-SEC-02},
+    priorità Media) si eseguono in un ambiente di staging con certificato configurato;
+    nell'ambiente locale di sviluppo, che utilizza HTTP, non sono applicabili.
   \item \textbf{Stub (simulazione della persistenza):} \emph{stub} in memoria del package
     \code{Storage}, inizializzato prima dell'esecuzione con un solo profilo di riferimento
     (nome Mario, cognome Rossi, nickname \code{mrossi}, e-mail \code{mario.rossi@example.com},
@@ -401,6 +404,9 @@ package di progetto, il test verifica i seguenti package e la loro collaborazion
     supporto ai cookie/storage di sessione, DevTools attivi e comunicazione su protocollo
     cifrato HTTPS (\code{REQ-NF-SEC-02}), oltre all'accesso ai log applicativi per verificare
     l'assenza di password in chiaro (\code{REQ-NF-SEC-04}).
+  \item \textbf{Canale cifrato:} le verifiche sul trasporto HTTPS (\code{REQ-NF-SEC-02},
+    priorità Media) si eseguono in un ambiente di staging con certificato configurato;
+    nell'ambiente locale di sviluppo, che utilizza HTTP, non sono applicabili.
   \item \textbf{Stub (simulazione della persistenza):} \emph{stub} in memoria del package
     \code{Storage}, inizializzato prima dell'esecuzione con esattamente due fixture di test:
     \begin{enumerate}
@@ -576,31 +582,24 @@ frame della sezione precedente.
 \subsection{Test Items}
 La presente sezione descrive gli elementi sottoposti a test, le dipendenze, i requisiti
 ambientali (inclusi \emph{stub} e \emph{driver}) e le procedure speciali per il caso d'uso
-\textbf{UC-CON-01: Pubblicazione post} (comprensivo del flusso alternativo di salvataggio bozza
-3a.1--3a.4 e del flusso di errore 3b definiti nel RAD), in coerenza con i requisiti
-\code{REQ-F-CON-01} (priorità Alta), \code{REQ-F-CON-04} (bozze, mantenuto come richiesto),
-e i requisiti non funzionali \code{REQ-NF-USA-02} (priorità Alta, WCAG~2.2 AA),
-\code{REQ-NF-USA-03}, \code{REQ-NF-USA-07} e \code{REQ-NF-PER-01}.
+\textbf{UC-CON-01: Pubblicazione post} (comprensivo del flusso di errore 3b definito nel RAD),
+in coerenza con il requisito \code{REQ-F-CON-01} (priorità Alta) e con i requisiti non
+funzionali \code{REQ-NF-USA-02} (priorità Alta, WCAG~2.2 AA) e \code{REQ-NF-USA-07}.
 
 \paragraph{Test items}
 In conformità alla suddivisione architetturale in \textbf{package} definita nel diagramma dei
 package di progetto, il test verifica i seguenti package e la loro collaborazione:
 \begin{itemize}
-  \item \textbf{Package \code{Accesso}}: espone la pagina principale (Home) con il pulsante di
-    accesso alla pubblicazione.
-  \item \textbf{Package \code{Contenuti}}: espone il form di pubblicazione, gli avvisi di
-    conferma/errore e la finestra di conferma uscita con opzioni «Salva come bozza» ed
-    «Elimina»; gestisce la
-    validazione del contenuto (assenza di contenuto vuoto e blocco dei formati non supportati
-    secondo \code{REQ-NF-USA-07}), la creazione e pubblicazione dell'entità \code{Post} (con
-    eventuale \code{Immagine} allegata) e il salvataggio, recupero o scarto dell'entità
-    \code{Bozza}.
-  \item \textbf{Package \code{Account}}: fornisce lo stato
-    dell'utente autenticato, verificando che la sessione appartenga a un account attivo e non
-    bannato.
-  \item \textbf{Package \code{Storage}}: gestisce la
-    memorizzazione, il recupero e la rimozione di post e bozze in memoria tramite \emph{stub}
-    durante la fase di test.
+  \item \textbf{Package \code{Accesso}}: espone la pagina principale (Home) con il pulsante
+    «Pubblica» di accesso alla pubblicazione.
+  \item \textbf{Package \code{Contenuti}}: espone il form di pubblicazione con il pulsante
+    «Invio» e gli avvisi di conferma o errore; gestisce la validazione del contenuto (assenza
+    di contenuto vuoto e blocco dei formati non supportati secondo \code{REQ-NF-USA-07}) e la
+    creazione e pubblicazione dell'entità \code{Post} (con eventuale \code{Immagine} allegata).
+  \item \textbf{Package \code{Account}}: fornisce lo stato dell'utente autenticato,
+    verificando che la sessione appartenga a un account attivo e non bannato.
+  \item \textbf{Package \code{Storage}}: gestisce la memorizzazione dei post in memoria tramite
+    \emph{stub} durante la fase di test.
 \end{itemize}
 
 \paragraph{Intercase dependencies}
@@ -615,10 +614,6 @@ In coerenza con la pianificazione in fasi del Test Plan (\textbf{Fase~2} e \text
   \item \textbf{Esecuzione parallela in Fase~3:} come stabilito dal Test Plan, \code{TC-CON-01}
     viene eseguito nella Fase~3 in parallelo ai casi di test dei package \code{Relazioni}
     (\code{TC-REL-01/02}) e \code{Benessere digitale} (\code{TC-BEN-01}).
-  \item \textbf{Indipendenza interna tramite stub:} grazie al pre-popolamento controllato dello
-    \emph{stub} di \code{Storage}, il caso di recupero bozza (\code{TC-CON-01-06}) è
-    eseguibile in modo autonomo senza dipendere dall'ordine di esecuzione rispetto al caso di
-    salvataggio bozza (\code{TC-CON-01-04}).
   \item \textbf{Propedeuticità verso altri casi d'uso:} i post pubblicati tramite
     \code{Contenuti} costituiscono i dati di ingresso per la verifica della visualizzazione nel
     feed dei follower (\code{REQ-F-REL-03}).
@@ -627,60 +622,49 @@ In coerenza con la pianificazione in fasi del Test Plan (\textbf{Fase~2} e \text
 \paragraph{Environmental needs}
 \begin{itemize}
   \item \textbf{Ambiente di esecuzione:} postazione desktop o laptop con browser aggiornato
-    (Chrome o Firefox) dotato di DevTools per il monitoraggio di rete/tempi e verifica
+    (Chrome o Firefox) dotato di DevTools per il monitoraggio di rete/tempi e la verifica di
     accessibilità.
   \item \textbf{Stub (simulazione dei package di supporto e persistenza):}
     \begin{itemize}
-      \item \emph{stub} in memoria del package \code{Storage} per la persistenza dei post e
-        delle bozze (inizialmente vuoto per i casi da \code{TC-CON-01-01} a \code{TC-CON-01-05}
-        e \code{TC-CON-01-07}; pre-popolato con una \code{Bozza} testuale per l'utente di test
-        in \code{TC-CON-01-06});
+      \item \emph{stub} in memoria del package \code{Storage} per la persistenza dei post,
+        vuoto prima di ogni caso di test;
       \item \emph{stub} / stato sessione pre-inizializzato del package \code{Account} con
         almeno un utente autenticato attivo (\code{bannato = false}).
     \end{itemize}
   \item \textbf{Driver (guida ed esecuzione dei test):} \emph{test driver} (harness di test o
     script di interazione UI) che guida le pagine dei package \code{Accesso} e
-    \code{Contenuti} verso la logica del package \code{Contenuti}, simulando le azioni dell'utente e verificando gli oracoli sullo stato
-    degli stub.
-  \item \textbf{File campione sul dispositivo di test:} almeno un'immagine in formato
-    supportato (es.\ \code{paesaggio.jpg}) e un file in formato non supportato
-    (es.\ \code{documento.pdf}).
+    \code{Contenuti} verso la logica del package \code{Contenuti}, simulando le azioni
+    dell'utente e verificando gli oracoli sullo stato degli stub.
+  \item \textbf{File campione sul dispositivo di test:} un'immagine in formato supportato
+    (\code{paesaggio.jpg}), un file in formato non supportato (\code{documento.pdf}) e un file
+    con estensione e tipo dichiarato JPG ma contenuto PDF (\code{foto.jpg}).
 \end{itemize}
 
 \paragraph{Special procedural requirements}
 \begin{itemize}
-  \item \textbf{Isolamento e ripristino dello stato degli stub:} al termine di ciascun caso di
+  \item \textbf{Isolamento e ripristino dello stato dello stub:} al termine di ciascun caso di
     test, il driver ripristina lo stato iniziale in memoria dello stub del package
     \code{Storage}, evitando interferenze tra prove successive.
-  \item \textbf{Verifica trasversale dei requisiti non funzionali (RAD):} in accordo con le
-    note post-sprint e fermo restando che nei \emph{Trade-Off} dell'SDD le prestazioni
-    (\code{DG-7}) sono subordinate a privacy e sicurezza (\code{DG-2}, \code{DG-3}), durante
-    la sessione di test si verifica trasversalmente che: (i) i file non supportati siano
-    bloccati (\code{REQ-NF-USA-07}); (ii) l'annullamento non richieda passaggi aggiuntivi
-    rispetto alla pubblicazione (\code{REQ-NF-USA-03}); (iii) interfaccia e messaggi siano
-    accessibili secondo WCAG~2.2 AA (\code{REQ-NF-USA-02}); (iv) i tempi di risposta
-    risultino compatibili con la soglia di 2 secondi al 95\textdegree{} percentile
-    (\code{REQ-NF-PER-01}).
+  \item \textbf{Verifica trasversale dei requisiti non funzionali (RAD):} durante la sessione
+    di test si verifica trasversalmente che (i) i file non supportati siano bloccati
+    (\code{REQ-NF-USA-07}) e (ii) interfaccia e messaggi siano accessibili secondo WCAG~2.2 AA
+    (\code{REQ-NF-USA-02}).
 \end{itemize}
 
 \subsection{Category Partition Analysis}
 Le tabelle seguenti riportano i parametri di input, gli oggetti dell'ambiente, le categorie e
 le relative scelte individuate mediante il metodo Category Partition a partire dalle
-specifiche di \code{UC-CON-01} e dagli scenari \code{SC-CON-01.1} e \code{SC-CON-01.2} del RAD.
+specifiche di \code{UC-CON-01}, dal requisito \code{REQ-F-CON-01}, da \code{REQ-NF-USA-07} e
+dallo scenario \code{SC-CON-01.1} del RAD.
 
-\textbf{Parametri:} testo del post, immagine (presenza e formato), azione utente nel form,
-scelta alla conferma di uscita.\\
-\textbf{Oggetti dell'ambiente:} database, \code{Account} (sessione
-autenticata), \code{Bozza}, \code{Post}.
+\textbf{Parametri:} testo del post, immagine (presenza e formato).\\
+\textbf{Oggetti dell'ambiente:} database, \code{Account} (sessione autenticata), \code{Post}.
 
 \begingroup\tabsetup
 \begin{longtable}{@{}p{2.8cm}p{2.8cm}p{\lastw{10.9cm}{8}}p{1.1cm}p{4.2cm}@{}}
   \toprule
   \rowcolor{h4hrow}\hd{Parametro} & \hd{Categoria} & \hd{Scelta} & \hd{Codice} & \hd{Vincolo} \\ \midrule
   \endhead
-  \cprow{Ambiente}{Stato bozza preesistente}{Nessuna bozza preesistente nel database}{BZ1}{}
-  \cprow{}{}{Bozza preesistente nel database}{BZ2}{\vinc{single}}
-  \midrule
   \cprow{Testo del post}{Contenuto testuale}{Testo assente (vuoto)}{TE1}{\vinc{property testo\_vuoto}}
   \cprow{}{}{Testo valido non vuoto}{TE2}{}
   \midrule
@@ -688,54 +672,45 @@ autenticata), \code{Bozza}, \code{Post}.
   \cprow{}{}{Immagine caricata (singola immagine)}{IM2}{\vinc{property has\_img}}
   \cprow{}{Formato immagine}{Formato supportato (JPG/PNG)}{FI1}{\vinc{if has\_img}}
   \cprow{}{}{Formato non supportato (diverso da JPG/PNG)}{FI2}{\vinc{if has\_img} \vinc{error}}
-  \midrule
-  \cprow{Azione utente nel form}{Azione utente}{Pressione pulsante «Invio» (pubblicazione)}{AZ1}{}
-  \cprow{}{}{Pressione pulsante «Indietro» (interruzione)}{AZ2}{\vinc{if NOT (testo\_vuoto AND no\_img)} \vinc{property uscita} \vinc{single}}
-  \midrule
-  \cprow{Scelta alla conferma di uscita}{Scelta conferma uscita}{Scelta «Salva come bozza»}{CU1}{\vinc{if uscita} \vinc{single}}
-  \cprow{}{}{Scelta «Elimina»}{CU2}{\vinc{if uscita} \vinc{single}}
+  \cprow{}{}{Tipo dichiarato JPG/PNG ma contenuto del file non corrispondente}{FI3}{\vinc{if has\_img} \vinc{error}}
   \bottomrule
 \end{longtable}
 \endgroup
 
 \textbf{Nota.} La condizione di utente autenticato è garantita come pre-condizione dalla
-dipendenza con la Fase~2 (package \code{Account}). Sono stati esclusi la distinzione
-ridondante tra JPG e PNG (accorpata in \code{FI1}) e il prodotto cartesiano delle opzioni di
-uscita su tutte le combinazioni di media, così da ottenere 7 test frame essenziali e ad alta
-coesione.
+dipendenza con la Fase~2 (package \code{Account}). È stata esclusa la distinzione ridondante
+tra JPG e PNG (accorpata in \code{FI1}), ottenendo 6 test frame essenziali.
 
 \subsection{Test Frames and Oracle}
 Dalla combinazione delle scelte della Category Partition, nel rispetto dei vincoli
-\vinc{property}, \vinc{if}, \vinc{single} ed \vinc{error}, derivano i seguenti 7 test frame
-univoci con il rispettivo oracolo atteso.
+\vinc{property}, \vinc{if} ed \vinc{error}, derivano i seguenti 6 test frame univoci con il
+rispettivo oracolo atteso.
 
 \begingroup\tabsetup
 \begin{longtable}{@{}p{2.7cm}p{2.7cm}p{3.0cm}p{\lastw{8.4cm}{6}}@{}}
   \toprule
   \rowcolor{h4hrow}\hd{Test frame} & \hd{Test case} & \hd{Combinazione di scelte} & \hd{Oracolo} \\ \midrule
   \endhead
-  \tfrow{TF-CON-01-01}{TC-CON-01-01}{BZ1, TE1, IM1, AZ1}{Il sistema rileva che il contenuto è vuoto, mostra un messaggio di errore e mantiene l'utente sul form di pubblicazione; nessun post viene salvato nel database.}
-  \tfrow{TF-CON-01-02}{TC-CON-01-02}{BZ1, TE2, IM1, AZ1}{Il sistema pubblica il post testuale nel database, mostra un messaggio di conferma e reindirizza l'utente alla pagina principale; il post è visibile sul profilo.}
-  \tfrow{TF-CON-01-03}{TC-CON-01-03}{BZ1, TE2, IM2, FI1, AZ1}{Il sistema pubblica il post con immagine in formato supportato e didascalia nel database, mostra un messaggio di conferma e reindirizza alla pagina principale; il post è visibile sul profilo.}
-  \tfrow{TF-CON-01-04}{TC-CON-01-04}{BZ1, TE2, IM1, AZ2, CU1}{Il sistema salva il contenuto come bozza nel database e reindirizza alla pagina principale senza passaggi aggiuntivi rispetto alla pubblicazione; la bozza non compare nel profilo né nel feed ed è recuperabile al successivo accesso.}
-  \tfrow{TF-CON-01-05}{TC-CON-01-05}{BZ1, TE2, IM1, AZ2, CU2}{Il sistema scarta il contenuto inserito e reindirizza alla pagina principale con parità di passaggi rispetto alla pubblicazione; nessun post né alcuna bozza vengono memorizzati nel database.}
-  \tfrow{TF-CON-01-06}{TC-CON-01-06}{BZ2, TE2, IM1, AZ1}{All'apertura del form il sistema mostra il messaggio «Bozza recuperata» e carica il testo salvato dal database; al completamento e invio pubblica il post, rimuove la bozza pendente, mostra la conferma e reindirizza alla pagina principale.}
-  \tfrow{TF-CON-01-07}{TC-CON-01-07}{BZ1, TE2, IM2, FI2, AZ1}{Il sistema blocca la pubblicazione del file non supportato (diverso da JPG/PNG), mostra un avviso di errore, rimuove il file allegato e mantiene l'utente sul form; nessun post viene memorizzato nel database.}
+  \tfrow{TF-CON-01-01}{TC-CON-01-01}{TE1, IM1}{Il sistema rileva che il contenuto è vuoto, mostra un messaggio di errore e mantiene l'utente sul form di pubblicazione; nessun post viene salvato nel database.}
+  \tfrow{TF-CON-01-02}{TC-CON-01-02}{TE2, IM1}{Il sistema pubblica il post testuale nel database, mostra un messaggio di conferma e reindirizza l'utente alla pagina principale; il post è visibile nel feed dei follower.}
+  \tfrow{TF-CON-01-03}{TC-CON-01-03}{TE1, IM2, FI1}{Il sistema pubblica il post con la sola immagine in formato supportato nel database, mostra un messaggio di conferma e reindirizza alla pagina principale; il post è visibile sul profilo.}
+  \tfrow{TF-CON-01-04}{TC-CON-01-04}{TE2, IM2, FI1}{Il sistema pubblica il post con immagine in formato supportato e didascalia nel database, mostra un messaggio di conferma e reindirizza alla pagina principale; il post è visibile sul profilo.}
+  \tfrow{TF-CON-01-05}{TC-CON-01-05}{TE2, IM2, FI2}{Il sistema blocca la pubblicazione del file non supportato, mostra un avviso di errore sul formato, rimuove il file allegato e mantiene l'utente sul form; nessun post viene memorizzato nel database.}
+  \tfrow{TF-CON-01-06}{TC-CON-01-06}{TE2, IM2, FI3}{Il sistema rileva che il contenuto del file non corrisponde al tipo dichiarato, mostra un avviso di errore sul formato, rimuove il file allegato e mantiene l'utente sul form; nessun post viene memorizzato nel database.}
   \bottomrule
 \end{longtable}
 \endgroup
 
 \subsection{Test Cases}
-Di seguito sono specificati in dettaglio tutti i casi di test derivati dai 7 test frame della
+Di seguito sono specificati in dettaglio tutti i casi di test derivati dai 6 test frame della
 sezione precedente.
 
 \newcommand{\conopen}[1]{\item #1, utente autenticato (sessione attiva in \code{Account}), dalla pagina principale clicca sul pulsante «Pubblica».
   \item Il sistema reindirizza #1 al form di pubblicazione (package \code{Contenuti}).}
-\newcommand{\conback}[1]{Il sistema mostra l'avviso di conferma uscita con i pulsanti «Salva come bozza» ed «Elimina».}
-\newcommand{\connodraft}{L'utente autenticato dispone di una sessione valida nel package \code{Account} e non possiede bozze salvate nel database}
+\newcommand{\conpre}{L'utente autenticato dispone di una sessione valida nel package \code{Account} e si trova sulla pagina principale; lo stub di \code{Storage} non contiene post.}
 
 \tcase{TC-CON-01-01}{Pubblicazione di un contenuto vuoto}{TF-CON-01-01}{REQ-F-CON-01}
-{\connodraft{} e intende pubblicare un nuovo post.}
+{\conpre}
 {Testo: (vuoto). Immagine (file): (nessun file caricato).}
 {\begin{enumerate}
   \conopen{Alberto}
@@ -743,10 +718,10 @@ sezione precedente.
   \item Alberto clicca sul pulsante «Invio».
   \item Il package \code{Contenuti} verifica la validità del contenuto e rileva che il post è privo sia di testo sia di immagine.
 \end{enumerate}}
-{Il sistema rileva che il contenuto è vuoto, mostra un messaggio di errore e mantiene Alberto sul form di pubblicazione; nessun post viene memorizzato nel database.}{}
+{Il sistema mostra il messaggio «Inserire un testo oppure caricare un'immagine» e mantiene Alberto sul form di pubblicazione; nessun post viene memorizzato nel database.}{}
 
 \tcase{TC-CON-01-02}{Pubblicazione di un post testuale}{TF-CON-01-02}{REQ-F-CON-01}
-{\connodraft{} e intende pubblicare un post testuale.}
+{\conpre}
 {Testo: «Tantissimi auguri a mio zio che oggi compie 67 anni!!». Immagine (file): (nessun file caricato).}
 {\begin{enumerate}
   \conopen{Giulia}
@@ -756,55 +731,30 @@ sezione precedente.
 \end{enumerate}}
 {Il sistema pubblica il post testuale nel database, mostra un messaggio di conferma e reindirizza Giulia alla pagina principale; il post risulta visibile sul profilo.}{}
 
-\tcase{TC-CON-01-03}{Pubblicazione di un post con immagine supportata e didascalia}{TF-CON-01-03}{REQ-F-CON-01}
-{\connodraft{} e intende pubblicare un'immagine con didascalia (rif.\ SC-CON-01.1).}
+\tcase{TC-CON-01-03}{Pubblicazione di un post con sola immagine supportata}{TF-CON-01-03}{REQ-F-CON-01, REQ-NF-USA-07}
+{\conpre}
+{Testo: (vuoto). Immagine (file): \code{paesaggio.jpg} (formato supportato JPG/PNG).}
+{\begin{enumerate}
+  \conopen{Alberto}
+  \item Alberto carica l'immagine in formato supportato lasciando vuoto il campo testo.
+  \item Alberto clicca sul pulsante «Invio».
+  \item Il package \code{Contenuti} verifica che il formato dell'immagine sia supportato e salva il nuovo \code{Post} con l'\code{Immagine} nel database.
+\end{enumerate}}
+{Il sistema pubblica il post con la sola immagine nel database, mostra un messaggio di conferma e reindirizza Alberto alla pagina principale; il post risulta visibile sul profilo.}{}
+
+\tcase{TC-CON-01-04}{Pubblicazione di un post con immagine supportata e didascalia}{TF-CON-01-04}{REQ-F-CON-01, REQ-NF-USA-07}
+{\conpre{} Rif.\ SC-CON-01.1.}
 {Testo: «My View». Immagine (file): \code{paesaggio.jpg} (formato supportato JPG/PNG).}
 {\begin{enumerate}
   \conopen{Alberto}
-  \item Alberto carica un'immagine in formato supportato e inserisce la didascalia.
+  \item Alberto carica l'immagine in formato supportato e inserisce la didascalia.
   \item Alberto clicca sul pulsante «Invio».
   \item Il package \code{Contenuti} verifica che testo e formato dell'immagine siano validi e salva il nuovo \code{Post} con l'\code{Immagine} nel database.
 \end{enumerate}}
 {Il sistema pubblica il post con immagine e didascalia nel database, mostra un messaggio di conferma e reindirizza Alberto alla pagina principale; il post risulta visibile sul profilo.}{}
 
-\tcase{TC-CON-01-04}{Salvataggio come bozza di un contenuto}{TF-CON-01-04}{REQ-F-CON-04, REQ-NF-USA-03}
-{\connodraft{} e intende comporre un post testuale.}
-{Testo: «Il mio film preferito di Aldo Giovanni e Giacomo è.». Immagine (file): (nessun file caricato).}
-{\begin{enumerate}
-  \conopen{Giovanna}
-  \item Giovanna inserisce il testo parziale del post nel form.
-  \item Non ricordando il nome del film, Giovanna clicca sul pulsante «Indietro» per tornare alla pagina principale.
-  \item \conback{}
-  \item Giovanna seleziona l'opzione «Salva come bozza».
-\end{enumerate}}
-{Il sistema salva il contenuto come \code{Bozza} nel database e reindirizza Giovanna alla pagina principale senza passaggi aggiuntivi rispetto alla pubblicazione (\code{REQ-NF-USA-03}); la bozza non compare nel profilo né nel feed.}{}
-
-\tcase{TC-CON-01-05}{Scarto di un contenuto alla conferma di uscita}{TF-CON-01-05}{REQ-F-CON-01, REQ-NF-USA-03}
-{\connodraft{} e apre il form di pubblicazione.}
-{Testo: «Mi mancano la mia ex Giovanna e la sua passione per Aldo Giovanni e Giacomo.». Immagine (file): (nessun file caricato).}
-{\begin{enumerate}
-  \conopen{Marco}
-  \item Marco inserisce i dati indicati nel form.
-  \item Marco decide di non pubblicare il pensiero e clicca sul pulsante «Indietro» per tornare alla pagina principale.
-  \item \conback{}
-  \item Marco seleziona l'opzione «Elimina».
-\end{enumerate}}
-{Il sistema scarta il contenuto inserito e reindirizza Marco alla pagina principale con parità di passaggi rispetto alla pubblicazione (\code{REQ-NF-USA-03}); nessun post né alcuna bozza vengono salvati nel database.}{}
-
-\tcase{TC-CON-01-06}{Recupero di una bozza preesistente e pubblicazione}{TF-CON-01-06}{REQ-F-CON-04, REQ-F-CON-01}
-{L'utente autenticato dispone di una sessione valida nel package \code{Account} e possiede una \code{Bozza} testuale preesistente nel database ( es.\ «Oggi ho comprato un nuovo vaso di fiori per il balcone, il loro nome scientifico è », rif.\ SC-CON-01.2).}
-{Testo (dopo il completamento della bozza recuperata): «Oggi ho comprato un nuovo vaso di fiori per il balcone, il loro nome scientifico è Lavandula angustifolia.». Immagine (file): (nessun file caricato).}
-{\begin{enumerate}
-  \item Giovanna, utente autenticata, dalla pagina principale clicca sul pulsante «Pubblica».
-  \item Il package \code{Contenuti} rileva la \code{Bozza} preesistente nel database, mostra il messaggio «Bozza recuperata» e apre il form precompilato con il testo salvato.
-  \item Giovanna completa il testo recuperato inserendo il contenuto finale.
-  \item Giovanna clicca sul pulsante «Invio».
-  \item Il package \code{Contenuti} verifica la validità del contenuto, salva il nuovo \code{Post} nel database e rimuove la \code{Bozza} completata.
-\end{enumerate}}
-{All'apertura del form viene mostrato il messaggio «Bozza recuperata» con il testo preesistente caricato; all'invio il sistema pubblica il post nel database, rimuove la bozza pendente, mostra il messaggio di conferma e reindirizza Giovanna alla pagina principale; il post è visibile sul profilo.}{}
-
-\tcase{TC-CON-01-07}{Pubblicazione con file in formato non supportato}{TF-CON-01-07}{REQ-NF-USA-07; flusso di errore 3b di UC-CON-01}
-{\connodraft{} e intende pubblicare un post con file allegato (rif.\ REQ-NF-USA-07 e flusso di errore 3b di UC-CON-01).}
+\tcase{TC-CON-01-05}{Pubblicazione con file in formato non supportato}{TF-CON-01-05}{REQ-NF-USA-07; flusso di errore 3b di UC-CON-01}
+{\conpre{} Rif.\ SC-CON-01.2.}
 {Testo: «Appunti della riunione di oggi.». Immagine (file): \code{documento.pdf} (formato PDF, non supportato).}
 {\begin{enumerate}
   \conopen{Giuseppe}
@@ -812,7 +762,18 @@ sezione precedente.
   \item Giuseppe clicca sul pulsante «Invio».
   \item Il package \code{Contenuti} verifica il formato del file caricato e rileva che non corrisponde ai tipi supportati (JPG/PNG).
 \end{enumerate}}
-{Il sistema blocca la pubblicazione del file non supportato (\code{REQ-NF-USA-07}), mostra un avviso di errore comunicando all'utente il tipo di file errato, rimuove il file allegato e mantiene Giuseppe sul form di pubblicazione; nessun post viene memorizzato nel database.}{}
+{Il sistema blocca la pubblicazione del file non supportato (\code{REQ-NF-USA-07}), mostra il messaggio «Formato Errato», rimuove il file allegato e mantiene Giuseppe sul form di pubblicazione; nessun post viene memorizzato nel database.}{}
+
+\tcase{TC-CON-01-06}{Pubblicazione con file mascherato da immagine}{TF-CON-01-06}{REQ-NF-USA-07; flusso di errore 3b di UC-CON-01}
+{\conpre}
+{Testo: «Foto della gita». File: \code{foto.jpg}, dichiarato come immagine JPG ma con contenuto PDF.}
+{\begin{enumerate}
+  \conopen{Giuseppe}
+  \item Giuseppe inserisce il testo e carica il file.
+  \item Giuseppe clicca sul pulsante «Invio».
+  \item Il package \code{Contenuti} rileva che il contenuto del file non corrisponde al tipo dichiarato.
+\end{enumerate}}
+{Il sistema blocca la pubblicazione (\code{REQ-NF-USA-07}), mostra il messaggio «Formato Errato», rimuove il file allegato e mantiene Giuseppe sul form di pubblicazione; nessun post viene memorizzato nel database.}{}
 
 % =====================================================================
 %  5. UC-REL-01
@@ -865,14 +826,19 @@ package di progetto, il test verifica i seguenti package e la loro collaborazion
         (\code{marcorus4}, richiedente), B (\code{cbianchi12}, target esistente) e C
         (\code{lverdi99}, target esistente che ha bloccato A), con nessuna relazione di follow
         attiva prima di ogni test, tranne in \code{TC-REL-01-02} dove è pre-popolata la
-        relazione \code{marcorus4}\RA \code{cbianchi12};
+        relazione \code{marcorus4}\RA \code{cbianchi12}; per \code{TC-REL-01-08} lo stub
+        contiene inoltre la relazione \code{marcorus4}\RA \code{cbianchi12} e almeno un post
+        pubblicato da \code{cbianchi12} e uno da \code{lverdi99};
       \item \emph{stub/mock} del package \code{Account} con sessione autenticata attiva per
         l'utente A (\code{marcorus4}).
     \end{itemize}
   \item \textbf{Driver (guida ed esecuzione dei test):} \emph{test driver} (harness di test o
     script di interazione UI) che guida le pagine dei package \code{Accesso} e
     \code{Relazioni} verso la logica del package \code{Relazioni}, verificando lo stato visivo e lo stato in memoria dello stub di
-    \code{Storage}.
+    \code{Storage}. In \code{TC-REL-01-02} il driver invia la richiesta di follow direttamente
+    alla logica del package \code{Relazioni}: dall'interfaccia il caso non è riproducibile,
+    perché per un utente già seguito la scheda profilo mostra il pulsante «Segui già», che
+    avvia l'unfollow (\code{UC-REL-02}).
 \end{itemize}
 
 \paragraph{Special procedural requirements}
@@ -882,8 +848,8 @@ package di progetto, il test verifica i seguenti package e la loro collaborazion
 \end{itemize}
 
 \subsection{Category Partition Analysis}
-\textbf{Parametri:} Target, Relazione.\\
-\textbf{Oggetti dell'ambiente:} database (utenti e relazioni).
+\textbf{Parametri:} Target, Relazione, nickname cercato.\\
+\textbf{Oggetti dell'ambiente:} database (utenti, relazioni e post).
 
 Target si riferisce all'utente che si intende seguire e sarà presente in due categorie:
 occorre verificare se tale target esista e se quest'ultimo non abbia bloccato chi lo vuole
@@ -895,29 +861,41 @@ seguire.
   \rowcolor{h4hrow}\hd{Parametro} & \hd{Categoria} & \hd{Scelta} & \hd{Codice} & \hd{Vincolo} \\ \midrule
   \endhead
   \cprow{Target}{Esistenza}{Account non esistente}{ES1}{\vinc{error}}
-  \cprow{}{}{Account esistente}{ES2}{\vinc{property TARGET\_OK}}
-  \cprow{}{Target bloccato}{Utente bloccato da Target}{BL1}{\vinc{if TARGET\_OK} \vinc{error}}
-  \cprow{}{}{Utente non bloccato da Target}{BL2}{\vinc{if TARGET\_OK} \vinc{property FOLLOW\_OK}}
+  \cprow{}{}{Account esistente}{ES2}{\vinc{property TARGET\_ESISTE}}
+  \cprow{}{Target bloccato}{Utente bloccato da Target}{BL1}{\vinc{if TARGET\_ESISTE} \vinc{error}}
+  \cprow{}{}{Utente non bloccato da Target}{BL2}{\vinc{if TARGET\_ESISTE} \vinc{property NON\_BLOCCATO}}
   \midrule
-  \cprow{Relazione utenti}{Stato attuale}{Già seguito}{RE1}{\vinc{if FOLLOW\_OK} \vinc{error}}
-  \cprow{}{}{Non seguito}{RE2}{\vinc{if FOLLOW\_OK}}
+  \cprow{Relazione utenti}{Stato attuale}{Già seguito}{RE1}{\vinc{if NON\_BLOCCATO} \vinc{error}}
+  \cprow{}{}{Non seguito}{RE2}{\vinc{if NON\_BLOCCATO}}
+  \midrule
+  \cprow{Nickname cercato}{Esito della ricerca}{Nessun account corrispondente (flusso 1a)}{RI2}{\vinc{single}}
+  \cprow{}{}{Account corrispondente che ha bloccato il richiedente (flusso 1b)}{RI3}{\vinc{single}}
+  \midrule
+  \cprow{Target (ambiente)}{Accesso alla scheda profilo}{Target che ha bloccato il richiedente (flusso 3b)}{BP1}{\vinc{single}}
+  \midrule
+  \cprow{Feed (ambiente)}{Composizione del feed}{Post di utenti seguiti e non seguiti presenti nel database}{FD1}{\vinc{single}}
   \bottomrule
 \end{longtable}
 \endgroup
 
 \subsection{Test Frames and Oracle}
-L'applicazione dei vincoli produce 4 test frame: 1 con esito positivo e 3 di errore, uno per
-ciascuna scelta marcata \vinc{error}.
+L'applicazione dei vincoli produce 8 test frame: 1 con esito positivo, 3 di errore (uno per
+ciascuna scelta marcata \vinc{error}) e 4 dedicati alle scelte \vinc{single} relative alla
+ricerca, all'accesso alla scheda profilo e al feed.
 
 \begingroup\tabsetup
 \begin{longtable}{@{}p{2.7cm}p{2.7cm}p{3.8cm}p{\lastw{9.2cm}{6}}@{}}
   \toprule
   \rowcolor{h4hrow}\hd{Test frame} & \hd{Test case} & \hd{Combinazione di scelte} & \hd{Oracolo} \\ \midrule
   \endhead
-  \tfrow{TF-REL-01-01}{TC-REL-01-01}{ES2, BL2, RE2. Account esistente, non seguito e da cui non si è bloccati.}{Salvataggio riuscito. Messaggio di avvenuta operazione; target seguito; il bottone «Segui» diventa «Segui già»; nuova relazione presente nel database.}
-  \tfrow{TF-REL-01-02}{TC-REL-01-02}{ES2, BL2, RE1. Utente target già seguito.}{Messaggio di errore perché l'utente è già seguito; nessuna relazione duplicata; il pulsante resta «Segui già».}
+  \tfrow{TF-REL-01-01}{TC-REL-01-01}{ES2, BL2, RE2. Account esistente, non seguito e da cui non si è bloccati.}{Relazione creata; il target risulta seguito; il bottone «Segui» diventa «Segui già»; nuova relazione presente nel database.}
+  \tfrow{TF-REL-01-02}{TC-REL-01-02}{ES2, BL2, RE1. Utente target già seguito.}{Operazione rifiutata dal package \code{Relazioni} perché l'utente è già seguito; nessuna relazione duplicata (verifica eseguita dal driver).}
   \tfrow{TF-REL-01-03}{TC-REL-01-03}{ES1. L'utente target non esiste più.}{Operazione rifiutata; errore segnalato tramite messaggio; nessuna relazione creata.}
   \tfrow{TF-REL-01-04}{TC-REL-01-04}{ES2, BL1. L'utente target ha bloccato l'utente che sta provando a seguirlo.}{Messaggio di errore motivato dal blocco; operazione rifiutata; nessuna nuova relazione (nel database esiste già la relazione «Bloccato» tra i due utenti).}
+  \tfrow{TF-REL-01-05}{TC-REL-01-05}{RI2. Il nickname cercato non corrisponde ad alcun account.}{Al posto della lista il sistema mostra l'avviso che non esiste alcun account con quel nome utente; nessuna scrittura nel database.}
+  \tfrow{TF-REL-01-06}{TC-REL-01-06}{RI3. L'account cercato ha bloccato l'utente che effettua la ricerca.}{L'account bloccante non compare tra i risultati; il sistema mostra l'avviso che non esiste alcun account con quel nome utente; nessuna scrittura nel database.}
+  \tfrow{TF-REL-01-07}{TC-REL-01-07}{BP1. L'utente apre la scheda profilo di un account che lo ha bloccato.}{Il profilo non viene mostrato; il sistema segnala che l'account non è disponibile; nessuna relazione creata o modificata.}
+  \tfrow{TF-REL-01-08}{TC-REL-01-08}{FD1. Feed con post di un utente seguito e di uno non seguito.}{Il feed della pagina principale mostra solo i post dell'utente seguito, in ordine cronologico dal più recente; nessun post dell'utente non seguito (\code{REQ-NF-FUN-01}).}
   \bottomrule
 \end{longtable}
 \endgroup
@@ -944,10 +922,11 @@ specificità e l'oracolo.
 
 \tcase{TC-REL-01-02}{Follow di un utente già seguito}{TF-REL-01-02}{\relreq}{\relpre{} Nel database esiste già la relazione marcorus4\RA cbianchi12.}
 {\relref}
-{\relflow
-
-\textit{Flusso alternativo:} l'utente può accedere alla scheda profilo anche dalla pagina principale (REQ-NF-FUN-01).}
-{Messaggio di errore; il pulsante mostra ancora «Segui già» e nel database resta una sola relazione marcorus4\RA cbianchi12.}{}
+{\begin{enumerate}
+  \item Tramite il driver di test, inviare al package \code{Relazioni} una richiesta di follow da marcorus4 verso cbianchi12.
+  \item Osservare l'esito restituito e verificare lo stato dello stub di \code{Storage}.
+\end{enumerate}}
+{Il package \code{Relazioni} rifiuta l'operazione segnalando che l'utente è già seguito; nel database resta una sola relazione marcorus4\RA cbianchi12.}{}
 
 \tcase{TC-REL-01-03}{Follow di un utente target non esistente}{TF-REL-01-03}{\relreq}{\relpre}
 {Nickname utente A (utente che segue): marcorus4; nickname target inesistente: utente\_inesistente.}
@@ -958,6 +937,37 @@ specificità e l'oracolo.
 {Nickname utente A (utente che segue): marcorus4; nickname utente C (utente target che ha bloccato A): lverdi99.}
 {\relflow}
 {Operazione rifiutata; errore segnalato; nessuna relazione creata; relazione di blocco lverdi99\RA marcorus4 mantenuta nel database.}{}
+
+\tcase{TC-REL-01-05}{Ricerca di un nickname inesistente}{TF-REL-01-05}{UC-REL-01 (flusso 1a); REQ-F-REL-05}{\relpre}
+{Nickname utente A (utente che cerca): marcorus4; nickname cercato: utente\_inesistente.}
+{\begin{enumerate}
+  \item L'utente seleziona la ricerca utenti.
+  \item L'utente inserisce il nickname indicato nella barra di ricerca.
+\end{enumerate}}
+{Al posto della lista dei risultati il sistema mostra il messaggio «Non esiste alcun account con questo nome utente.»; nessuna scrittura nel database.}{}
+
+\tcase{TC-REL-01-06}{Ricerca di un account che ha bloccato il richiedente}{TF-REL-01-06}{UC-REL-01 (flusso 1b); REQ-F-REL-04, REQ-F-REL-05}{\relpre{} Pre-requisito nel database: relazione di blocco lverdi99\RA marcorus4.}
+{Nickname utente A (utente che cerca): marcorus4; nickname cercato: lverdi99.}
+{\begin{enumerate}
+  \item L'utente seleziona la ricerca utenti.
+  \item L'utente inserisce il nickname indicato nella barra di ricerca.
+\end{enumerate}}
+{L'account lverdi99 non compare tra i risultati e il sistema mostra il messaggio «Non esiste alcun account con questo nome utente.»; nessuna scrittura nel database.}{}
+
+\tcase{TC-REL-01-07}{Accesso alla scheda profilo di un account che ha bloccato il richiedente}{TF-REL-01-07}{UC-REL-01 (flusso 3b); REQ-F-REL-04}{\relpre{} Pre-requisito nel database: relazione di blocco lverdi99\RA marcorus4.}
+{Nickname utente A: marcorus4; profilo richiesto: lverdi99 (tramite collegamento diretto alla scheda profilo).}
+{\begin{enumerate}
+  \item L'utente apre la scheda profilo di lverdi99 tramite il collegamento diretto, come se il blocco fosse avvenuto dopo la visualizzazione dei risultati di ricerca.
+\end{enumerate}}
+{La scheda profilo non viene mostrata e il sistema visualizza il messaggio «Account non disponibile.»; nessuna relazione viene creata o modificata.}{}
+
+\tcase{TC-REL-01-08}{Feed composto dai soli utenti seguiti}{TF-REL-01-08}{REQ-F-REL-03, REQ-NF-FUN-01}{L'utente dispone di una sessione autenticata nel package \code{Account} (stub). Nel database marcorus4 segue cbianchi12 e non segue lverdi99; entrambi hanno pubblicato almeno un post.}
+{Nickname utente A: marcorus4.}
+{\begin{enumerate}
+  \item L'utente apre la pagina principale.
+  \item Osservare i post mostrati nel feed.
+\end{enumerate}}
+{Il feed mostra soltanto i post di cbianchi12, ordinati dal più recente al meno recente; nessun post di lverdi99 compare nel feed.}{}
 
 % =====================================================================
 %  6. UC-REL-02
