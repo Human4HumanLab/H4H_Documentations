@@ -12,6 +12,8 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{tikz}
+\usepackage{multimedia}
+\usepackage{hyperref}
 
 \graphicspath{{./}{images/}}
 
@@ -186,11 +188,11 @@
 
 % ---------- 6. Use case model ----------
 \diagframe{Use Case Model}{UseCaseLivello0.png}
-\diagframe{Use Case Model: Accesso (ACC)}{UC_ACC.png}
-\diagframe{Use Case Model: Contenuti (CON)}{UC_CON.png}
-\diagframe{Use Case Model: Relazioni (REL)}{UC_REL.png}
-\diagframe{Use Case Model: Benessere digitale (BEN)}{UC_BEN.png}
-\diagframe{Use Case Model: Amministrazione (ADM)}{UC_ADM.png}
+\diagframe{Use Case Model: Accesso (ACC)}{ucm_acc.png}
+\diagframe{Use Case Model: Contenuti (CON)}{ucm_con.png}
+\diagframe{Use Case Model: Relazioni (REL)}{ucm_rel.png}
+\diagframe{Use Case Model: Benessere digitale (BEN)}{ucm_ben.png}
+\diagframe{Use Case Model: Amministrazione (ADM)}{ucm_adm.png}
 
 % ---------- 7. Descrizione dello use case ----------
 \begin{frame}{UC-CON-01: Pubblicazione post}
@@ -224,7 +226,7 @@
   \end{columns}
 \end{frame}
 
-\diagframe{UC-CON-01: Activity Diagram}{AD_UC_CON_01.png}
+\diagframe{UC-CON-01: Activity Diagram}{activity_con01.jpeg}
 
 % ---------- 8. Oggetti BCE ----------
 \begin{frame}{UC-CON-01: oggetti Boundary, Control, Entity}
@@ -343,9 +345,9 @@
       \end{column}
     \end{columns}
   \end{frame}}
-\screens{screen_home.png}{Home e feed dei seguiti}{screen_pubblicazione.png}{Form di pubblicazione}
-\screens{screen_post.png}{Post pubblicato}{screen_errore.png}{File non supportato: «Formato Errato»}
-\screens{screen_profilo.png}{Profilo di un altro utente}{screen_limite.png}{Limite d'uso giornaliero}
+\screens{Home_seguito.png}{Home e feed dei seguiti}{pubblica.png}{Form di pubblicazione}
+\screens{screen_post.png}{Post pubblicato}{formatoerrato.png}{File non supportato: «Formato Errato»}
+\screens{screen_profilo.png}{Profilo di un altro utente}{Iltuotempo.png}{Limite d'uso giornaliero}
 
 % ---------- 15. Stima del tempo ----------
 % TODO: ore indicative di ciascuno (sostituire i trattini)
@@ -397,6 +399,22 @@
 \appendix
 \begin{frame}[plain]
   \centering{\LARGE\bfseries\color{gray} Backup slides}
+\end{frame}
+
+\appendix
+\begin{frame}[plain]{Video dimostrativo}
+  \begin{center}
+    \colorbox{h4hlight}{%
+      \parbox[c][0.45\textheight][c]{0.72\linewidth}{%
+        \centering
+        {\Large\bfseries\textcolor{h4hblue}{Video dimostrativo}}\\[0.6em]
+        {\small\ttfamily Demo S}\\[1.2em]
+        \href{run:video/demo.mp4}{%
+          \colorbox{h4hblue}{\textcolor{white}{\bfseries\strut\quad Apri video\quad}}%
+        }
+      }%
+    }
+  \end{center}
 \end{frame}
 
 \diagframe{UC-ACC-01: Sequence Diagram}{SD-ACC-01.png}
