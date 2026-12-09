@@ -1,0 +1,436 @@
+% !TEX program = pdflatex
+% Presentazione finale H4H (team C11) -- 11/12/2026
+% Le immagini mancanti compaiono come riquadri segnaposto con il nome del file:
+% basta copiare il file nella stessa cartella del .tex (o in images/) e ricompilare.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+
+\graphicspath{{./}{images/}}
+
+% ---------- Stile ----------
+\definecolor{h4hblue}{HTML}{1F3864}
+\definecolor{h4hlight}{HTML}{DAE3F3}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=h4hblue}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamercolor{structure}{fg=h4hblue}
+\setbeamertemplate{itemize items}[circle]
+\definecolor{h4hgray}{HTML}{F4F6FA}
+% Sfondo: fascia sottile in alto, cornice chiara, linea sopra il piè di pagina
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[h4hgray] (current page.south west) rectangle (current page.north east);
+    \fill[white,rounded corners=4pt]
+      ([shift={(0.25cm,0.55cm)}]current page.south west) rectangle
+      ([shift={(-0.25cm,-0.32cm)}]current page.north east);
+    \draw[h4hlight,rounded corners=4pt,line width=0.6pt]
+      ([shift={(0.25cm,0.55cm)}]current page.south west) rectangle
+      ([shift={(-0.25cm,-0.32cm)}]current page.north east);
+    \fill[h4hblue] (current page.north west) rectangle ([yshift=-0.12cm]current page.north east);
+  \end{tikzpicture}}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.35em}%
+  \begin{tikzpicture}[baseline=(t.base)]
+    \node[anchor=base west,inner sep=0pt] (t) {\usebeamerfont{frametitle}\textcolor{h4hblue}{\insertframetitle}};
+    \fill[h4hblue] ([xshift=-0.3cm,yshift=-0.05cm]t.south west) rectangle ([xshift=-0.18cm,yshift=0.05cm]t.north west);
+  \end{tikzpicture}\par\vspace{0.15em}%
+  {\color{h4hlight}\rule{\linewidth}{0.6pt}}}
+\setbeamertemplate{footline}{%
+  \hspace{0.5cm}\textcolor{h4hblue!70}{\scriptsize\bfseries Human 4 Human}\hfill
+  \textcolor{gray}{\scriptsize Team C11\quad\insertframenumber\,/\,\inserttotalframenumber}\hspace{0.5cm}\vspace{0.2cm}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Immagine con segnaposto se il file non c'e'
+% \img[opzioni includegraphics]{file}
+\newcommand{\img}[2][width=\linewidth]{%
+  \IfFileExists{#2}{\includegraphics[#1]{#2}}{%
+    \IfFileExists{images/#2}{\includegraphics[#1]{images/#2}}{%
+      \fbox{\parbox[c][3cm][c]{0.85\linewidth}{\centering\small\ttfamily\detokenize{#2}}}}}}
+
+% Slide con un solo diagramma, a piena area
+\newcommand{\diagframe}[3][height=0.78\textheight]{%
+  \begin{frame}{#2}\centering\img[width=\textwidth,#1,keepaspectratio]{#3}\end{frame}}
+
+\newcommand{\req}[1]{{\ttfamily\footnotesize #1}}
+\newcommand{\dg}[1]{\colorbox{h4hlight}{\scriptsize\strut #1}}
+
+% =========================================================
+\begin{document}
+
+% ---------- 1. Nome del progetto ----------
+\begin{frame}[plain]
+  \centering
+  \img[height=0.45\textheight,keepaspectratio]{H4H_logo_noBG.png}\\[0.6em]
+  {\Huge\bfseries\color{h4hblue} Human 4 Human}\\[0.3em]
+  {\large\itshape «Il tuo tempo non è gratis»}\\[1.2em]
+  {\small Team C11 -- Gestione dei Progetti Software / Ingegneria del Software\\
+  PM: Lucageneroso Cammarota, Giuseppe Sabetta \quad Sponsor: SeSaLAB}
+\end{frame}
+
+% ---------- 2. Team ----------
+% TODO: nomi, matricole e foto (foto_XX.jpg nella cartella del .tex)
+\newcommand{\member}[3]{%
+  \begin{minipage}[t]{0.155\textwidth}\centering
+    \img[width=0.9\linewidth,height=2.6cm,keepaspectratio]{#1}\\[0.3em]
+    {\footnotesize\bfseries #2}\\{\scriptsize #3}
+  \end{minipage}}
+\begin{frame}{Il team}
+  \centering
+  \member{foto_AC.jpg}{Alessandro Coraggio}{0000000}\hfill
+  \member{foto_AD.jpg}{Alessandro D'Apolito}{0000000}\hfill
+  \member{foto_SDM.jpg}{Simone De Martino}{0512121769}\hfill
+  \member{foto_TG.jpg}{Thomas Giordano}{0000000}\hfill
+  \member{foto_MI.jpg}{Michele Iervolino}{0000000}\hfill
+  \member{foto_DR.jpg}{Daniele Rienzi}{0000000}
+  \vfill
+  {\itshape «Il tuo tempo non è gratis»}
+\end{frame}
+
+% ---------- 3. Introduzione e obiettivi di business ----------
+\begin{frame}{Introduzione}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      Una piattaforma social \textbf{etica}, che non compete per l'attenzione dell'utente.
+      \vspace{0.8em}
+
+      \textbf{Fuori dallo scope, per scelta}
+      \begin{itemize}\small
+        \item scorrimento infinito
+        \item riproduzione automatica
+        \item feed algoritmico
+        \item \textit{streak}, notifiche push non autorizzate
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Obiettivi di business}
+      \begin{itemize}\small
+        \item \textbf{Benessere digitale:} restituire all'utente il controllo sul proprio tempo d'uso
+        \item \textbf{Inclusività:} un'interfaccia semplice e accessibile a tutti
+        \item \textbf{Qualità tecnica:} un sistema reattivo e uno sviluppo verificato a ogni passo
+        \item \textbf{Privacy:} raccogliere solo i dati necessari e cancellarli su richiesta
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------- Metriche ----------
+\newcommand{\metric}[2]{%
+  \begin{minipage}[t]{0.23\textwidth}\centering
+    {\Huge\bfseries\color{h4hblue}#1}\\[0.2em]{\small #2}
+  \end{minipage}}
+\begin{frame}{Il progetto in numeri}
+  \centering
+  \metric{22}{requisiti funzionali}\hfill
+  \metric{18}{requisiti non funzionali}\hfill
+  \metric{6}{casi d'uso dettagliati}\hfill
+  \metric{20}{mock-up}\\[2.2em]
+  \metric{3}{sequence diagram}\hfill
+  \metric{2}{statechart}\hfill
+  \metric{7}{design goal}\hfill
+  \metric{5}{design pattern}\\[2.2em]
+  \metric{44}{test case}\hfill
+  \metric{6}{documenti}\hfill
+  \metric{7}{package}\hfill
+  \metric{3}{livelli architetturali}
+\end{frame}
+
+% ---------- 4. Requisiti ----------
+\begin{frame}{Requisiti -- un estratto}
+  \scriptsize\renewcommand{\arraystretch}{1.15}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Funzionali} \hfill {\scriptsize 22 in 5 aree: ACC, CON, REL, BEN, ADM}\\[0.3em]
+      \begin{tabularx}{\linewidth}{@{}L{1.9cm}Y@{}}
+        \toprule
+        \req{REQ-F-ACC-01} & Registrazione con credenziali univoche \\
+        \req{REQ-F-ACC-02} & Autenticazione con le proprie credenziali \\
+        \req{REQ-F-CON-01} & Pubblicare post con testo e/o immagini \\
+        \req{REQ-F-REL-01} & Seguire altri utenti \\
+        \req{REQ-F-REL-02} & Smettere di seguire altri utenti \\
+        \req{REQ-F-REL-03} & Feed con i soli contenuti dei seguiti \\
+        \req{REQ-F-BEN-01} & Impostare un limite d'uso giornaliero \\
+        \req{REQ-F-BEN-02} & Avviso al superamento del limite \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Non funzionali} \hfill {\scriptsize 18, classificati FURPS+}\\[0.3em]
+      \begin{tabularx}{\linewidth}{@{}L{2.1cm}Y@{}}
+        \toprule
+        \req{REQ-NF-USA-04} & Nessuno scorrimento infinito \\
+        \req{REQ-NF-USA-07} & Solo file JPG/PNG \\
+        \req{REQ-NF-USA-03} & Annullare costa quanto iscriversi (DSA) \\
+        \req{REQ-NF-PRI-01} & Solo i dati necessari (GDPR) \\
+        \req{REQ-NF-SEC-03} & Criteri minimi per la password \\
+        \req{REQ-NF-SUP-02} & Pipeline CI verde su ogni merge \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+  \end{columns}
+  \vfill
+  {\scriptsize Priorità secondo RFC 2119: \textbf{deve} = Alta, \textbf{dovrebbe} = Media, \textbf{potrebbe} = Bassa.}
+\end{frame}
+
+% ---------- 5. Activity diagram del contesto ----------
+\diagframe{Il contesto: una giornata d'uso di H4H}{ActivityContesto.png}
+
+% ---------- 6. Use case model ----------
+\diagframe{Use Case Model}{UseCaseLivello0.png}
+\diagframe{Use Case Model: Accesso (ACC)}{UC_ACC.png}
+\diagframe{Use Case Model: Contenuti (CON)}{UC_CON.png}
+\diagframe{Use Case Model: Relazioni (REL)}{UC_REL.png}
+\diagframe{Use Case Model: Benessere digitale (BEN)}{UC_BEN.png}
+\diagframe{Use Case Model: Amministrazione (ADM)}{UC_ADM.png}
+
+% ---------- 7. Descrizione dello use case ----------
+\begin{frame}{UC-CON-01: Pubblicazione post}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      \begin{tabularx}{\linewidth}{@{}>{\bfseries}L{1.9cm}Y@{}}
+        \toprule
+        Attore & Utente autenticato \\
+        Entry & L'utente è nella homepage \\
+        Exit (successo) & Il post è visibile sul profilo dell'utente e ai suoi follower \\
+        Exit (fallimento) & Il contenuto non è pubblicato \\
+        Requisiti & \req{REQ-F-CON-01}, \req{REQ-NF-USA-07} \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \textbf{Flusso principale}
+      \begin{enumerate}
+        \item L'utente clicca «Pubblica»
+        \item Il sistema mostra il form di pubblicazione
+        \item L'utente inserisce il contenuto e preme «Invio»
+        \item Il sistema pubblica e torna alla pagina principale
+      \end{enumerate}
+      \textbf{Flusso di errore 3b -- file non valido}
+      \begin{itemize}
+        \item[3b.1] L'utente carica un file diverso da JPG/PNG
+        \item[3b.2] Il sistema avvisa, scarta il file e resta sul form
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\diagframe{UC-CON-01: Activity Diagram}{AD_UC_CON_01.png}
+
+% ---------- 8. Oggetti BCE ----------
+\begin{frame}{UC-CON-01: oggetti Boundary, Control, Entity}
+  \small
+  \centering
+  \begin{tabularx}{0.95\textwidth}{@{}L{4.2cm}L{1.7cm}YL{3.2cm}@{}}
+    \toprule
+    \textbf{Oggetto} & \textbf{Tipo} & \textbf{Ruolo} & \textbf{Componente (SDD)} \\
+    \midrule
+    \texttt{BottonePubblica} & Boundary & Accesso al form dalla homepage & \texttt{Home} \\
+    \texttt{FormPubblicazione} & Boundary & Inserimento di testo e immagine & \texttt{Pubblicazione} \\
+    \texttt{PubblicazioneController} & Control & Valida il contenuto, salva il post, genera gli errori & \texttt{GestoreContenuti} \\
+    \texttt{Utente} & Entity & Autore del post & \texttt{Utente} \\
+    \texttt{Post} & Entity & Creato se la pubblicazione riesce & \texttt{Post} \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  {\footnotesize\itshape In design i nomi cambiano: un \texttt{Controller} di Spring MVC appartiene all'interfaccia, non alla logica.}
+\end{frame}
+
+\diagframe{Class Diagram}{class_diagram.png}
+
+% ---------- 9. Sequence diagram ----------
+\diagframe{UC-CON-01: Sequence Diagram}{SD-CON-01.jpeg}
+
+% ---------- 10. Statechart ----------
+\diagframe[height=0.8\textheight]{Statechart dell'oggetto \texttt{Post}}{SC{UC-CON-01}.png}
+
+% ---------- 11. Design goals ----------
+\begin{frame}{Design Goals}
+  \footnotesize
+  \centering
+  \begin{tabularx}{\textwidth}{@{}L{0.6cm}L{4.1cm}L{2.6cm}Y@{}}
+    \toprule
+    \textbf{Rank} & \textbf{Design Goal} & \textbf{Criterio} & \textbf{Derivato da} \\
+    \midrule
+    1 & DG-1 Rispetto dell'attenzione & End User & \req{REQ-NF-FUN-01}, \req{REQ-NF-USA-04,05,06} \\
+    2 & DG-2 Rispetto per i dati dell'utente & Dependability & \req{REQ-NF-PRI-01,02,03}; GDPR, DSA \\
+    3 & DG-3 Sicurezza & Dependability & \req{REQ-NF-SEC-01,02,03,04} \\
+    4 & DG-4 Robustezza e integrità dei dati & Dependability & \req{REQ-NF-USA-07} \\
+    5 & DG-5 Usabilità e accessibilità & End User & \req{REQ-NF-USA-01,02,03}; DSA \\
+    6 & DG-6 Testabilità e tracciabilità & Maintenance & \req{REQ-NF-SUP-01,02} \\
+    7 & DG-7 Prestazioni & Performance & \req{REQ-NF-PER-01} \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  \raggedright
+  {\scriptsize Derivati dai requisiti non funzionali e dai vincoli normativi, classificati nei gruppi di criteri di Bruegge \& Dutoit. L'ordine riflette la missione del prodotto: nei trade-off prevalgono DG-1, DG-2 e DG-3.}
+\end{frame}
+
+% ---------- 12. Architettura ----------
+\diagframe[height=0.8\textheight]{Architettura: Three-Tier}{componentdiagram.png}
+\diagframe{Package Diagram}{packagediagram.png}
+
+% ---------- 13. Altre scelte di design ----------
+\begin{frame}{Altre scelte di design: Facade}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}\centering
+      \img[width=\linewidth,height=0.78\textheight,keepaspectratio]{PatternFacade.png}
+    \end{column}
+    \begin{column}{0.38\textwidth}\small
+      \texttt{GestoreContenuti} è l'unico punto di accesso ai contenuti per tutte le viste.
+      \vspace{0.6em}
+
+      La logica si verifica senza passare dall'interfaccia: è lì che si concentrano i test (DG-6).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------- 14. Test case ----------
+\begin{frame}{Test Case: UC-CON-01 (Category Partition)}
+  \scriptsize
+  \begin{columns}[T]
+    \begin{column}{0.3\textwidth}
+      \textbf{Categorie e scelte}\\[0.3em]
+      \begin{tabularx}{\linewidth}{@{}L{1.1cm}Y@{}}
+        \toprule
+        TE1 & testo vuoto \\
+        TE2 & testo valido \\
+        IM1 & nessuna immagine \\
+        IM2 & una immagine \\
+        FI1 & JPG/PNG \\
+        FI2 & formato non supportato \dg{error} \\
+        FI3 & finto JPG/PNG \dg{error} \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.68\textwidth}
+      \textbf{Test frame e oracolo}\\[0.3em]
+      \begin{tabularx}{\linewidth}{@{}L{2.1cm}L{1.8cm}Y@{}}
+        \toprule
+        TC-CON-01-01 & TE1, IM1 & Errore, nessun post salvato \\
+        TC-CON-01-02 & TE2, IM1 & Post testuale pubblicato \\
+        TC-CON-01-03 & TE1, IM2, FI1 & Post con sola immagine \\
+        TC-CON-01-04 & TE2, IM2, FI1 & Immagine con didascalia \\
+        TC-CON-01-05 & TE2, IM2, FI2 & «Formato Errato», file rimosso \\
+        TC-CON-01-06 & TE2, IM2, FI3 & «Formato Errato», file rimosso \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+  \end{columns}
+  \vfill
+  {\footnotesize 44 test case in totale su 6 casi d'uso, tutti collegati ai requisiti (\req{REQ-NF-SUP-01}).}
+\end{frame}
+
+% ---------- H4H in azione ----------
+% TODO: screenshot del sito (screen_XX.png nella cartella del .tex)
+\newcommand{\screens}[4]{%
+  \begin{frame}{H4H in azione}
+    \begin{columns}[T]
+      \begin{column}{0.49\textwidth}\centering
+        \img[width=\linewidth,height=0.68\textheight,keepaspectratio]{#1}\\[0.3em]{\small #2}
+      \end{column}
+      \begin{column}{0.49\textwidth}\centering
+        \img[width=\linewidth,height=0.68\textheight,keepaspectratio]{#3}\\[0.3em]{\small #4}
+      \end{column}
+    \end{columns}
+  \end{frame}}
+\screens{screen_home.png}{Home e feed dei seguiti}{screen_pubblicazione.png}{Form di pubblicazione}
+\screens{screen_post.png}{Post pubblicato}{screen_errore.png}{File non supportato: «Formato Errato»}
+\screens{screen_profilo.png}{Profilo di un altro utente}{screen_limite.png}{Limite d'uso giornaliero}
+
+% ---------- 15. Stima del tempo ----------
+% TODO: ore indicative di ciascuno (sostituire i trattini)
+\newcommand{\ore}[2]{%
+  \begin{minipage}[t]{0.15\textwidth}\centering
+    {\Huge\bfseries\color{h4hblue}#2}\\[0.3em]{\small #1}
+  \end{minipage}}
+\begin{frame}{Distribuzione del lavoro}
+  \centering
+  \vfill
+  \ore{AC}{70}\hfill
+  \ore{AD}{70}\hfill
+  \ore{SDM}{70}\hfill
+  \ore{TG}{70}\hfill
+  \ore{MI}{70}\hfill
+  \ore{DR}{70}
+  \vfill
+  {\small Ore dedicate al progetto da ciascun membro (indicazione di massima)}
+  \vfill
+\end{frame}
+
+% ---------- 16. Retrospective ----------
+% TODO: punti da confermare con il team
+\begin{frame}{Retrospective}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{h4hblue} Lo rifaremmo}
+      \begin{itemize}\small
+        \item Tracciabilità requisiti $\rightarrow$ design goal $\rightarrow$ test.
+        \item Un branch per documento e revisione collegiale prima del merge.
+        \item Approccio agile con iterazioni brevi e incrementali.
+        \item 
+        \item \dots
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{h4hblue} Non lo rifaremmo}
+      \begin{itemize}\small
+        \item Allineare documenti e codice solo alla fine
+        \item \dots
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================
+% BACKUP SLIDES: non discusse, utili per le domande
+% =========================================================
+\appendix
+\begin{frame}[plain]
+  \centering{\LARGE\bfseries\color{gray} Backup slides}
+\end{frame}
+
+\diagframe{UC-ACC-01: Sequence Diagram}{SD-ACC-01.png}
+\diagframe{UC-BEN-01: Sequence Diagram}{SD-BEN-01.png}
+\diagframe{Statechart dell'oggetto \texttt{Utente} (UC-ACC-01)}{SC{UC-ACC-01}.png}
+
+\begin{frame}{Design Goals: trade-off}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{2.2cm}YL{2cm}@{}}
+    \toprule
+    \textbf{Coppia} & \textbf{Conflitto} & \textbf{Prevale} \\
+    \midrule
+    DG-2 / DG-7 & Cancellazione completa e niente servizi esterni rallentano il sistema & DG-2 \\
+    DG-3 / DG-7 & Cifratura e hash delle password aggiungono latenza & DG-3 \\
+    DG-1 / DG-5 & Niente suggerimenti automatici: interfaccia meno immediata & DG-1 \\
+    DG-1 / DG-4 & Retry automatici e notifiche sarebbero meccanismi di richiamo & DG-1 \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+\diagframe{Hardware/Software Mapping}{mappinghardwaresoftware.jpeg}
+
+\begin{frame}{Pattern: Bridge e Singleton}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}\centering\img[width=\linewidth,height=0.75\textheight,keepaspectratio]{PatternBridge.png}\end{column}
+    \begin{column}{0.43\textwidth}\centering\img[width=\linewidth,height=0.75\textheight,keepaspectratio]{PatternSingleton.png}\end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Pattern: Protection Proxy e Strategy}
+  \begin{columns}[c]
+    \begin{column}{0.49\textwidth}\centering\img[width=\linewidth,height=0.75\textheight,keepaspectratio]{PatternProxy.png}\end{column}
+    \begin{column}{0.49\textwidth}\centering\img[width=\linewidth,height=0.75\textheight,keepaspectratio]{PatternStrategy.png}\end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
